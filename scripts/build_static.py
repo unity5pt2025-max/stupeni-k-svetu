@@ -1,0 +1,46 @@
+"""Собирает статический сайт «Ступени к свету» из страниц макета (project/*.dc.html).
+Использование: python3 build_static.py <папка project> <папка с файлами /_blob> <выходная папка>
+"""
+import os, re, shutil, sys
+
+src, blobs, out = sys.argv[1], sys.argv[2], sys.argv[3]
+here = os.path.dirname(os.path.abspath(__file__))
+if os.path.exists(out):
+    shutil.rmtree(out)
+os.makedirs(os.path.join(out, '_blob'))
+
+VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+used = set()
+for name in sorted(os.listdir(src)):
+    if not name.endswith('.dc.html'):
+        continue
+    html = open(os.path.join(src, name), encoding='utf-8').read()
+    html = html.replace('<x-dc>', '<template id="dc">', 1).replace('</x-dc>', '</template>', 1)
+    html = html.replace('<script src="./support.js"></script>', '<script src="/support.js"></script>', 1)
+    if 'name="viewport"' not in html:
+        html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + VIEWPORT, 1)
+    used.update(re.findall(r'/_blob/([a-f0-9]{32})', html))
+    open(os.path.join(out, name), 'w', encoding='utf-8').write(html)
+    if name == 'Main.dc.html':
+        open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(html)
+
+shutil.copy(os.path.join(os.path.dirname(here), 'static', 'support.js'), os.path.join(out, 'support.js'))
+
+headers = ['/*.dc.html', '  Content-Type: text/html; charset=utf-8', '']
+missing = []
+for bid in sorted(used):
+    found = None
+    for ext in ('jpg', 'png', 'mp4', 'webp', 'gif'):
+        p = os.path.join(blobs, bid + '.' + ext)
+        if os.path.exists(p):
+            found = (p, ext)
+            break
+    if not found:
+        missing.append(bid)
+        continue
+    shutil.copy(found[0], os.path.join(out, '_blob', bid))
+    ctype = {'jpg': 'image/jpeg', 'png': 'image/png', 'mp4': 'video/mp4', 'webp': 'image/webp', 'gif': 'image/gif'}[found[1]]
+    headers += ['/_blob/' + bid, '  Content-Type: ' + ctype, '  Cache-Control: public, max-age=31536000, immutable', '']
+open(os.path.join(out, '_headers'), 'w').write('\n'.join(headers))
+print('pages:', sorted(f for f in os.listdir(out) if f.endswith('.html')))
+print('assets:', len(used) - len(missing), 'missing:', missing)

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Страница дня — 22 Кислева</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBF8F1}
+a{color:#7A5C14}a:hover{color:#4F3B0C}
+</style>
+</helmet>
+<div style="background: #FBF8F1; color: #1C1A17; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6">
+
+<header style="border-bottom: 1px solid #E6DFCF">
+<div style="max-width: 1160px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" style="text-decoration: none; color: #1C1A17; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700">Между нами о науке Каббала</a>
+<nav aria-label="Главное меню" style="display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 15px; font-weight: 500">
+<a href="Main.dc.html" style="text-decoration: none; color: #1C1A17">Главная</a>
+<a href="#day" style="text-decoration: none; color: #7A5C14">Страница дня</a>
+<a href="#" style="text-decoration: none; color: #1C1A17">Архив дней</a>
+<a href="https://www.laitman.ru/" style="text-decoration: none; color: #1C1A17">Блог Рава</a>
+<a href="https://www.kabbalah.info/rus/magazin/" style="text-decoration: none; color: #1C1A17">Магазин книг</a>
+</nav>
+</div>
+</header>
+
+<section id="day" style="background: #14213A; color: #FBF8F1">
+<div style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 64px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+<a href="#" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid #3A4A68; border-radius: 6px; color: #E3DCCB; text-decoration: none; font-size: 14px">← Вчера · 21 Кислева</a>
+<a href="#" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid #3A4A68; border-radius: 6px; color: #E3DCCB; text-decoration: none; font-size: 14px">Завтра · 23 Кислева →</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 20px; margin-top: 12px">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; color: #D9C38F">22 Кислева</span>
+<span style="font-size: 15px; color: #C9C2B2">2 декабря 2026 · Цитата дня из книги «365 молитв»</span>
+</div>
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 60px; line-height: 1.05; font-weight: 600">Отражение внутренних сосудов</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="6">
+<button type="button" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<div style="max-width: 1160px; margin: 0 auto; padding: 48px 24px 88px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+
+<sc-if value="{{showLight}}" hint-placeholder-val="{{ true }}">
+<article id="light" style="padding: 40px; background: #FFFFFF; border: 1px solid #E6DFCF; border-radius: 10px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #7A5C14">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+Луч света</div>
+<blockquote style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 30px; line-height: 1.35; font-weight: 500; color: #1C1A17">«И когда все они будут как один человек, единый Творец будет пребывать в них, и они будут одарены всеми спасениями и утешениями, и возвысятся в вознесении телом и душой».</blockquote>
+<div style="font-size: 15px; color: #5A5448">— Книга «При а-Арец»</div>
+</article>
+</sc-if>
+
+<sc-if value="{{showWisdom}}" hint-placeholder-val="{{ true }}">
+<article id="wisdom" style="padding: 40px; background: #F3EEE2; border-radius: 10px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #7A5C14">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>
+Мудрость дня</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.65">Товарищи вокруг тебя не случайны; они отражают части твоих внутренних сосудов. Творец поставил их перед тобой для исправления и объединения. Связь между вами — это путь к раскрытию Творца и к приближению к твоей духовной цели.</p>
+</article>
+</sc-if>
+
+<sc-if value="{{showReflect}}" hint-placeholder-val="{{ true }}">
+<article id="reflect" style="padding: 40px; background: #FFFFFF; border: 1px solid #E6DFCF; border-radius: 10px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #7A5C14">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+Внутреннее созерцание</div>
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 26px; line-height: 1.4; font-weight: 600">Товарищи — это часть тебя. Как ты можешь сегодня раскрыть Творца в отношениях и связи между тобой и твоими товарищами?</p>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 500; color: #5A5448; margin-top: 6px">Мои мысли на сегодня (видны только вам)
+<textarea rows="4" placeholder="Запишите, что откликнулось…" style="padding: 14px; border: 1px solid #CFC6B2; border-radius: 6px; font: inherit; font-size: 16px; color: #1C1A17; background: #FBF8F1; resize: vertical"></textarea>
+</label>
+</article>
+</sc-if>
+
+<sc-if value="{{showVideo}}" hint-placeholder-val="{{ true }}">
+<article id="video" style="padding: 32px; background: #FFFFFF; border: 1px solid #E6DFCF; border-radius: 10px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center">
+<a href="https://www.youtube.com/watch?v=NpyV2Up2GQ0&amp;list=PLevA_Lh18Lx6cAJQPPagxFWsx9nHl_BfG" aria-label="Смотреть видео дня: Тайны вечной книги" style="flex: 1 1 320px; max-width: 420px; aspect-ratio: 16 / 9; border-radius: 12px; background: #14213A; display: flex; align-items: center; justify-content: center; text-decoration: none">
+<span style="width: 68px; height: 68px; border-radius: 50%; background: #D9C38F; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="#14213A"><path d="M8 5v14l11-7z"/></svg>
+</span>
+</a>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #7A5C14">Видео дня</div>
+<div style="font-size: 14px; color: #5A5448">Михаэль Лайтман · цикл видео</div>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 600">Тайны вечной книги</h2>
+<p style="margin: 0; color: #5A5448">На сайте видео будет играть прямо здесь, в этом окне, — без перехода на YouTube.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="https://www.youtube.com/watch?v=NpyV2Up2GQ0&amp;list=PLevA_Lh18Lx6cAJQPPagxFWsx9nHl_BfG" style="padding: 12px 18px; background: #14213A; color: #FBF8F1; text-decoration: none; border-radius: 6px; font-weight: 600">Смотреть видео ▶</a>
+<a href="https://www.youtube.com/playlist?list=PLevA_Lh18Lx6cAJQPPagxFWsx9nHl_BfG" style="padding: 12px 18px; background: #F3EEE2; color: #1C1A17; text-decoration: none; border-radius: 6px; font-weight: 600">Весь цикл ↗</a>
+</div>
+<div style="margin-top: 6px; padding: 16px 18px; background: #FBF8F1; border: 1px solid #E6DFCF; border-radius: 8px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: #7A5C14">Очередь серий</div>
+<div style="display: flex; align-items: flex-start; gap: 12px">
+<span style="flex: 0 0 26px; height: 26px; border-radius: 50%; background: #14213A; color: #FBF8F1; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">1</span>
+<div style="display: flex; flex-direction: column"><span style="font-weight: 600">Тайны вечной книги</span><span style="font-size: 14px; color: #5A5448">Идёт сейчас · видео [№] из [всего]</span></div>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 12px">
+<span style="flex: 0 0 26px; height: 26px; border-radius: 50%; background: #EFE7D3; color: #5E470F; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">2</span>
+<div style="display: flex; flex-direction: column"><a href="https://www.youtube.com/watch?v=HyDR7xdfJVM&amp;list=PL1DE0F7C09116A51C" style="font-weight: 600; color: #1C1A17">[Название следующей серии] ↗</a><span style="font-size: 14px; color: #5A5448">Начнётся автоматически после окончания первой</span></div>
+</div>
+</div>
+</div>
+</article>
+</sc-if>
+
+<sc-if value="{{showBook}}" hint-placeholder-val="{{ true }}">
+<article id="book" style="padding: 32px; background: #FFFFFF; border: 1px solid #E6DFCF; border-radius: 10px; display: flex; flex-wrap: wrap; gap: 28px">
+<div aria-hidden="true" style="width: 130px; height: 182px; flex: 0 0 130px; background: #7A5C14; color: #FBF8F1; border-radius: 3px 8px 8px 3px; box-shadow: inset 9px 0 0 #5E470F, 0 10px 22px rgba(20,33,58,0.2); display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px; box-sizing: border-box; font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700">[Книга дня]</div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #7A5C14">Книга дня</div>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600">[Название книги]</h2>
+<p style="margin: 0; color: #5A5448">[Отрывок или пара строк о книге]</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px">
+<a href="#" style="padding: 12px 18px; background: #F3EEE2; color: #1C1A17; text-decoration: none; border-radius: 6px; font-weight: 500">Читать отрывок</a>
+<a href="https://www.kabbalah.info/rus/magazin/" style="padding: 12px 18px; background: #14213A; color: #FBF8F1; text-decoration: none; border-radius: 6px; font-weight: 500">Купить в магазине ↗</a>
+</div>
+</div>
+</article>
+</sc-if>
+
+<sc-if value="{{showTranscript}}" hint-placeholder-val="{{ true }}">
+<article id="transcript" style="padding: 32px 40px; background: #FFFFFF; border: 1px solid #E6DFCF; border-radius: 10px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #7A5C14">Стенограмма урока</div>
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600">Рабаш. Статья 1, 1989. Какова мера возвращения</h2>
+<div style="font-size: 14px; color: #5A5448">30 ноября 2026 · Утренний урок · Часть 1 · урок Рава в записи от 12.12.2002</div>
+<p style="margin: 0; color: #3A362E; font-family: 'Cormorant Garamond', serif; font-size: 21px; line-height: 1.5">Сказано в Писании (Ошеа, 14): «Вернись, Исраэль, до Творца Всесильного твоего, ибо неудача постигла тебя в прегрешении твоём».</p>
+<sc-if value="{{expanded}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; color: #3A362E">«Неудача» означает, что человек сделал расчёт и собирается сейчас провести хорошее дело, но в результате он остался в убытке, потому как потерпел неудачу из-за какой-то вещи. Подобно человеку, идущему по дороге и оступившемуся о дорожный камень, которого он не видел и потому споткнулся.</p>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" onClick="{{toggleText}}" style="padding: 12px 18px; border: 1px solid #CFC6B2; background: #FBF8F1; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer">{{toggleLabel}}</button>
+<a href="Lesson.dc.html" style="padding: 12px 18px; background: #14213A; color: #FBF8F1; text-decoration: none; border-radius: 6px; font-weight: 600">Вся стенограмма урока →</a>
+</div>
+</article>
+</sc-if>
+
+</main>
+
+<aside style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 20px">
+<div style="padding: 28px; background: #14213A; color: #FBF8F1; border-radius: 10px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: #D9C38F">Сегодня</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<div style="padding-bottom: 10px; border-bottom: 1px solid #2C3B58"><strong style="color: #FBF8F1">Праздники и даты</strong><br><span style="color: #C9C2B2">[Праздник или важная дата дня]</span></div>
+<div><strong style="color: #FBF8F1">Важные моменты</strong><br><span style="color: #C9C2B2">[Урок, встреча группы, объявление]</span></div>
+</div>
+</div>
+
+<div style="padding: 28px; background: #FFFFFF; border: 1px solid #E6DFCF; border-radius: 10px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-weight: 600">Поделиться страницей дня</div>
+<p style="margin: 0; font-size: 14px; color: #5A5448">Друг получит красивую карточку с цитатой дня, а не просто ссылку.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="padding: 10px 14px; border: 1px solid #CFC6B2; background: #FBF8F1; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Telegram</button>
+<button type="button" style="padding: 10px 14px; border: 1px solid #CFC6B2; background: #FBF8F1; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">WhatsApp</button>
+<button type="button" style="padding: 10px 14px; border: 1px solid #CFC6B2; background: #FBF8F1; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Facebook</button>
+<button type="button" style="padding: 10px 14px; border: 1px solid #14213A; background: #14213A; color: #FBF8F1; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">Копировать</button>
+</div>
+</div>
+
+<a href="https://www.kabbalah.info/rus/magazin/" style="padding: 28px; background: #F3EEE2; border-radius: 10px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: #1C1A17">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600">Магазин книг по каббале</span>
+<span style="font-size: 14px; color: #5A5448">kabbalah.info · Перейти ↗</span>
+</a>
+</aside>
+
+</div>
+
+<footer style="background: #14213A; color: #C9C2B2; font-size: 14px">
+<div style="max-width: 1160px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between">
+<span>Новая страница выходит каждый день</span>
+<a href="Main.dc.html" style="color: #E3DCCB; text-decoration: none">На главную</a>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'all', expanded: false };
+  }
+  renderVals() {
+    const tab = this.state.tab;
+    const list = [
+      { id: 'all', label: 'Всё за день' },
+      { id: 'light', label: 'Луч света' },
+      { id: 'wisdom', label: 'Мудрость дня' },
+      { id: 'reflect', label: 'Созерцание' },
+      { id: 'video', label: 'Видео' },
+      { id: 'book', label: 'Книга' },
+      { id: 'transcript', label: 'Стенограмма' }
+    ];
+    const base = 'padding: 10px 18px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; ';
+    const tabs = list.map((t) => ({
+      label: t.label,
+      pick: () => this.setState({ tab: t.id }),
+      style: base + (t.id === tab
+        ? 'background: #D9C38F; color: #14213A; border: 1px solid #D9C38F'
+        : 'background: transparent; color: #FBF8F1; border: 1px solid #3A4A68')
+    }));
+    const show = (id) => tab === 'all' || tab === id;
+    return {
+      tabs,
+      showLight: show('light'),
+      showWisdom: show('wisdom'),
+      showReflect: show('reflect'),
+      showVideo: show('video'),
+      showBook: show('book'),
+      showTranscript: show('transcript'),
+      expanded: this.state.expanded,
+      toggleText: () => this.setState({ expanded: !this.state.expanded }),
+      toggleLabel: this.state.expanded ? 'Свернуть' : 'Читать дальше'
+    };
+  }
+}
+</script>
+</body>
+</html>
