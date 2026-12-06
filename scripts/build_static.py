@@ -28,6 +28,11 @@ for name in sorted(os.listdir(src)):
             html.replace('content="https://stupeni-k-svetu.pages.dev/"', 'content="https://stupeni-k-svetu.pages.dev/svet"'))
 
 shutil.copy(os.path.join(os.path.dirname(here), 'static', 'support.js'), os.path.join(out, 'support.js'))
+# файлы подтверждения сайта для Google
+sdir = os.path.join(os.path.dirname(here), 'static')
+for f in os.listdir(sdir):
+    if f.startswith('google') and f.endswith('.html'):
+        shutil.copy(os.path.join(sdir, f), os.path.join(out, f))
 
 headers = ['/*.dc.html', '  Content-Type: text/html; charset=utf-8', '']
 missing = []
