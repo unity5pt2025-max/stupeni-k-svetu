@@ -34,6 +34,14 @@ for f in os.listdir(sdir):
     if f.startswith('google') and f.endswith('.html'):
         shutil.copy(os.path.join(sdir, f), os.path.join(out, f))
 
+# карта сайта и robots.txt для поисковиков
+BASE = 'https://stupeni-k-svetu.pages.dev/'
+urls = [BASE] + sorted(BASE + f for f in os.listdir(out) if f.endswith('.dc.html') and f != 'Main.dc.html')
+open(os.path.join(out, 'sitemap.xml'), 'w', encoding='utf-8').write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + ''.join('  <url><loc>%s</loc></url>\n' % u for u in urls) + '</urlset>\n')
+open(os.path.join(out, 'robots.txt'), 'w', encoding='utf-8').write('User-agent: *\nAllow: /\n\nSitemap: ' + BASE + 'sitemap.xml\n')
+
 headers = ['/*.dc.html', '  Content-Type: text/html; charset=utf-8', '']
 missing = []
 for bid in sorted(used):

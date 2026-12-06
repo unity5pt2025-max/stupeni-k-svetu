@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://stupeni-k-svetu.pages.dev/sitemap.xml
