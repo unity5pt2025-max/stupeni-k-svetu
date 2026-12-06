@@ -23,6 +23,9 @@ for name in sorted(os.listdir(src)):
     open(os.path.join(out, name), 'w', encoding='utf-8').write(html)
     if name == 'Main.dc.html':
         open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(html)
+        # короткий дополнительный адрес /svet (та же главная страница)
+        open(os.path.join(out, 'svet.html'), 'w', encoding='utf-8').write(
+            html.replace('content="https://stupeni-k-svetu.pages.dev/"', 'content="https://stupeni-k-svetu.pages.dev/svet"'))
 
 shutil.copy(os.path.join(os.path.dirname(here), 'static', 'support.js'), os.path.join(out, 'support.js'))
 
