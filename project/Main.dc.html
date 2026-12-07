@@ -73,8 +73,8 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 </div>
 <div style="flex: 1 1 260px; padding: 30px 28px; display: flex; flex-direction: column; justify-content: center; gap: 14px">
 <svg aria-hidden="true" width="34" height="26" viewBox="0 0 34 26" fill="#F5872A"><path d="M0 26V15C0 6 5 1 14 0v5c-5 1-7 4-7 9h7v12zm20 0V15c0-9 5-14 14-15v5c-5 1-7 4-7 9h7v12z"/></svg>
-<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 25px; line-height: 1.38; color: #02234C">Из сказанного следует, что о камень спотыкаются только из-за недостатка веры.</p>
-<span style="font-size: 14px; font-weight: 600; color: #34506F">— РАБАШ</span>
+<p style="{{quote.style}}">{{quote.t}}</p>
+<span style="font-size: 14px; font-weight: 600; color: #34506F">— {{quote.au}}<sc-if value="{{quote.so}}"><span style="display: block; margin-top: 2px; font-size: 12px; font-weight: 500; color: #50637D">{{quote.so}}</span></sc-if></span>
 </div>
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 10px">
@@ -673,9 +673,44 @@ const TODAY_CARD = (() => {
   return { src: c.src, isVideo: c.kind === 'video', isImg: c.kind !== 'video', alt: 'Открытка дня: ' + c.label };
 })();
 const SITE_URL = "https://stupeni-k-svetu.pages.dev";
+// Цитата дня — та же, что «Цитата дня» на сайте «Древо мыслей» (из его Google-таблицы).
+const DREVO_API = "https://script.google.com/macros/s/AKfycbx10a7eW6XlEVc_p_LVtHJQScemTTevnPgumLIqvw5LfVSWtp2vvp9hxBI_vDS3UJLrKw/exec";
+const QUOTE_FALLBACK = [
+  { t: "Великая заповедь — всегда быть в радости.", au: "Рабби Нахман из Бреслава", so: "Ликутей Моаран, II:24" },
+  { t: "Весь мир — очень узкий мост, и главное — совсем не бояться.", au: "Рабби Нахман из Бреслава", so: "Ликутей Моаран, II:48" },
+  { t: "Старое обновится, а новое освятится.", au: "Рав Авраам Ицхак Кук", so: "Орот ха-Кодеш" },
+  { t: "«Люби ближнего твоего, как самого себя» — великое правило Торы.", au: "Рабби Акива", so: "Берешит Рабба 24:7" },
+  { t: "Из сказанного следует, что о камень спотыкаются только из-за недостатка веры.", au: "РАБАШ", so: "" }
+];
+const QUOTE_DAY = Math.floor(Date.now() / 864e5);
+function quoteView(q) {
+  const n = (q.t || '').length;
+  const size = n > 420 ? 16 : n > 260 ? 18 : n > 160 ? 21 : 25;
+  return { t: q.t, au: q.au, so: q.so || '', style: "margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: " + size + "px; line-height: 1.38; color: #02234C" };
+}
+function quoteStart() {
+  try { const c = JSON.parse(localStorage.getItem('stupeni-quote') || 'null'); if (c && c.day === QUOTE_DAY && c.q && c.q.t) return c.q; } catch (e) {}
+  return QUOTE_FALLBACK[QUOTE_DAY % QUOTE_FALLBACK.length];
+}
+function quoteLoad() {
+  const unq = (t) => t.replace(/([^\n])[ \t]*\n(?!\n)[ \t]*/g, "$1 ").replace(/^[\s«»"“”„]+/, "").replace(/[\s«»"“”]+$/, "");
+  return fetch(DREVO_API + "?action=data&_=" + Date.now(), { cache: "no-store" }).then((r) => r.json()).then((j) => {
+    const ok = [];
+    (j && j.quotes || []).forEach((r, i) => {
+      if (i === 0 && /цитат/i.test(r[0] || "")) return;
+      const t = unq(String(r[0] || "").replace(/\r\n?/g, "\n").replace(/\n{3,}/g, "\n\n").trim()), au = String(r[1] || "").trim(), so = String(r[2] || "").trim();
+      if (t && au && so) ok.push({ t, au, so });
+    });
+    if (!ok.length) throw 0;
+    ok.reverse();
+    const q = ok[QUOTE_DAY % ok.length];
+    try { localStorage.setItem('stupeni-quote', JSON.stringify({ day: QUOTE_DAY, q })); } catch (e) {}
+    return q;
+  });
+}
 // Адрес Google Apps Script: принимает подписки и ведёт карту посетителей. Пусто — ещё не подключено.
 const SUBSCRIBE_URL = "https://script.google.com/macros/s/AKfycbxWJhSahW_Ue1LaP5_NMZJWynUwsW3MhYWCgstjIaX7Wmwv7PgLADO96k74HJoNFM2JcQ/exec";
-const BLOG = { title: "Как душа путешествует из тела в тело", date: "03.12.2026", href: "https://www.laitman.ru/questions-answers/321131.html" };
+const BLOG = { title: "Война Маккавеев", date: "06.12.2026", href: "https://www.laitman.ru/prazdniki/199559.html" };
 const RABASH = [
   { title: "Любовь к товарищам", note: "РАБАШ · статьи о работе в группе", href: "https://kabbalahmedia.info/ru/sources/O9a0iCL0" },
   { title: "Вся Тора есть одно святое имя", note: "Статья 22, 1985", href: "https://kabbalahmedia.info/ru/sources/54EIkJ0X" },
@@ -800,7 +835,11 @@ const VISITORS = [[22, 32], [48, 28], [52, 36], [57, 30], [70, 44], [30, 60], [8
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { film: null, open: false, page: 0, bag: [], media: Math.floor(Date.now() / 86400000) % MEDIA.length, music: 'bs', newsOpen: false };
+    this.state = { quote: quoteStart(), film: null, open: false, page: 0, bag: [], media: Math.floor(Date.now() / 86400000) % MEDIA.length, music: 'bs', newsOpen: false };
+  }
+  componentDidMount() {
+    if (super.componentDidMount) super.componentDidMount();
+    quoteLoad().then((q) => this.setState({ quote: q })).catch(() => {});
   }
   renderVals() {
     const { open, page, media, music } = this.state;
@@ -882,6 +921,7 @@ class Component extends DCLogic {
       moreTracks: () => { const n = this.state.tracksShown || 3; this.setState({ tracksShown: n >= MIXED.length ? 3 : n + 3 }); },
       books: BOOKS.slice(0, 3).map((b, i) => ({ ...b, localImg: /^\/_blob\//.test(b.img || '') ? b.img : '', noLocal: !/^\/_blob\//.test(b.img || ''), extImg: /^https:\/\//.test(b.img || '') ? b.img : '', links: b.parts || [{ label: "Читать далее →", href: b.href }], cover: 'flex: 0 0 64px; height: 90px; border-radius: 2px 6px 6px 2px; background: ' + (i % 2 ? '#02234C' : '#F5872A') + '; box-shadow: inset 6px 0 0 ' + (i % 2 ? '#0B3466' : '#D96F15') + '; color: ' + (i % 2 ? '#FFFFFF' : '#02234C') + '; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px 4px 6px 10px; box-sizing: border-box; font-family: Manrope, sans-serif; font-size: 10px; line-height: 1.15; font-weight: 800' })),
       card: TODAY_CARD,
+      quote: quoteView(this.state.quote),
       rabash: RABASH_TODAY,
       api: SUBSCRIBE_URL,
       blog: BLOG,
