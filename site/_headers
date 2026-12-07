@@ -1,6 +1,12 @@
 /*.dc.html
   Content-Type: text/html; charset=utf-8
 
+/sw.js
+  Cache-Control: no-cache
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+
 /_blob/092fa3f96909727edec199664d89e642
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable

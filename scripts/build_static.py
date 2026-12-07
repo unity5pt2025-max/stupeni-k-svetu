@@ -11,6 +11,14 @@ os.makedirs(os.path.join(out, '_blob'))
 
 VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
 used = set()
+APP_HEAD = ('<link rel="manifest" href="/manifest.webmanifest">\n'
+    '<meta name="theme-color" content="#02234C">\n'
+    '<link rel="icon" type="image/png" sizes="32x32" href="/app/favicon-32.png">\n'
+    '<link rel="apple-touch-icon" href="/app/apple-touch-icon.png">\n'
+    '<meta name="mobile-web-app-capable" content="yes">\n'
+    '<meta name="apple-mobile-web-app-capable" content="yes">\n'
+    '<meta name="apple-mobile-web-app-title" content="Ступени">\n'
+    '<script src="/app/install.js" defer></script>\n')
 for name in sorted(os.listdir(src)):
     if not name.endswith('.dc.html'):
         continue
@@ -19,6 +27,8 @@ for name in sorted(os.listdir(src)):
     html = html.replace('<script src="./support.js"></script>', '<script src="/support.js"></script>', 1)
     if 'name="viewport"' not in html:
         html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + VIEWPORT, 1)
+    # приложение на телефон: значок, описание, работа без интернета
+    html = html.replace('</head>', APP_HEAD + '</head>', 1)
     used.update(re.findall(r'/_blob/([a-f0-9]{32})', html))
     open(os.path.join(out, name), 'w', encoding='utf-8').write(html)
     if name == 'Main.dc.html':
@@ -28,6 +38,10 @@ for name in sorted(os.listdir(src)):
             html.replace('content="https://stupeni-k-svetu.pages.dev/"', 'content="https://stupeni-k-svetu.pages.dev/svet"'))
 
 shutil.copy(os.path.join(os.path.dirname(here), 'static', 'support.js'), os.path.join(out, 'support.js'))
+# файлы приложения на телефон
+for f in ('sw.js', 'manifest.webmanifest', 'offline.html'):
+    shutil.copy(os.path.join(os.path.dirname(here), 'static', f), os.path.join(out, f))
+shutil.copytree(os.path.join(os.path.dirname(here), 'static', 'app'), os.path.join(out, 'app'))
 # файлы подтверждения сайта для Google
 sdir = os.path.join(os.path.dirname(here), 'static')
 for f in os.listdir(sdir):
@@ -42,7 +56,9 @@ open(os.path.join(out, 'sitemap.xml'), 'w', encoding='utf-8').write(
     + ''.join('  <url><loc>%s</loc></url>\n' % u for u in urls) + '</urlset>\n')
 open(os.path.join(out, 'robots.txt'), 'w', encoding='utf-8').write('User-agent: *\nAllow: /\n\nSitemap: ' + BASE + 'sitemap.xml\n')
 
-headers = ['/*.dc.html', '  Content-Type: text/html; charset=utf-8', '']
+headers = ['/*.dc.html', '  Content-Type: text/html; charset=utf-8', '',
+           '/sw.js', '  Cache-Control: no-cache', '',
+           '/manifest.webmanifest', '  Content-Type: application/manifest+json', '']
 missing = []
 for bid in sorted(used):
     found = None
