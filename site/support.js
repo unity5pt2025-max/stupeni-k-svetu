@@ -258,22 +258,51 @@
     DO:[18.7,-70.2,'Доминикана'],CU:[21.5,-77.8,'Куба'],EC:[-1.8,-78.2,'Эквадор'],BO:[-16.3,-63.6,'Боливия'],PY:[-23.4,-58.4,'Парагвай']
   };
   let started = false;
+  function word(n) { const a = n % 10, b = n % 100; return (a === 1 && b !== 11) ? 'посещение' : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? 'посещения' : 'посещений'; }
   function draw(el, counts) {
     el.innerHTML = '';
     const max = Math.max(1, ...Object.values(counts));
-    Object.keys(counts).forEach((code) => {
+    // подсказка: страна и число посещений (мышкой, пальцем или клавиатурой)
+    const tip = document.createElement('span');
+    tip.setAttribute('role', 'status');
+    tip.style.cssText = 'position:absolute;z-index:2;display:none;padding:5px 10px;border-radius:8px;background:#FFFFFF;color:#02234C;font:600 13px/1.3 Inter,system-ui,sans-serif;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,0.3);pointer-events:none';
+    let pinned = null;
+    const show = (hit, text) => {
+      tip.textContent = text;
+      tip.style.display = 'block';
+      const W = el.clientWidth, H = el.clientHeight, tw = tip.offsetWidth, th = tip.offsetHeight;
+      const cx = hit.offsetLeft + hit.offsetWidth / 2, cy = hit.offsetTop + hit.offsetHeight / 2;
+      let left = Math.max(4, Math.min(W - tw - 4, cx - tw / 2));
+      let top = cy - th - 12; if (top < 4) top = cy + 14;
+      tip.style.left = left + 'px'; tip.style.top = Math.min(H - th - 4, top) + 'px';
+    };
+    const hide = () => { if (!pinned) tip.style.display = 'none'; };
+    // крупные кружки снизу, мелкие сверху — чтобы соседние страны не закрывали друг друга
+    Object.keys(counts).sort((p, q) => counts[q] - counts[p]).forEach((code) => {
       const c = C[code];
       if (!c) return;
       const n = counts[code];
       const size = Math.round(7 + 9 * Math.sqrt(n / max));
       const x = (c[1] + 180) / 360 * 100;
       const y = (78 - c[0]) / 135 * 100;
+      const text = c[2] + ' — ' + n + ' ' + word(n);
+      const hit = document.createElement('span');
+      const box = Math.max(16, size + 6);
+      hit.tabIndex = 0;
+      hit.setAttribute('aria-label', text);
+      hit.style.cssText = 'position:absolute;left:calc(' + x.toFixed(1) + '% - ' + box / 2 + 'px);top:calc(' + y.toFixed(1) + '% - ' + box / 2 + 'px);width:' + box + 'px;height:' + box + 'px;display:flex;align-items:center;justify-content:center;cursor:pointer;outline:none';
       const d = document.createElement('span');
-      d.title = c[2] + ' — ' + n;
-      d.setAttribute('aria-label', c[2] + ': ' + n);
-      d.style.cssText = 'position:absolute;left:calc(' + x.toFixed(1) + '% - ' + size / 2 + 'px);top:calc(' + y.toFixed(1) + '% - ' + size / 2 + 'px);width:' + size + 'px;height:' + size + 'px;border-radius:50%;background:#F5872A;box-shadow:0 0 10px 3px rgba(245,135,42,0.5);cursor:default';
-      el.appendChild(d);
+      d.style.cssText = 'width:' + size + 'px;height:' + size + 'px;border-radius:50%;background:#F5872A;box-shadow:0 0 10px 3px rgba(245,135,42,0.5)';
+      hit.appendChild(d);
+      hit.addEventListener('mouseenter', () => show(hit, text));
+      hit.addEventListener('mouseleave', hide);
+      hit.addEventListener('focus', () => show(hit, text));
+      hit.addEventListener('blur', () => { pinned = null; hide(); });
+      hit.addEventListener('click', (e) => { e.stopPropagation(); pinned = pinned === hit ? null : hit; if (pinned) show(hit, text); else hide(); });
+      el.appendChild(hit);
     });
+    el.appendChild(tip);
+    el.addEventListener('click', () => { pinned = null; hide(); });
   }
   function today() { const t = new Date(); return t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate(); }
   function seenToday() { try { return localStorage.getItem('sv-visit') === today(); } catch (e) { return true; } }
