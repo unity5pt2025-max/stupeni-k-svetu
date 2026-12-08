@@ -397,6 +397,30 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 </div>
 </section>
 
+<section id="readers" style="max-width: 1180px; margin: 0 auto; padding: 40px 24px 24px">
+<h2 style="margin: 0 0 18px; font-family: Manrope, sans-serif; font-size: 34px; font-weight: 800; color: #02234C">Что говорят читатели</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 24px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{reviews}}" as="r" hint-placeholder-count="3">
+<figure style="margin: 0; padding: 20px 22px; background: #FFFFFF; border: 1px solid #D3DEEC; border-left: 4px solid #F5872A; border-radius: 14px">
+<blockquote style="margin: 0; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 20px; line-height: 1.45; color: #02234C">{{r.text}}</blockquote>
+<figcaption style="margin-top: 8px; font-size: 14px; font-weight: 600; color: #50637D">— {{r.name}}</figcaption>
+</figure>
+</sc-for>
+<sc-if value="{{moreReviews}}"><button type="button" onClick="{{showMoreReviews}}" style="align-self: flex-start; padding: 10px 18px; border: 1px solid #D3DEEC; background: #FFFFFF; color: #02234C; border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer">Ещё отзывы</button></sc-if>
+<sc-if value="{{noReviews}}"><p style="margin: 0; padding: 20px 22px; background: #F6F9FD; border: 1px dashed #D3DEEC; border-radius: 14px; color: #50637D">Здесь появятся ваши отзывы. Станьте первым, кто поделится!</p></sc-if>
+</div>
+<form id="review" novalidate onSubmit="{{sendReview}}" style="margin: 0; padding: 28px; background: #EAF1FA; border-radius: 18px; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: Manrope, sans-serif; font-size: 22px; font-weight: 800; color: #02234C">Поделитесь, что отозвалось</h3>
+<input aria-label="Ваше имя" placeholder="Ваше имя (можно «Аноним»)" maxlength="28" value="{{revName}}" onInput="{{onRevName}}" style="padding: 12px 14px; border: 1px solid #D3DEEC; border-radius: 10px; font: inherit; color: #02234C; background: #FFFFFF">
+<textarea aria-label="Ваш отзыв" rows="4" maxlength="500" placeholder="Что вы почувствовали, прочитав или посмотрев? (до 500 знаков)" value="{{revText}}" onInput="{{onRevText}}" style="padding: 12px 14px; border: 1px solid #D3DEEC; border-radius: 10px; font: inherit; color: #02234C; background: #FFFFFF; resize: vertical"></textarea>
+<button type="submit" style="align-self: flex-start; padding: 12px 24px; border: none; background: #F5872A; color: #02234C; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer">Отправить</button>
+<sc-if value="{{revNote}}"><span role="status" style="font-size: 15px; font-weight: 600; color: {{revColor}}">{{revNote}}</span></sc-if>
+<span style="font-size: 13px; color: #50637D">Отзывы появляются на сайте после проверки.</span>
+</form>
+</div>
+</section>
+
 <section id="share" style="max-width: 1180px; margin: 0 auto; padding: 24px 24px 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 24px">
 <div style="padding: 28px; border: 1px solid #D3DEEC; border-radius: 18px; display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-family: Manrope, sans-serif; font-size: 24px; font-weight: 800; color: #02234C">Поделитесь с теми, кому это близко</h2>
@@ -682,6 +706,7 @@ const QUOTE_FALLBACK = [
   { t: "«Люби ближнего твоего, как самого себя» — великое правило Торы.", au: "Рабби Акива", so: "Берешит Рабба 24:7" },
   { t: "Из сказанного следует, что о камень спотыкаются только из-за недостатка веры.", au: "РАБАШ", so: "" }
 ];
+let READER_REVIEWS = [];
 const QUOTE_DAY = Math.floor(Date.now() / 864e5);
 function quoteView(q) {
   const n = (q.t || '').length;
@@ -695,6 +720,7 @@ function quoteStart() {
 function quoteLoad() {
   const unq = (t) => t.replace(/([^\n])[ \t]*\n(?!\n)[ \t]*/g, "$1 ").replace(/^[\s«»"“”„]+/, "").replace(/[\s«»"“”]+$/, "");
   return fetch(DREVO_API + "?action=data&_=" + Date.now(), { cache: "no-store" }).then((r) => r.json()).then((j) => {
+    READER_REVIEWS = (j.reviews || []).map((r) => ({ name: String(r[0] || 'Аноним').trim().replace(/ · Ступени$/, ''), text: String(r[1] || '').trim() })).filter((r) => r.text);
     const ok = [];
     (j && j.quotes || []).forEach((r, i) => {
       if (i === 0 && /цитат/i.test(r[0] || "")) return;
@@ -839,7 +865,7 @@ class Component extends DCLogic {
   }
   componentDidMount() {
     if (super.componentDidMount) super.componentDidMount();
-    quoteLoad().then((q) => this.setState({ quote: q })).catch(() => {});
+    quoteLoad().then((q) => this.setState({ quote: q, reviews: READER_REVIEWS })).catch(() => {});
   }
   renderVals() {
     const { open, page, media, music } = this.state;
@@ -957,6 +983,25 @@ class Component extends DCLogic {
         fetch(SUBSCRIBE_URL, { method: 'POST', mode: 'no-cors', body })
           .then(() => this.setState({ subNote: 'Спасибо! Вы подписаны.', subOk: true, email: '' }))
           .catch(() => this.setState({ subNote: 'Не получилось отправить. Попробуйте ещё раз чуть позже.', subOk: false }));
+      },
+      reviews: (this.state.reviews || []).slice(-12).reverse().slice(0, this.state.revShown || 3),
+      moreReviews: (this.state.reviews || []).slice(-12).length > (this.state.revShown || 3),
+      showMoreReviews: () => this.setState({ revShown: (this.state.revShown || 3) + 3 }),
+      noReviews: !(this.state.reviews || []).length,
+      revName: this.state.revName || '',
+      revText: this.state.revText || '',
+      onRevName: (e) => this.setState({ revName: e.target.value, revNote: '' }),
+      onRevText: (e) => this.setState({ revText: e.target.value, revNote: '' }),
+      revNote: this.state.revNote || '',
+      revColor: this.state.revOk ? '#1E6B3A' : '#A42A00',
+      sendReview: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const text = (this.state.revText || '').trim();
+        if (text.length < 3) { this.setState({ revNote: 'Напишите хотя бы несколько слов.', revOk: false }); return; }
+        const name = ((this.state.revName || '').trim() || 'Аноним').slice(0, 28) + ' · Ступени';
+        fetch(DREVO_API, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ type: 'review', n: name, text: text.slice(0, 500) }) })
+          .then(() => this.setState({ revNote: 'Спасибо! Ваш отзыв появится на сайте после проверки.', revOk: true, revText: '', revName: '' }))
+          .catch(() => this.setState({ revNote: 'Не получилось отправить. Попробуйте ещё раз чуть позже.', revOk: false }));
       },
       q: this.state.q || '',
       onQ: (e) => this.setState({ q: e.target.value }),
