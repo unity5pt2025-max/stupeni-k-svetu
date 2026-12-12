@@ -748,13 +748,16 @@ const pickCard = () => {
   const t = new Date();
   const today = t.getFullYear() * 10000 + (t.getMonth() + 1) * 100 + t.getDate();
   const nowMin = t.getHours() * 60 + t.getMinutes();
+  // Открытка «Шаббат», которая кончается в субботу, без своего until действует в субботу до 18:00.
+  const isSat = (d) => { const [dd, mm, yy] = d.split('.'); return new Date(+yy, +mm - 1, +dd).getDay() === 6; };
+  const untilOf = (c) => c.until || (/шаббат/i.test(c.label) && isSat(c.to) ? "18:00" : null);
   const now = CARDS.filter(c => num(c.from) <= today && today <= num(c.to)
     && !(c.after && today === num(c.from) && nowMin < mins(c.after))
-    && !(c.until && today === num(c.to) && nowMin >= mins(c.until)));
+    && !(untilOf(c) && today === num(c.to) && nowMin >= mins(untilOf(c))));
   const single = now.filter(c => c.from === c.to);
   let list = single.length ? single : now;
-  // Шаббат вышел (у субботней открытки прошло время until): сначала идущий праздник, иначе «Картинка дня» на завтра.
-  const ended = CARDS.some(c => c.until && c.from === c.to && num(c.to) === today && nowMin >= mins(c.until));
+  // Шаббат вышел: сначала идущий праздник, иначе «Картинка дня» на завтра.
+  const ended = CARDS.some(c => /шаббат/i.test(c.label) && untilOf(c) && num(c.to) === today && nowMin >= mins(untilOf(c)));
   if (ended && !single.length) {
     const going = now.filter(c => num(c.to) > today);
     const tm = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1);
