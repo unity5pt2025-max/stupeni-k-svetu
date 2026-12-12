@@ -923,8 +923,25 @@ const FILMS = [
   { title: "«Мы»", note: "Фильм Василия Карпелюка · Михаэль Лайтман", href: "https://www.youtube.com/watch?v=ES7kBR5uX68", date: "" },
   { title: "Как я встретился с каббалой", note: "Михаэль Лайтман · Открытый телеканал", href: "https://www.youtube.com/watch?v=FZRRvC9pqcI", date: "" },
   { title: "АРИ", note: "Фильм Семёна Винокура · Открытый телеканал", href: "https://www.youtube.com/watch?v=x1fwGKJ3iRQ", date: "" },
-  { title: "«Точка в сердце»", note: "Фильм с Александром Демидовым · Михаэль Лайтман", href: "https://www.youtube.com/watch?v=wUYPQqCZWVY", date: "" }
+  { title: "«Точка в сердце»", note: "Фильм с Александром Демидовым · Михаэль Лайтман", href: "https://www.youtube.com/watch?v=wUYPQqCZWVY", date: "" },
+  { title: "«Молитва каббалиста»", note: "Воспоминания рабанит Фейги Ашлаг о РАБАШе · Между нами", href: "https://www.youtube.com/watch?v=HYKgPAyUUbs", date: "20.12.2026" }
 ];
+// Серия «Молитва каббалиста»: до выхода полного фильма (20.12.2026, 10:00 по Киеву) на его месте стоит последний вышедший выпуск.
+const SERIES = {
+  film: "HYKgPAyUUbs", premiere: 20,
+  eps: [["buO8j8Zzjfk", 13], ["inHKWKNgB5k", 14], ["fRHH6D0xyKg", 15], ["3mEhj-ISH3s", 16], ["LVIj0HlTCLQ", 17], ["trjgpx7K-QY", 18], ["rSPq0N9jCwc", 19]]
+};
+(() => {
+  const i = FILMS.findIndex((f) => f.href.includes(SERIES.film));
+  if (i < 0) return;
+  const at = (day) => Date.UTC(2026, 11, day, 8); // 10:00 по Киеву
+  const now = Date.now();
+  if (now >= at(SERIES.premiere)) return;
+  const out = SERIES.eps.filter((e) => now >= at(e[1]));
+  if (!out.length) { FILMS.splice(i, 1); return; }
+  const n = out.length, id = out[n - 1][0];
+  FILMS[i] = { ...FILMS[i], title: "«Молитва каббалиста» · выпуск " + n + " из 7", note: "Воспоминания рабанит Фейги Ашлаг о РАБАШе · полный фильм — 20.12", href: "https://www.youtube.com/watch?v=" + id };
+})();
 function rnd(i) { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); }
 const DUST = Array.from({ length: 24 }, (_, i) => ({ style: 'position: absolute; width: ' + (rnd(i + 2) > 0.6 ? 4 : 3) + 'px; height: ' + (rnd(i + 2) > 0.6 ? 4 : 3) + 'px; border-radius: 50%; background: #F5C48E; left: ' + (rnd(i + 9) * 100).toFixed(1) + '%; top: ' + (30 + rnd(i + 17) * 70).toFixed(1) + '%; animation: float ' + (4 + rnd(i + 4) * 5).toFixed(1) + 's ease-in ' + (rnd(i + 6) * 6).toFixed(1) + 's infinite' }));
 const VISITORS = [[22, 32], [48, 28], [52, 36], [57, 30], [70, 44], [30, 60], [80, 66]].map((p) => 'position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #F5872A; box-shadow: 0 0 10px 3px rgba(245,135,42,0.5); left: ' + p[0] + '%; top: ' + p[1] + '%');
