@@ -42,6 +42,9 @@ shutil.copy(os.path.join(os.path.dirname(here), 'static', 'support.js'), os.path
 for f in ('sw.js', 'manifest.webmanifest', 'offline.html'):
     shutil.copy(os.path.join(os.path.dirname(here), 'static', f), os.path.join(out, f))
 shutil.copytree(os.path.join(os.path.dirname(here), 'static', 'app'), os.path.join(out, 'app'))
+# видео сайта (короткие ролики, которые ещё не вышли на YouTube)
+if os.path.isdir(os.path.join(os.path.dirname(here), 'static', 'video')):
+    shutil.copytree(os.path.join(os.path.dirname(here), 'static', 'video'), os.path.join(out, 'video'), dirs_exist_ok=True)
 # файлы подтверждения сайта для Google
 sdir = os.path.join(os.path.dirname(here), 'static')
 for f in os.listdir(sdir):
