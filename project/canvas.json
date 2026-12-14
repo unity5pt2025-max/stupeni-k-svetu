@@ -143,6 +143,15 @@
       "title": "Стенограмма 13.12.2026",
       "expand": "fill",
       "is_interactive": true
+    },
+    "Lesson-2026-12-14.dc.html": {
+      "x": 20400,
+      "y": 0,
+      "w": 1280,
+      "h": 8000,
+      "title": "Стенограмма 14.12.2026",
+      "expand": "fill",
+      "is_interactive": true
     }
   },
   "order": [
@@ -160,7 +169,8 @@
     "Lesson-2026-12-10.dc.html",
     "Lesson-2026-12-11.dc.html",
     "Lesson-2026-12-12.dc.html",
-    "Lesson-2026-12-13.dc.html"
+    "Lesson-2026-12-13.dc.html",
+    "Lesson-2026-12-14.dc.html"
   ],
   "notes": {},
   "designSystems": []
