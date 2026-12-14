@@ -45,6 +45,9 @@ shutil.copytree(os.path.join(os.path.dirname(here), 'static', 'app'), os.path.jo
 # видео сайта (короткие ролики, которые ещё не вышли на YouTube)
 if os.path.isdir(os.path.join(os.path.dirname(here), 'static', 'video')):
     shutil.copytree(os.path.join(os.path.dirname(here), 'static', 'video'), os.path.join(out, 'video'), dirs_exist_ok=True)
+# «Книга в открытках» (Этапы развития души)
+if os.path.isdir(os.path.join(os.path.dirname(here), 'static', 'kniga')):
+    shutil.copytree(os.path.join(os.path.dirname(here), 'static', 'kniga'), os.path.join(out, 'kniga'), dirs_exist_ok=True)
 # файлы подтверждения сайта для Google
 sdir = os.path.join(os.path.dirname(here), 'static')
 for f in os.listdir(sdir):
@@ -53,7 +56,7 @@ for f in os.listdir(sdir):
 
 # карта сайта и robots.txt для поисковиков
 BASE = 'https://stupeni-k-svetu.pages.dev/'
-urls = [BASE] + sorted(BASE + f for f in os.listdir(out) if f.endswith('.dc.html') and f != 'Main.dc.html')
+urls = [BASE, BASE + 'kniga/'] + sorted(BASE + f for f in os.listdir(out) if f.endswith('.dc.html') and f != 'Main.dc.html')
 open(os.path.join(out, 'sitemap.xml'), 'w', encoding='utf-8').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join('  <url><loc>%s</loc></url>\n' % u for u in urls) + '</urlset>\n')

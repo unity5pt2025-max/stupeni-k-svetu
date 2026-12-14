@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Книга в открытках</title>
+<meta property="og:title" content="Книга в открытках · Этапы развития души">
+<meta property="og:description" content="Отрывки из книги «Этапы развития души» о вере, молитве, любви к товарищам и единстве. Сохраняйте и делитесь.">
+<meta property="og:image" content="https://stupeni-k-svetu.pages.dev/kniga/og.jpg">
+<meta property="og:url" content="https://stupeni-k-svetu.pages.dev/kniga/">
+<link rel="icon" href="/app/icon-192.png">
+<meta name="description" content="Книга в открытках: 20 отрывков из книги «Этапы развития души» — Бааль Сулам, Рабаш и великие каббалисты о вере, молитве, любви к товарищам и единстве.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6efe4,#1a1210);--ink:light-dark(#1d1b22,#efe9dc);--soft:light-dark(#5e5866,#b8b1a4);--gold:light-dark(#9a7426,#d9b765);--line:light-dark(#ddd0bc,#3a2a24);--panel:light-dark(#fffaf2,#261a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:radial-gradient(ellipse at 25% 40%,#4a2018,#1c0d0b 75%);color:#f3ecdc}
+.cover{width:100%;border-radius:3px 8px 8px 3px;box-shadow:0 30px 50px #000a}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.book{aspect-ratio:3/4.3;border-radius:4px 10px 10px 4px;background:linear-gradient(135deg,#2a3160,#151936);box-shadow:inset 10px 0 0 #0d1028,inset 12px 0 0 #c9a54a33,0 30px 50px #0008;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 22px 28px 34px;overflow:hidden}
+.book svg{position:absolute;inset:0;width:100%;height:100%}
+.book h2{position:relative;font-size:clamp(30px,4vw,40px);color:#f6e7bf}
+.book p{position:relative;margin:.6em 0 0;font-size:13px;color:#d9c79a;font-style:italic}
+.hero h1{font-size:clamp(36px,5.5vw,56px);color:#f6e7bf}
+.hero .sub{font-size:clamp(17px,2vw,20px);color:#d8d0bf;max-width:36em;margin:.8em 0 1.4em}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.b1,.b2{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #d9b765;display:inline-flex;align-items:center;text-decoration:none;font-size:15px}
+.b1{background:#d9b765;color:#17130a}
+.b2{background:none;color:#f3ecdc}
+.note{font-size:13px;color:#a9a294;margin-top:14px}
+@media(max-width:640px){.hero .wrap{grid-template-columns:1fr}.cover{max-width:220px;margin:0 auto;display:block}}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <img class="cover" src="cover.jpg" alt="Обложка книги «Этапы развития души»">
+    <div>
+      <h1>Книга в открытках</h1>
+      <p class="sub">Отрывки из книги «Этапы развития души»: Бааль Сулам, Рабаш и великие каббалисты о вере, молитве, любви к товарищам и единстве. Листайте как книгу, сохраняйте и делитесь.</p>
+      <div class="btns">
+        <a class="b1" href="#cards">Открыть открытки</a>
+        <a class="b2" href="/">На главную «Ступени к свету»</a>
+      </div>
+      
+    </div>
+  </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}
+.chips,.seg{display:flex;flex-wrap:wrap;gap:6px}
+.chip,.seg button{min-height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:15px}
+.chip[aria-pressed=true]{background:var(--c,#333);border-color:var(--c,#333);color:#fff}
+.seg{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;min-height:36px;background:none}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<nav class="bar" id="cards" aria-label="Темы и вид">
+  <div class="wrap">
+    <div class="chips" id="chips"></div>
+    <div class="ctl">
+      <div class="seg" id="view"><button data-v="grid" aria-pressed="true">Все сразу</button><button data-v="book" aria-pressed="false">Листать</button></div>
+      <div class="seg" id="tone"><button data-t="light" aria-pressed="true">Светлые</button><button data-t="dark" aria-pressed="false">Тёмные</button></div>
+    </div>
+  </div>
+</nav>
+
+<style>
+.stage{padding-top:24px}
+.thead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.thead h2{font-size:clamp(30px,4vw,40px)}
+.thead span{color:var(--soft);font-size:15px}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scroll-behavior:smooth}
+.track>.slot{flex:0 0 min(460px,88%);scroll-snap-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px}
+.grid .slot{scroll-margin-top:90px}
+.card{aspect-ratio:4/5;border-radius:14px;padding:clamp(20px,4%,34px);display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 30%,var(--kg),var(--k) 70%);color:var(--kt);box-shadow:0 14px 30px #0002;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:10px;border:1px solid var(--ka);border-radius:8px;opacity:.45;pointer-events:none}
+.card .tt{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:15px;color:var(--ka)}
+.card blockquote{margin:auto 0;text-wrap:pretty;font-size:var(--fs,17px);line-height:1.5}
+.card .src{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:17px;color:var(--ka);text-align:right;margin-top:10px}
+.card .foot{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--ka);opacity:.75;margin-top:8px;padding-top:6px;font-size:11.5px;letter-spacing:.02em}
+.grid .card blockquote{font-size:calc(var(--fs,17px)*.82)}
+.grid .card .src{font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.acts button,.acts a{display:inline-flex;align-items:center;text-decoration:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:14px}
+.pager{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:6px}
+.pager button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:22px}
+.pager span{color:var(--soft);font-size:15px;min-width:5em;text-align:center}
+.hid{display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+<main class="band stage">
+  <div class="wrap">
+    <div class="thead"><h2 id="th"></h2><span id="tc"></span></div>
+    <div id="box" class="track"></div>
+    <div class="pager" id="pager"><button id="prev" aria-label="Предыдущая открытка">‹</button><span id="pos"></span><button id="next" aria-label="Следующая открытка">›</button></div>
+  </div>
+</main>
+
+<style>
+.how{border-top:1px solid var(--line)}
+.how .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+.how h3{font-size:24px;margin-bottom:6px}
+.how p{margin:0;color:var(--soft)}
+</style>
+<section class="band how">
+  <div class="wrap">
+    <div><h3>У каждой открытки своя ссылка</h3><p>Пост в Telegram-канале ведёт сразу на нужную открытку, а не на всю страницу.</p></div>
+    <div><h3>Сохранить и переслать</h3><p>«Скачать» сохранит картинку, а «Поделиться» на телефоне откроет Telegram, WhatsApp и другие приложения.</p></div>
+    <div><h3>Каждая тема своего цвета</h3><p>Все цвета взяты из обложки книги: вера шоколадная, молитва янтарная, любовь к товарищам винная, единство оливковое с золотом.</p></div>
+  </div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const T={
+ vera:{n:'Вера',c:'#6b4a3a',d:['#2b1d1b','#f4ece3'],g:['#4f3428','#fbf6ef'],t:['#f1e6d4','#3a2622'],a:['#d6b25e','#8a6a2e']},
+ molitva:{n:'Молитва',c:'#8a5a2b',d:['#36231a','#f6ebd9'],g:['#64422a','#fdf6ea'],t:['#f5e9d6','#3d2816'],a:['#e0b46e','#9a6a26']},
+ tovarishchi:{n:'Любовь к товарищам',c:'#7a3330',d:['#391a1b','#f5e6df'],g:['#5e2c29','#fcf4ef'],t:['#f4e4da','#42201f'],a:['#dcaa78','#9a5a3c']},
+ edinstvo:{n:'Единство',c:'#5c5630',d:['#29271a','#eeebd9'],g:['#4b472c','#faf8ee'],t:['#efe9d4','#2f2c18'],a:['#cbb468','#7d6a28']}
+};
+const C=[
+{
+"id": "vera-1",
+"th": "vera",
+"s": "Рабаш. Письмо 76",
+"x": "Известно, что «полна земля славой Его». И так должен каждый человек верить, как сказано: «Небо и землю Я наполняю». Но Творец делает скрытие, чтобы не могли это видеть, – для того, чтобы был выбор, и тогда есть место вере – верить, что Творец «наполняет все миры и управляет всеми мирами». И после того, как человек занимается Торой и заповедями и выполняет заповедь выбора, тогда раскрывает Творец Себя человеку и тогда он видит, что Творец властвует над миром."
+},
+{
+"id": "vera-2",
+"th": "vera",
+"s": "Рабаш. Статья 36 (1986)",
+"x": "Человек должен знать, что основной грех, наносящий ущерб и из которого исходят все остальные грехи, – в том, что человек не старается, чтобы его вера была постоянной, а удовлетворяется частичной верой. И об этом сказано в «Предисловии к ТЭС» (п. 14), что если бы была у человека постоянная вера, она не дала бы ему согрешить."
+},
+{
+"id": "vera-3",
+"th": "vera",
+"s": "Бааль Сулам. Шамати, 199",
+"x": "У каждого человека из Исраэля есть внутренняя точка в сердце, и это свойство простой веры. И она относится к наследию наших предков, которые стояли на горе Синай. Только ее покрывает много оболочек 'клипот', т.е. много видов облачений «ло лишма». И нужно снять все эти клипот. И основа его будет чистой, ибо он будет в свойстве «одной лишь веры», без всякой поддержки и помощи со стороны."
+},
+{
+"id": "vera-4",
+"th": "vera",
+"s": "Рабаш. Необходимо и важно учиться вере",
+"x": "Человек не терпит веру выше знания, потому что природа человека такова, что он считается с тем, что постигает разумом, ибо к этому его обязывает знание."
+},
+{
+"id": "vera-5",
+"th": "vera",
+"s": "Рабаш. Статья 16 (1990)",
+"x": "Когда у человека есть вера, он не убегает из системы, то есть, когда говорит, что он видит, что Творец, страшно сказать, не слышит его молитву, поэтому ему некому молиться. Но он верит, что Творец слышит его молитву, и Творец сообщает ему о том, что Он знает, в каком низменном состоянии находится человек, что никогда бы не подумал, что он настолько погружен в любовь к себе."
+},
+{
+"id": "molitva-1",
+"th": "molitva",
+"s": "Рабаш. Статья 13 (1986)",
+"x": "Почему же Творец ожесточил сердце человека, так что он не может сам победить в войне с эгоизмом? Ответ: для того, чтобы человек воззвал к Творцу. И благодаря этому у него появится сосуд. Тогда Творец сможет внести в этот сосуд, в его среду буквы Торы. Это и есть душа, которую Творец дает человеку в помощь."
+},
+{
+"id": "molitva-2",
+"th": "molitva",
+"s": "Рабаш. Статья 3 (1989)",
+"x": "Сказано, «что врата молитвы закрылись, врата слез не закрыты». А объяснение следующее. Когда врата слез не закрыты? Когда человек уже прошел все ворота и видит, что все они закрыты перед ним. Тогда, в этом состоянии, у человека вырывается [плач] из глубины сердца."
+},
+{
+"id": "molitva-3",
+"th": "molitva",
+"s": "Рабаш. Статья 11 (1986)",
+"x": "В египетском изгнании сыновья Исраэля обрели сосуды, т.е. желание, чтобы Творец помог им выйти из изгнания. Ведь нет света без сосуда, и лишь когда молитва настоящая, поскольку человек видит, что нет у него никакой возможности спастись, но только Творец может помочь ему, – это называется истинной молитвой."
+},
+{
+"id": "molitva-4",
+"th": "molitva",
+"s": "Рабаш. Статья 19 (1988)",
+"x": "Следует понять, почему Шхина страдает, а Творец не поднимает её из праха. А мы должны просить у Творца, чтобы поднял её, а без нашей молитвы он не поднимет её, как сказано (в молитве после еды): «Милосердный, да поднимет Он упавший шатёр Давида». Это означает, что Ему нужно, чтобы мы попросили."
+},
+{
+"id": "molitva-5",
+"th": "molitva",
+"s": "Рабаш. Письмо 40",
+"x": "Есть молитва, то есть, чтобы Творец помог ему в том, чтобы почувствовал любовь товарища, и чтобы товарищ стал близок его сердцу."
+},
+{
+"id": "tovarishchi-1",
+"th": "tovarishchi",
+"s": "Ноам Элимелех. Сборник «Розы»",
+"x": "Человек должен всегда молиться за своего товарища, ведь для себя он не может много сделать, так как не может узник вызволить себя из тюрьмы. Но для товарища он получает ответ быстро. И каждый должен молиться за товарища. И получается, что каждый работает для другого, пока все они не получат ответ."
+},
+{
+"id": "tovarishchi-2",
+"th": "tovarishchi",
+"s": "Рабаш. Статья 30 (1988)",
+"x": "Любовь товарищей, построенная на фундаменте любви к ближнему, – благодаря чему мы можем достичь любви Творца, – вещь противоположная тому, что принято между товарищами. Это означает, что вопрос любви ближнего не в том, что товарищи будут любить меня, а это я должен любить товарищей."
+},
+{
+"id": "tovarishchi-3",
+"th": "tovarishchi",
+"s": "Рабаш. Статья 2 (1984)",
+"x": "Следует помнить, что группа была основана на любви к ближним. Иными словами, каждый должен получать от нее любовь к ближним и ненависть к собственной природе. При виде того, как товарищ прилагает старания ради самоотмены и любви к ближним, каждый проникнется намерениями товарищей."
+},
+{
+"id": "tovarishchi-4",
+"th": "tovarishchi",
+"s": "Рабаш. Письмо 40",
+"x": "Каждый подарок, который он дает товарищу [...] это как пуля, которая пробивает полость в камне, и, хотя первая пуля оставляет на камне лишь невидимую царапину, но вторая, которая бьет в то же место, уже выбивает зазубрину, а третья пробивает отверстие."
+},
+{
+"id": "tovarishchi-5",
+"th": "tovarishchi",
+"s": "Зоар для всех. Глава Ки-Тиса, п. 54",
+"x": "«Все товарищи, которые не любят друг друга, преждевременно уходят из мира. Все товарищи в дни рабби Шимона – между всеми товарищами была любовь душевная (нефеш) и духовная (руах). И поэтому в поколении рабби Шимона были раскрыты» тайны Торы."
+},
+{
+"id": "edinstvo-1",
+"th": "edinstvo",
+"s": "Рабаш. Статья 16 (1986)",
+"x": "«Расположился там Исраэль станом напротив горы». А мудрецы объяснили: «как один человек с единым сердцем», потому что каждый из народа полностью отрешился от себялюбия и тем самым сплотились воедино все индивидуумы в народе, став как одно сердце и как один человек. И лишь тогда стали пригодны для получения Торы."
+},
+{
+"id": "edinstvo-2",
+"th": "edinstvo",
+"s": "Сфат Эмет. Глава Ноах",
+"x": "Действительно, сила единства очень велика, чтобы пробудить силу корня с небес. Однако это должно быть «ради небес»."
+},
+{
+"id": "edinstvo-3",
+"th": "edinstvo",
+"s": "Зоар для всех. Глава Кдошим, п. 80",
+"x": "Со дня пребывания Исраэля в мире, они не пребывали перед Творцом в едином сердце и в едином желании так, как в тот день, когда стояли они на горе Синай."
+},
+{
+"id": "edinstvo-4",
+"th": "edinstvo",
+"s": "Рабаш. Письмо 34",
+"x": "Как известно в этом мире, если человек берет несколько веток вместе – разве может их сразу сломать? А когда берется одна ветка, то даже ребенок может ее сломать. И отсюда выходит, что не будет освобожден Исраэль, пока не станут единым союзом."
+},
+{
+"id": "edinstvo-5",
+"th": "edinstvo",
+"s": "Бааль Сулам. Поручительство, п. 18",
+"x": "Мудрец объяснил суть поручительства притчей о двух людях, плывущих в лодке. Один из них начал сверлить под собой, делая в лодке отверстие. Сказал ему товарищ: «Зачем ты сверлишь?» Отвечал тот: «Какая тебе разница? Ведь я сверлю под собой, а не под тобой!» Сказал он ему: «Глупец! Ведь мы оба погибнем в этой лодке, вдвоем!»"
+}
+];
+const $=s=>document.querySelector(s);
+let topic='all',view='grid',tone=1;
+const esc=s=>s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fs=x=>{const n=x.length;return n>440?'15.5px':n>370?'16.5px':n>300?'17.5px':n>230?'19px':n>160?'21px':'24px'};
+const list=()=>topic==='all'?C:C.filter(c=>c.th===topic);
+function chips(){
+ const all=[['all','Все темы','#4a2a22'],...Object.entries(T).map(([k,v])=>[k,v.n,v.c])];
+ $('#chips').innerHTML=all.map(([k,n,c])=>`<button class="chip" style="--c:${c}" data-k="${k}" aria-pressed="${k===topic}">${n}</button>`).join('');
+}
+function card(c){
+ const t=T[c.th];
+ return `<div class="slot" id="${c.id}"><article class="card" style="--k:${t.d[tone]};--kg:${t.g[tone]};--kt:${t.t[tone]};--ka:${t.a[tone]};--fs:${fs(c.x)}">
+ <div class="tt">${t.n}</div><blockquote>${esc(c.x)}</blockquote><div class="src">${esc(c.s)}</div>
+ <div class="foot"><span>Этапы развития души</span><span>Между нами о науке Каббала</span></div></article>
+ <div class="acts"><button data-a="copy" data-id="${c.id}">Копировать текст</button><button data-a="link" data-id="${c.id}">Ссылка</button><a class="dl" href="cards/${c.id}.png" download="${c.id}.png">Скачать</a><button data-a="share" data-id="${c.id}">Поделиться</button></div></div>`;
+}
+function draw(){
+ const L=list();
+ $('#th').textContent=topic==='all'?'Все темы':T[topic].n;
+ $('#tc').textContent=L.length+' '+(L.length<5?'открытки':'открыток');
+ const box=$('#box');box.className=view==='book'?'track':'grid';
+ box.innerHTML=L.map(card).join('');
+ $('#pager').classList.toggle('hid',view!=='book');
+ pos();
+}
+function idx(){const b=$('#box'),s=[...b.children];if(!s.length)return 0;const m=b.scrollLeft+b.clientWidth/2;let i=0,d=1e9;s.forEach((e,k)=>{const q=Math.abs(e.offsetLeft-b.offsetLeft+e.offsetWidth/2-m);if(q<d){d=q;i=k}});return i}
+function pos(){const n=$('#box').children.length;$('#pos').textContent=(idx()+1)+' из '+n}
+function go(d){const s=[...$('#box').children],i=Math.max(0,Math.min(s.length-1,idx()+d));s[i]?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}
+let tm;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),2200)}
+async function copy(s,m){try{await navigator.clipboard.writeText(s);toast(m)}catch(e){toast('Не удалось скопировать в этом окне')}}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;topic=b.dataset.k;chips();draw()});
+$('#view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;[...$('#view').children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('#tone').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tone=b.dataset.t==='light'?1:0;[...$('#tone').children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('#box').addEventListener('scroll',()=>{clearTimeout(window._p);window._p=setTimeout(pos,80)});
+$('#box').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=C.find(x=>x.id===b.dataset.id);
+ if(b.dataset.a==='copy')copy(c.x+'\n\n'+c.s+'\n«Этапы развития души»','Текст скопирован');
+ else if(b.dataset.a==='link')copy(location.origin+'/kniga/#'+c.id,'Ссылка на открытку скопирована');
+ else if(b.dataset.a==='share'){const u=location.origin+'/kniga/#'+c.id;if(navigator.share){fetch('cards/'+c.id+'.png').then(r=>r.blob()).then(bl=>{const f=new File([bl],c.id+'.png',{type:'image/png'});const d={title:'Этапы развития души',text:c.s,url:u};if(navigator.canShare&&navigator.canShare({files:[f]}))d.files=[f];return navigator.share(d)}).catch(()=>{})}else copy(u,'Ссылка на открытку скопирована')}});
+$('#prev').addEventListener('click',()=>go(-1));$('#next').addEventListener('click',()=>go(1));
+document.addEventListener('keydown',e=>{if(view!=='book'||e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+function hash(){const h=location.hash.slice(1),c=C.find(x=>x.id===h);if(c){topic='all';chips();draw();setTimeout(()=>document.getElementById(h)?.scrollIntoView({block:'nearest',inline:'center'}),50)}}
+window.addEventListener('hashchange',hash);
+chips();draw();hash();
+}
+</script>
+</body>
+</html>
