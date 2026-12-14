@@ -74,7 +74,7 @@ button{font:inherit;cursor:pointer}
   <div class="wrap">
     <div class="chips" id="chips"></div>
     <div class="ctl">
-      <div class="seg" id="view"><button data-v="grid" aria-pressed="true">Все сразу</button><button data-v="book" aria-pressed="false">Листать</button></div>
+      <div class="seg" id="view"><button data-v="rows" aria-pressed="true">Лента</button><button data-v="grid" aria-pressed="false">Все сразу</button><button data-v="book" aria-pressed="false">Листать</button></div>
       <div class="seg" id="tone"><button data-t="light" aria-pressed="true">Светлые</button><button data-t="dark" aria-pressed="false">Тёмные</button></div>
     </div>
   </div>
@@ -102,6 +102,18 @@ button{font:inherit;cursor:pointer}
 .pager{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:6px}
 .pager button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:22px}
 .pager span{color:var(--soft);font-size:15px;min-width:5em;text-align:center}
+.rows{display:grid;gap:30px}
+.row .rh{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.row h3{font-size:28px;margin:0}
+.row .rh span{color:var(--soft);font-size:15px}
+.row .ar{margin-left:auto;display:flex;gap:8px}
+.row .ar button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:22px}
+.rows .track>.slot{flex:0 0 min(300px,78%)}
+.rows .card blockquote{font-size:calc(var(--fs,17px)*.74)}
+.rows .card .src{font-size:15px}
+.rows .card{padding:20px}
+.rows .acts{gap:4px}.rows .acts button,.rows .acts a{min-height:38px;padding:0 10px;font-size:13px}
+.rows .card .foot{font-size:10px}
 .hid{display:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
@@ -260,7 +272,7 @@ const C=[
 }
 ];
 const $=s=>document.querySelector(s);
-let topic='all',view='grid',tone=1;
+let topic='all',view='rows',tone=1;
 const esc=s=>s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const fs=x=>{const n=x.length;return n>440?'15.5px':n>370?'16.5px':n>300?'17.5px':n>230?'19px':n>160?'21px':'24px'};
 const list=()=>topic==='all'?C:C.filter(c=>c.th===topic);
@@ -279,8 +291,11 @@ function draw(){
  const L=list();
  $('#th').textContent=topic==='all'?'Все темы':T[topic].n;
  $('#tc').textContent=L.length+' '+(L.length<5?'открытки':'открыток');
- const box=$('#box');box.className=view==='book'?'track':'grid';
- box.innerHTML=L.map(card).join('');
+ const box=$('#box');
+ if(view==='rows'){box.className='rows';
+  const ks=topic==='all'?Object.keys(T):[topic];
+  box.innerHTML=ks.map(k=>{const R=C.filter(c=>c.th===k);return `<section class="row"><div class="rh"><h3>${T[k].n}</h3><span>${R.length}</span><div class="ar"><button data-g="-1" aria-label="Назад">‹</button><button data-g="1" aria-label="Вперёд">›</button></div></div><div class="track">${R.map(card).join('')}</div></section>`}).join('');
+ }else{box.className=view==='book'?'track':'grid';box.innerHTML=L.map(card).join('');}
  $('#pager').classList.toggle('hid',view!=='book');
  pos();
 }
@@ -293,13 +308,13 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b
 $('#view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;[...$('#view').children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 $('#tone').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tone=b.dataset.t==='light'?1:0;[...$('#tone').children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 $('#box').addEventListener('scroll',()=>{clearTimeout(window._p);window._p=setTimeout(pos,80)});
-$('#box').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=C.find(x=>x.id===b.dataset.id);
+$('#box').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.g){const t=b.closest('.row').querySelector('.track');t.scrollBy({left:+b.dataset.g*t.clientWidth*.85,behavior:'smooth'});return}const c=C.find(x=>x.id===b.dataset.id);
  if(b.dataset.a==='copy')copy(c.x+'\n\n'+c.s+'\n«Этапы развития души»','Текст скопирован');
  else if(b.dataset.a==='link')copy(location.origin+'/kniga/#'+c.id,'Ссылка на открытку скопирована');
  else if(b.dataset.a==='share'){const u=location.origin+'/kniga/#'+c.id;if(navigator.share){fetch('cards/'+c.id+'.png').then(r=>r.blob()).then(bl=>{const f=new File([bl],c.id+'.png',{type:'image/png'});const d={title:'Этапы развития души',text:c.s,url:u};if(navigator.canShare&&navigator.canShare({files:[f]}))d.files=[f];return navigator.share(d)}).catch(()=>{})}else copy(u,'Ссылка на открытку скопирована')}});
 $('#prev').addEventListener('click',()=>go(-1));$('#next').addEventListener('click',()=>go(1));
 document.addEventListener('keydown',e=>{if(view!=='book'||e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
-function hash(){const h=location.hash.slice(1),c=C.find(x=>x.id===h);if(c){topic='all';chips();draw();setTimeout(()=>document.getElementById(h)?.scrollIntoView({block:'nearest',inline:'center'}),50)}}
+function hash(){const h=location.hash.slice(1),c=C.find(x=>x.id===h);if(c){topic='all';chips();draw();setTimeout(()=>document.getElementById(h)?.scrollIntoView({block:'center',inline:'center'}),80)}}
 window.addEventListener('hashchange',hash);
 chips();draw();hash();
 }
