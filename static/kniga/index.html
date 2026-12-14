@@ -285,7 +285,7 @@ function card(c){
  return `<div class="slot" id="${c.id}"><article class="card" style="--k:${t.d[tone]};--kg:${t.g[tone]};--kt:${t.t[tone]};--ka:${t.a[tone]};--fs:${fs(c.x)}">
  <div class="tt">${t.n}</div><blockquote>${esc(c.x)}</blockquote><div class="src">${esc(c.s)}</div>
  <div class="foot"><span>Этапы развития души</span><span>Между нами о науке Каббала</span></div></article>
- <div class="acts"><button data-a="copy" data-id="${c.id}">Копировать текст</button><button data-a="link" data-id="${c.id}">Ссылка</button><a class="dl" href="cards/${c.id}.png" download="${c.id}.png">Скачать</a><button data-a="share" data-id="${c.id}">Поделиться</button></div></div>`;
+ <div class="acts"><button data-a="link" data-id="${c.id}">Ссылка</button><a class="dl" href="cards/${c.id}.png" download="${c.id}.png">Скачать</a><button data-a="share" data-id="${c.id}">Поделиться</button></div></div>`;
 }
 function draw(){
  const L=list();
