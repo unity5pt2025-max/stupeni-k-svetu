@@ -872,7 +872,7 @@ function quoteLoad() {
 }
 // Адрес Google Apps Script: принимает подписки и ведёт карту посетителей. Пусто — ещё не подключено.
 const SUBSCRIBE_URL = "https://script.google.com/macros/s/AKfycbxWJhSahW_Ue1LaP5_NMZJWynUwsW3MhYWCgstjIaX7Wmwv7PgLADO96k74HJoNFM2JcQ/exec";
-const BLOG = { title: "Нашего мира не существует (клип)", date: "14.12.2026", href: "https://www.laitman.ru/vospriyatie-realnosti/175104.html" };
+const BLOG = { title: "Можно быть и \"породистой лошадкой\"", date: "15.12.2026", href: "https://www.laitman.ru/crisis/308033.html" };
 const RABASH = [
   { title: "Любовь к товарищам", note: "РАБАШ · статьи о работе в группе", href: "https://kabbalahmedia.info/ru/sources/O9a0iCL0" },
   { title: "Вся Тора есть одно святое имя", note: "Статья 22, 1985", href: "https://kabbalahmedia.info/ru/sources/54EIkJ0X" },
@@ -887,7 +887,7 @@ const RABASH = [
 const RABASH_TODAY = RABASH[Math.floor(Date.now() / 86400000) % RABASH.length];
 const ZOHAR = { vol: "Том 19", title: "Книга Зоар. Главы Пинхас, Матот", text: "Девятнадцатый том первого полного перевода Книги Зоар на русский язык с комментарием «Сулам». Издание Международной академии каббалы.", href: "https://www.kabbalah.info/rus/books/kniga-zoar-glavy-pinhas-matot-tom-19/", video: "https://www.youtube.com/watch?v=LelkMNMTJC8&list=PL2oNXmZVtGdpyhku9ygMqxojsPODG6VgQ" };
 const EVENT = { title: "Книга, которая давно вас ждет", date: "20.11.2026", href: "https://www.kabbalah.info/rus/event/kniga-kotoraya-davno-vas-zhdet/" };
-const ARTICLE = { since: "11.12.2026", title: "Каждый день думать о других? С какой стати?", href: "https://www.michaellaitman.com/ru/articles/kazhdyj-den-dumat-o-drugih-s-kakoj-stati/" };
+const ARTICLE = { since: "15.12.2026", title: "Молюсь, чтобы услышали!", href: "https://www.michaellaitman.com/ru/articles/molyus-chtoby-uslyshali/" };
 const SHORTS = [
   { title: "Слепи свое счастье!", href: "https://www.youtube.com/shorts/d8Pu4PBqdHA" },
   { title: "Тора написана для того, кто живет здесь, в этом мире", href: "https://www.youtube.com/shorts/AJplqCF2N2s" },
@@ -920,7 +920,7 @@ const CLIP = SHORTS[Math.floor(Date.now() / 86400000) % SHORTS.length];
 const ZERNA_TODAY = { title: "РАБАШ. Письмо 18", date: "15.12.2026", href: "Lesson-2026-12-15.dc.html", imgs: ["/_blob/5d174643a2024933bb249cd6fd4c5259", "/_blob/bc3cd9579816ff6c9e599ffdbeba111b", "/_blob/fe05265fad8b82ca8a4996895c3f19d1", "/_blob/c1af45520f8959218b9bddf331c5bc5d", "/_blob/f8bd7f778333880d41979641efe7500f"] };
 // Рекламное окошко «Приглашаем»: приглашения сменяются сами каждые 7 секунд.
 const PROMO = [
-  { label: "наш второй сайт", title: "Древо мыслей", text: "Слова великих каббалистов на каждый день. Читайте, размышляйте и делитесь с близкими.", btn: "Открыть сайт ↗", href: "https://drevo-myslei-site.unity5pt2025.workers.dev/", img: "/_blob/b9a7f09d08a550c67a5ed21bd2057db1", ext: true },
+  { label: "наш второй сайт", title: "Древо мыслей", text: "Слова великих каббалистов на каждый день. Читайте, размышляйте и делитесь с близкими.", btn: "Открыть сайт ↗", href: "https://drevo-myslei-site.unity5pt2025.workers.dev/", img: "/_blob/ff916d94940a2025909b2e454e98799b", ext: true },
   { label: "наш фильм", title: "«Молитва каббалиста»", text: Date.now() >= Date.UTC(2026, 11, 20, 8) ? "Воспоминания рабанит Фейги Ашлаг о РАБАШе. Полный фильм уже на нашем YouTube." : "Воспоминания рабанит Фейги Ашлаг о РАБАШе. Полный фильм — 20 декабря на нашем YouTube.", btn: "Смотреть ▶", href: "https://www.youtube.com/watch?v=HYKgPAyUUbs", img: "https://drive.google.com/thumbnail?id=1ZC1QRG_x-9LW9DGiBPPIOva1VEsBLHbp&sz=w600", ext: true },
   { label: "наша книга", title: "Этапы развития души", text: "Книга в открытках: Бааль Сулам, Рабаш и великие каббалисты о вере, молитве, любви к товарищам и единстве.", btn: "Открыть книгу →", href: "/kniga/", img: "/kniga/cover.jpg" },
   { label: "читайте", title: "Пылающий терновник в Коцке", text: "М. Лайтман о рабби Менахеме-Мендле из Коцка. А ещё — новое видео «Случай с яблоками».", btn: "Читать ↗", href: "https://www.kabbalah.info/rus/article/pylayushhij-ternovnik-v-koczke/", img: "https://www.kabbalah.info/rus/wp-content/uploads/2023/06/razvitie-dushi.png", ext: true },
