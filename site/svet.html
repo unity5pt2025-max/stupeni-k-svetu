@@ -40,6 +40,11 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 @keyframes breathe{0%,100%{opacity:0.6;transform:scale(0.92)}50%{opacity:1;transform:scale(1.05)}}
 @keyframes float{0%{opacity:0;transform:translateY(0)}30%{opacity:0.9}100%{opacity:0;transform:translateY(-60px)}}
 #channels details.abt[open]{flex:1 1 100%}
+.daygrid{max-width:1180px;margin:0 auto;padding:56px 24px;display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"foryou right" "media right";align-items:start}
+.daygrid #foryou{grid-area:foryou}
+.daygrid #dayright{grid-area:right}
+.daygrid #media{grid-area:media}
+@media (max-width:900px){.daygrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"foryou" "right" "media"}}
 </style>
 </helmet>
 <div style="background: #FFFFFF; color: #0F2A4A; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6">
@@ -96,9 +101,9 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 </section>
 
 <section style="background: #EAF1FA">
-<div style="max-width: 1180px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<div class="daygrid">
 
-<div id="foryou" style="flex: 1 1 460px; position: relative; overflow: hidden; background: #34506F; border-radius: 18px; padding: 30px 24px 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; color: #FFFFFF">
+<div id="foryou" style="position: relative; overflow: hidden; background: #34506F; border-radius: 18px; padding: 30px 24px 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; color: #FFFFFF">
 <div aria-hidden="true" style="position: absolute; left: 50%; top: 52%; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%; background: radial-gradient(circle, rgba(245,170,90,0.32), rgba(245,170,90,0) 68%); animation: breathe 5s ease-in-out infinite"></div>
 <div aria-hidden="true" style="position: absolute; inset: 0">
 <sc-for list="{dust}" as="d" hint-placeholder-count="24"><span style="{{d.style}}"></span></sc-for>
@@ -109,14 +114,14 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 <div aria-hidden="true" style="display: flex; flex-direction: column; align-items: center">
 <div style="width: 9px; height: 22px; border-radius: 4px 4px 2px 2px; background: #6B4423"></div>
 <div style="width: 34px; height: 9px; border-radius: 5px; background: #8B5A2B"></div>
-<div style="width: 40px; height: 270px; border-radius: 10px; background: #D9C29A; box-shadow: inset -10px 0 14px rgba(107,68,35,0.38), inset 7px 0 9px rgba(255,250,235,0.55)"></div>
+<div style="width: 40px; height: 250px; border-radius: 10px; background: #D9C29A; box-shadow: inset -10px 0 14px rgba(107,68,35,0.38), inset 7px 0 9px rgba(255,250,235,0.55)"></div>
 <div style="width: 34px; height: 9px; border-radius: 5px; background: #8B5A2B"></div>
 <div style="width: 9px; height: 22px; border-radius: 2px 2px 4px 4px; background: #6B4423"></div>
 </div>
 <div style="{{sheetStyle}}">
-<div style="width: 300px; height: 100%; box-sizing: border-box; padding: 24px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+<div style="width: 300px; height: 100%; box-sizing: border-box; padding: 16px 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px">
 <sc-if value="{{isOpen}}" hint-placeholder-val="{{ false }}">
-<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 21px; line-height: 1.35; font-weight: 600; color: #4A3218; animation: ink 2.2s ease 1.2s both">{{pageText}}</p>
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 18px; line-height: 1.32; font-weight: 600; color: #4A3218; animation: ink 2.2s ease 1.2s both">{{pageText}}</p>
 <span style="font-size: 12px; color: #6B4E2E; animation: rise 1s ease 2.4s both">{{pageSource}}</span>
 </sc-if>
 </div>
@@ -124,7 +129,7 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 <div aria-hidden="true" style="display: flex; flex-direction: column; align-items: center">
 <div style="width: 9px; height: 22px; border-radius: 4px 4px 2px 2px; background: #6B4423"></div>
 <div style="width: 34px; height: 9px; border-radius: 5px; background: #8B5A2B"></div>
-<div style="width: 40px; height: 270px; border-radius: 10px; background: #D9C29A; box-shadow: inset 10px 0 14px rgba(107,68,35,0.38), inset -7px 0 9px rgba(255,250,235,0.55)"></div>
+<div style="width: 40px; height: 250px; border-radius: 10px; background: #D9C29A; box-shadow: inset 10px 0 14px rgba(107,68,35,0.38), inset -7px 0 9px rgba(255,250,235,0.55)"></div>
 <div style="width: 34px; height: 9px; border-radius: 5px; background: #8B5A2B"></div>
 <div style="width: 9px; height: 22px; border-radius: 2px 2px 4px 4px; background: #6B4423"></div>
 </div>
@@ -133,7 +138,7 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 <button type="button" onClick="{{toggle}}" style="position: relative; padding: 12px 24px; background: #F5872A; color: #02234C; border: none; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">{{buttonLabel}}</button>
 </div>
 
-<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div id="dayright" style="min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <article id="rabash" style="flex: 1 1 auto; display: flex; flex-wrap: wrap; gap: 20px; padding: 24px; background: #5B7896; color: #FFFFFF; border-radius: 18px">
 <img src="/_blob/0ad1e6567b3cbc3e2b597a762645b984" alt="РАБАШ — рав Барух Шалом Ашлаг" style="flex: 0 0 96px; width: 96px; height: 118px; border-radius: 12px; object-fit: cover; display: block; border: 2px solid #B5C6D8">
 <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px">
@@ -173,12 +178,9 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 </div>
 </section>
 </div>
-</div>
-</section>
-
-<section id="media" style="max-width: 1180px; margin: 0 auto; padding: 56px 24px 24px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 20px">
-<h2 style="margin: 0; font-family: Manrope, sans-serif; font-size: 34px; font-weight: 800; color: #02234C">Медиаисточники</h2>
+<section id="media" style="min-width: 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 12px">
+<h2 style="margin: 0; font-family: Manrope, sans-serif; font-size: 28px; font-weight: 800; color: #02234C">Медиаисточники</h2>
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: -6px 0 20px">
 <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: #34506F"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5872A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>Каждый день открывается следующий цикл — или выберите сами:</span>
@@ -187,11 +189,11 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 </sc-for>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
-<div style="flex: 1 1 100%; max-width: 860px; margin: 0 auto; min-width: 0; background: #02234C; color: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+<div style="flex: 1 1 100%; min-width: 0; background: #02234C; color: #FFFFFF; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
 <a href="{{media.href}}" data-yt="{{media.href}}" aria-label="Смотреть: {{media.name}}" style="aspect-ratio: 16 / 9; background: #0B3466; display: flex; align-items: center; justify-content: center; text-decoration: none">
 <span style="width: 72px; height: 72px; border-radius: 50%; background: #F5872A; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="#02234C"><path d="M8 5v14l11-7z"/></svg></span>
 </a>
-<div style="padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center">
+<div style="padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 2px">
 <span style="font-size: 13px; color: #F5872A; font-weight: 700">Сейчас · {{media.name}}</span>
 <span style="font-family: Manrope, sans-serif; font-size: 22px; font-weight: 800">Серия {{media.ep}} из {{media.count}}</span>
@@ -208,6 +210,10 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 </div>
 </div>
 </section>
+</div>
+</section>
+
+
 
 <section id="films" style="max-width: 1180px; margin: 0 auto; padding: 48px 24px 24px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 18px">
@@ -1042,7 +1048,7 @@ class Component extends DCLogic {
       visitors: VISITORS,
       isOpen: open,
       invite: open ? 'Прочти медленно. Эти слова ждали именно тебя.' : 'Говорят, свиток открывает каждому своё слово. Задумай, что тревожит сердце, и сломай печать.',
-      sheetStyle: 'height: 250px; position: relative; width: ' + (open ? '300px' : '0px') + '; overflow: hidden; background: #EFE2C4; border-top: 1px solid #D2BC8F; border-bottom: 1px solid #D2BC8F; box-shadow: inset 0 0 22px rgba(139,90,43,0.28); transition: width 1.4s cubic-bezier(.6,.05,.2,1)',
+      sheetStyle: 'height: 230px; position: relative; width: ' + (open ? '300px' : '0px') + '; overflow: hidden; background: #EFE2C4; border-top: 1px solid #D2BC8F; border-bottom: 1px solid #D2BC8F; box-shadow: inset 0 0 22px rgba(139,90,43,0.28); transition: width 1.4s cubic-bezier(.6,.05,.2,1)',
       pageText: PAGES[page][0],
       pageSource: PAGES[page][1],
       scrollLabel: open ? 'Свернуть свиток' : 'Сломать печать и развернуть свиток',
