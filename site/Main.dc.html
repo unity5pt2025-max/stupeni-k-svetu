@@ -177,6 +177,24 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 <a href="{{zt.href}}" style="padding: 10px 16px; border: 1px solid #E3C98F; color: #02234C; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 14px">Читать стенограмму урока</a>
 </div>
 </section>
+<section id="promo" aria-roledescription="карусель" aria-label="Приглашаем" style="position: relative; background: #FFFFFF; border: 1px solid #C9D7E6; border-left: 6px solid #F5872A; border-radius: 18px; padding: 22px 22px 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 6px 22px rgba(2,35,76,0.08)">
+<span style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: #F5872A">Приглашаем · {{pr.label}}</span>
+<div style="display: flex; gap: 18px; align-items: center; min-height: 150px; animation: rise 0.5s ease both" key="{{pr.key}}">
+<a href="{{pr.href}}" target="{{pr.target}}" rel="noopener" style="flex: 0 0 120px; display: block"><img src="{{pr.img}}" alt="{{pr.title}}" style="width: 120px; height: 150px; object-fit: cover; border-radius: 12px; display: block; box-shadow: 0 4px 14px rgba(2,35,76,0.18); background: #EAF1FA"></a>
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: Manrope, sans-serif; font-size: 21px; line-height: 1.2; font-weight: 800; color: #02234C">{{pr.title}}</span>
+<span style="font-size: 14px; line-height: 1.5; color: #50637D">{{pr.text}}</span>
+<div style="margin-top: 4px"><a href="{{pr.href}}" target="{{pr.target}}" rel="noopener" onClick="{{pr.click}}" style="display: inline-block; padding: 9px 16px; background: #02234C; color: #FFFFFF; text-decoration: none; border-radius: 10px; font-weight: 700; font-size: 14px">{{pr.btn}}</a></div>
+</div>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<button type="button" onClick="{{promoPrev}}" aria-label="Предыдущее приглашение" style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid #C9D7E6; background: #FFFFFF; color: #02234C; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer">‹</button>
+<div style="display: flex; gap: 7px">
+<sc-for list="{{promoDots}}" as="d" hint-placeholder-count="6"><button type="button" onClick="{{d.go}}" aria-label="{{d.label}}" style="{{d.style}}"></button></sc-for>
+</div>
+<button type="button" onClick="{{promoNext}}" aria-label="Следующее приглашение" style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid #C9D7E6; background: #FFFFFF; color: #02234C; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer">›</button>
+</div>
+</section>
 </div>
 <section id="media" style="min-width: 0">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 12px">
@@ -900,6 +918,15 @@ const SHORTS = [
 const CLIP = SHORTS[Math.floor(Date.now() / 86400000) % SHORTS.length];
 // Зёрна дня на главной: обновляется каждый день вместе с новым уроком.
 const ZERNA_TODAY = { title: "РАБАШ. Письмо 18", date: "15.12.2026", href: "Lesson-2026-12-15.dc.html", imgs: ["/_blob/5d174643a2024933bb249cd6fd4c5259", "/_blob/bc3cd9579816ff6c9e599ffdbeba111b", "/_blob/fe05265fad8b82ca8a4996895c3f19d1", "/_blob/c1af45520f8959218b9bddf331c5bc5d", "/_blob/f8bd7f778333880d41979641efe7500f"] };
+// Рекламное окошко «Приглашаем»: приглашения сменяются сами каждые 7 секунд.
+const PROMO = [
+  { label: "наш второй сайт", title: "Древо мыслей", text: "Слова великих каббалистов на каждый день. Читайте, размышляйте и делитесь с близкими.", btn: "Открыть сайт ↗", href: "https://drevo-myslei-site.unity5pt2025.workers.dev/", img: "/_blob/b9a7f09d08a550c67a5ed21bd2057db1", ext: true },
+  { label: "наш фильм", title: "«Молитва каббалиста»", text: "Воспоминания рабанит Фейги Ашлаг о РАБАШе. Полный фильм — 20 декабря на нашем YouTube.", btn: "Смотреть ▶", href: "https://www.youtube.com/watch?v=HYKgPAyUUbs", img: "https://drive.google.com/thumbnail?id=1ZC1QRG_x-9LW9DGiBPPIOva1VEsBLHbp&sz=w600", ext: true },
+  { label: "наша книга", title: "Этапы развития души", text: "Книга в открытках: Бааль Сулам, Рабаш и великие каббалисты о вере, молитве, любви к товарищам и единстве.", btn: "Открыть книгу →", href: "/kniga/", img: "/kniga/cover.jpg" },
+  { label: "читайте", title: "Пылающий терновник в Коцке", text: "М. Лайтман о рабби Менахеме-Мендле из Коцка. А ещё — новое видео «Случай с яблоками».", btn: "Читать ↗", href: "https://www.kabbalah.info/rus/article/pylayushhij-ternovnik-v-koczke/", img: "https://www.kabbalah.info/rus/wp-content/uploads/2023/06/razvitie-dushi.png", ext: true },
+  { label: "наш Telegram", title: "Между нами о науке Каббала", text: "Каждый день: доброе утро, слова великих каббалистов, зерно дня и открытки для близких.", btn: "Подписаться ↗", href: "https://t.me/unitypt", img: "/_blob/a3d532a89046a83acb3a78e0190a97c5", ext: true },
+  { label: "приложение", title: "«Ступени к свету» на телефоне", text: "Значок на экране — и сайт открывается одним касанием, даже без интернета.", btn: "Установить", href: "#", img: "/app/icon-512.png", app: true }
+].filter((p) => !(p.app && typeof matchMedia === 'function' && (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true)));
 const NEWS = [
   { title: "РАБАШ. Письмо 18 · 🌱 5 зёрен дня", meta: "Стенограммы · 15.12.2026", href: "Lesson-2026-12-15.dc.html#zerna" },
   { title: "РАБАШ. Письмо 9", meta: "Стенограммы · 14.12.2026", href: "Lesson-2026-12-14.dc.html" },
@@ -1027,9 +1054,11 @@ class Component extends DCLogic {
     if (super.componentDidMount) super.componentDidMount();
     quoteLoad().then((q) => this.setState({ quote: q, reviews: READER_REVIEWS })).catch(() => {});
     zernaLatest().then((z) => { if (z !== ZERNA_TODAY) this.setState({ zt: z }); }).catch(() => {});
+    this.promoTimer = setInterval(() => { if (!document.hidden) this.setState({ promo: ((this.state.promo || 0) + 1) % PROMO.length }); }, 7000);
     this.cardTimer = setInterval(() => { const c = pickCard(); if (!this.lastCard || this.lastCard !== c.src) { this.lastCard = c.src; this.forceUpdate(); } }, 20000);
   }
   componentWillUnmount() {
+    clearInterval(this.promoTimer);
     if (this.cardTimer) clearInterval(this.cardTimer);
     if (super.componentWillUnmount) super.componentWillUnmount();
   }
@@ -1038,6 +1067,10 @@ class Component extends DCLogic {
     const holiday = (this.props.postcard ?? 'Цитата дня') === 'Праздник';
     const seg = (on) => 'padding: 8px 14px; border-radius: 9px; border: none; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; ' + (on ? 'background: #02234C; color: #FFFFFF' : 'background: transparent; color: #02234C');
     return {
+      pr: ((i) => { const p = PROMO[i]; return { ...p, key: 'p' + i, target: p.ext ? '_blank' : '_self', click: p.app ? (e) => { e.preventDefault(); try { localStorage.removeItem('stupeni-install-hidden'); } catch (x) {} location.reload(); } : null }; })((this.state.promo || 0) % PROMO.length),
+      promoPrev: () => this.setState({ promo: ((this.state.promo || 0) - 1 + PROMO.length) % PROMO.length }),
+      promoNext: () => this.setState({ promo: ((this.state.promo || 0) + 1) % PROMO.length }),
+      promoDots: PROMO.map((p, i) => ({ label: 'Приглашение ' + (i + 1) + ': ' + p.title, go: () => this.setState({ promo: i }), style: 'width: ' + (i === (this.state.promo || 0) % PROMO.length ? 22 : 9) + 'px; height: 9px; padding: 0; border: none; border-radius: 9px; cursor: pointer; transition: width .3s; background: ' + (i === (this.state.promo || 0) % PROMO.length ? '#F5872A' : '#C9D7E6') })),
       zt: ((Z) => ({ title: Z.title, date: Z.date, href: Z.href, zernaHref: Z.href + '#zerna', count: Z.imgs.length, items: Z.imgs.map((img) => ({ img, href: Z.href + '#zerna' })) }))(this.state.zt || ZERNA_TODAY),
       dust: DUST,
       sealStyle: 'position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: #9A3B2A; box-shadow: 0 3px 8px rgba(60,20,10,0.45), inset 0 0 0 4px #B04C38; display: flex; align-items: center; justify-content: center; transition: opacity 0.5s ease, transform 0.6s ease; opacity: ' + (open ? 0 : 1) + '; transform: scale(' + (open ? 1.6 : 1) + ')',
