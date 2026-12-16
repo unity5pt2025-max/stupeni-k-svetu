@@ -311,6 +311,7 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 </section>
 
 <section style="max-width: 1180px; margin: 0 auto; padding: 40px 24px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
 <div id="music" style="padding: 26px; border: 1px solid #D3DEEC; border-radius: 18px; display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
 <h2 style="margin: 0; font-family: Manrope, sans-serif; font-size: 28px; font-weight: 800; color: #02234C">Музыка</h2>
@@ -326,6 +327,24 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 <sc-if value="{{hasMoreTracks}}" hint-placeholder-val="{{ false }}">
 <button type="button" onClick="{{moreTracks}}" style="align-self: center; padding: 10px 22px; background: #FFFFFF; color: #02234C; border: 1px solid #D3DEEC; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer">{{tracksLabel}}</button>
 </sc-if>
+</div>
+<div id="azbuka" style="padding: 26px; background: #2F4A66; border-radius: 18px; display: flex; flex-direction: column; gap: 14px; color: #FFFFFF">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<h2 style="margin: 0; font-family: Manrope, sans-serif; font-size: 28px; font-weight: 800; color: #FFFFFF">Азбука Каббалы</h2>
+<span style="font-size: 13px; color: #C9D7E6">слово {{az.n}} из {{az.total}}</span>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #DCE6F0">Слова науки Каббала простым языком — по глоссарию академии. Каждый день новое слово.</p>
+<div style="display: flex; align-items: center; gap: 10px">
+<button type="button" onClick="{{az.prev}}" aria-label="Предыдущее слово" style="flex: 0 0 38px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid #6F8CAB; background: transparent; color: #FFFFFF; font: inherit; font-size: 20px; font-weight: 700; cursor: pointer">‹</button>
+<img src="{{az.img}}" alt="Азбука Каббалы: {{az.word}}" key="{{az.key}}" style="flex: 1 1 auto; min-width: 0; width: 100%; max-width: 300px; margin: 0 auto; aspect-ratio: 1 / 1; border-radius: 14px; display: block; box-shadow: 0 8px 24px rgba(0,0,0,0.28); animation: rise 0.4s ease both">
+<button type="button" onClick="{{az.next}}" aria-label="Следующее слово" style="flex: 0 0 38px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid #6F8CAB; background: transparent; color: #FFFFFF; font: inherit; font-size: 20px; font-weight: 700; cursor: pointer">›</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center">
+<a href="{{az.img}}" download="{{az.file}}" style="padding: 10px 18px; background: #F5872A; color: #02234C; text-decoration: none; border-radius: 10px; font-weight: 700; font-size: 14px">Скачать</a>
+<button type="button" onClick="{{az.share}}" style="padding: 10px 18px; background: transparent; color: #FFFFFF; border: 1px solid #6F8CAB; border-radius: 10px; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">Поделиться</button>
+</div>
+<sc-if value="{{az.note}}" hint-placeholder-val="{{ false }}"><span style="text-align: center; font-size: 13px; color: #DCE6F0">{{az.note}}</span></sc-if>
+</div>
 </div>
 <div id="read" style="padding: 26px; background: #EAF1FA; border-radius: 18px; display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
@@ -922,11 +941,36 @@ const SHORTS = [
 const CLIP = SHORTS[Math.floor(Date.now() / 86400000) % SHORTS.length];
 // Зёрна дня на главной: обновляется каждый день вместе с новым уроком.
 const ZERNA_TODAY = { title: "РАБАШ. Письмо 18", date: "15.12.2026", href: "Lesson-2026-12-15.dc.html", imgs: ["/_blob/5d174643a2024933bb249cd6fd4c5259", "/_blob/bc3cd9579816ff6c9e599ffdbeba111b", "/_blob/fe05265fad8b82ca8a4996895c3f19d1", "/_blob/c1af45520f8959218b9bddf331c5bc5d", "/_blob/f8bd7f778333880d41979641efe7500f"] };
+const AZBUKA = [
+  { word: "Свет", img: "/_blob/0468a411d0ee5330a1d5591d65136295" },
+  { word: "Творец", img: "/_blob/f16327c384dcffac42f987c19b737d70" },
+  { word: "Кли", img: "/_blob/b2dfea679ce2359d211328de4d1f2c71" },
+  { word: "Экран", img: "/_blob/6fdccce54a3cb6d658e8a1cbd845b119" },
+  { word: "Молитва", img: "/_blob/bc3361779f1bf91f73de5466df8c577d" },
+  { word: "Намерение", img: "/_blob/0ce4f5527894592c5ea3ab421de75d62" },
+  { word: "Высший", img: "/_blob/a44d3e6d4d6f62104dccd80fe91d06d5" },
+  { word: "Хисарон", img: "/_blob/fd9fe16ae938c800fa94b7e177324682" },
+  { word: "Время", img: "/_blob/664527be09185ff498b52decfcf7df50" },
+  { word: "Ацилут", img: "/_blob/b12f7a60c2f94d194999604702baf71a" },
+  { word: "Подъем", img: "/_blob/fc1cd20d3366ee8d3d0bc172618944db" },
+  { word: "Миры", img: "/_blob/af9a921edf47f1bb48e683a9a67df753" },
+  { word: "Души", img: "/_blob/d852cbd821d0a88902c4b0fec501e017" },
+  { word: "Бина", img: "/_blob/41dee133ac955482dfad7e0a1d0fd66e" },
+  { word: "Желания", img: "/_blob/34d0e0623bf883dc389fa0668af25eae" },
+  { word: "Сила", img: "/_blob/3e9647645bd2d7ccd367fe4776afdab3" },
+  { word: "Материал творения", img: "/_blob/1de00bab480e3504eee2eea0d2e38eb1" },
+  { word: "Стадия кетэр", img: "/_blob/6eeb227fa0d1a8ea397a3f130fb774b2" },
+  { word: "Клипот", img: "/_blob/9e24edff2c0f04eb2c337e0fa6ce44ea" },
+  { word: "Кавуа", img: "/_blob/fae2391f3e21a0a7d73910f7a98dfa0d" }
+];
+// Слово дня «Азбуки Каббалы»: каждый день следующее по кругу.
+const AZ_START = Math.floor(Date.now() / 86400000) % AZBUKA.length;
 // Рекламное окошко «Приглашаем»: приглашения сменяются сами каждые 7 секунд.
 const PROMO = [
   { label: "наш второй сайт", title: "Древо мыслей", text: "Слова великих каббалистов на каждый день. Читайте, размышляйте и делитесь с близкими.", btn: "Открыть сайт ↗", href: "https://drevo-myslei-site.unity5pt2025.workers.dev/", img: "/_blob/ff916d94940a2025909b2e454e98799b", ext: true },
   { label: "наш фильм", title: "«Молитва каббалиста»", text: Date.now() >= Date.UTC(2026, 11, 20, 8) ? "Воспоминания рабанит Фейги Ашлаг о РАБАШе. Полный фильм уже на нашем YouTube." : "Воспоминания рабанит Фейги Ашлаг о РАБАШе. Полный фильм — 20 декабря на нашем YouTube.", btn: "Смотреть ▶", href: "https://www.youtube.com/watch?v=HYKgPAyUUbs", img: "https://drive.google.com/thumbnail?id=1ZC1QRG_x-9LW9DGiBPPIOva1VEsBLHbp&sz=w600", ext: true },
   { label: "наша книга", title: "Этапы развития души", text: "Книга в открытках: Бааль Сулам, Рабаш и великие каббалисты о вере, молитве, любви к товарищам и единстве.", btn: "Открыть книгу →", href: "/kniga/", img: "/kniga/cover.jpg" },
+  { label: "новая рубрика", title: "Азбука Каббалы", text: "Слова науки Каббала простым языком: каждый день новое слово с открыткой. Сохраняйте и делитесь.", btn: "Смотреть →", href: "#azbuka", img: "/_blob/0468a411d0ee5330a1d5591d65136295" },
   { label: "читайте", title: "Пылающий терновник в Коцке", text: "М. Лайтман о рабби Менахеме-Мендле из Коцка. А ещё — новое видео «Случай с яблоками».", btn: "Читать ↗", href: "https://www.kabbalah.info/rus/article/pylayushhij-ternovnik-v-koczke/", img: "https://www.kabbalah.info/rus/wp-content/uploads/2023/06/razvitie-dushi.png", ext: true },
   { label: "наш Telegram", title: "Между нами о науке Каббала", text: "Каждый день: доброе утро, слова великих каббалистов, зерно дня и открытки для близких.", btn: "Подписаться ↗", href: "https://t.me/unitypt", img: "/_blob/a3d532a89046a83acb3a78e0190a97c5", ext: true },
   { label: "приложение", title: "«Ступени к свету» на телефоне", text: "Значок на экране — и сайт открывается одним касанием, даже без интернета.", btn: "Установить", href: "#", img: "/app/icon-512.png", app: true }
@@ -1127,7 +1171,7 @@ class Component extends DCLogic {
       songsStyle: seg(music === 'songs'),
       showBS: () => this.setState({ music: 'bs' }),
       showSongs: () => this.setState({ music: 'songs' }),
-      tracks: MIXED.slice(0, this.state.tracksShown || 3),
+      tracks: MIXED.slice(0, this.state.tracksShown || 2),
       ...(() => {
         const cur = AUDIO[this.state.aud || 0];
         const pi = this.state.part || 0;
@@ -1154,11 +1198,20 @@ class Component extends DCLogic {
             numStyle: 'flex: 0 0 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; ' + (i === sel ? 'background: #02234C; color: #FFFFFF' : 'background: #1D3F6E; color: #FFFFFF') }))
         };
       })(),
-      hasMoreTracks: MIXED.length > 3,
-      tracksLabel: (this.state.tracksShown || 3) >= MIXED.length ? 'Свернуть' : 'Далее',
-      moreTracks: () => { const n = this.state.tracksShown || 3; this.setState({ tracksShown: n >= MIXED.length ? 3 : n + 3 }); },
+      hasMoreTracks: MIXED.length > 2,
+      tracksLabel: (this.state.tracksShown || 2) >= MIXED.length ? 'Свернуть' : 'Далее',
+      moreTracks: () => { const n = this.state.tracksShown || 2; this.setState({ tracksShown: n >= MIXED.length ? 2 : n + 3 }); },
       books: BOOKS.slice(0, 4).map((b, i) => ({ ...b, localImg: /^\/_blob\//.test(b.img || '') ? b.img : '', noLocal: !/^\/_blob\//.test(b.img || ''), extImg: /^https:\/\//.test(b.img || '') ? b.img : '', links: (b.parts || [{ label: "Читать далее →", href: b.href }]).concat(BOOK_VIDEOS[b.title] ? [BOOK_VIDEOS[b.title]] : []), cover: 'flex: 0 0 64px; height: 90px; border-radius: 2px 6px 6px 2px; background: ' + (i % 2 ? '#02234C' : '#F5872A') + '; box-shadow: inset 6px 0 0 ' + (i % 2 ? '#0B3466' : '#D96F15') + '; color: ' + (i % 2 ? '#FFFFFF' : '#02234C') + '; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px 4px 6px 10px; box-sizing: border-box; font-family: Manrope, sans-serif; font-size: 10px; line-height: 1.15; font-weight: 800' })),
       card: pickCard(),
+      az: ((i) => { const a = AZBUKA[i]; const go = (d) => this.setState({ az: (i + d + AZBUKA.length) % AZBUKA.length, azNote: '' }); return { ...a, n: i + 1, total: AZBUKA.length, key: 'az' + i, file: 'Азбука Каббалы - ' + a.word + '.jpg', note: this.state.azNote || '',
+        prev: () => go(-1), next: () => go(1),
+        share: async () => {
+          const url = SITE_URL + '/#azbuka', text = 'Азбука Каббалы: ' + a.word;
+          try { const b = await (await fetch(a.img)).blob(); const f = new File([b], 'Азбука Каббалы - ' + a.word + '.jpg', { type: 'image/jpeg' });
+            if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: text, text: text + ' — ' + url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+          if (navigator.share) { navigator.share({ title: text, text, url }).catch(() => {}); return; }
+          if (navigator.clipboard) navigator.clipboard.writeText(text + ' — ' + url).then(() => this.setState({ azNote: 'Ссылка скопирована — вставьте её в сообщение' }), () => {});
+        } }; })(this.state.az == null ? AZ_START : this.state.az),
       quote: quoteView(this.state.quote),
       rabash: RABASH_TODAY,
       api: SUBSCRIBE_URL,
