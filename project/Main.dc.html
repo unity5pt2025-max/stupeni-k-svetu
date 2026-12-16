@@ -983,7 +983,8 @@ const TRACKS = [
   { name: "Вера в своего Рава", note: "Michael Laitman · Path Of Love&Truth", href: "https://www.youtube.com/watch?v=Ie74q4DoELc" },
   { name: "Один за всех и все за одного", note: "Мотти Мор", href: "https://www.youtube.com/watch?v=sbUQTkmg2R8" },
   { name: "Учитель, расскажи нам", note: "Игорь Дион", href: "https://www.youtube.com/watch?v=z3TIEkiLBOA" },
-  { name: "Свет Зоар (Ор а-Зоар)", note: "Jacques Douieb", href: "https://www.youtube.com/watch?v=kvzRcbCELyg" }
+  { name: "Свет Зоар (Ор а-Зоар)", note: "Jacques Douieb", href: "https://www.youtube.com/watch?v=kvzRcbCELyg" },
+  { name: "Песни Всемирного конгресса Каббалы", note: "Kabbalah La'am Music · SoundCloud", href: "https://soundcloud.com/kabbalah-laam-music/sets/world-kabbalah-convention" }
 ];
 const IS_SHABBAT = [5, 6].includes(new Date().getDay());
 const MIXED = IS_SHABBAT ? TRACKS.filter((t) => t.shabbat).map((t) => ({ ...t, note: 'Песня Шаббата · ' + t.note })).concat(TRACKS.filter((t) => !t.shabbat)) : TRACKS;
