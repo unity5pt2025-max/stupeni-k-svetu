@@ -760,16 +760,18 @@ const CARDS = [
   { from: "10.12.2026", to: "10.12.2026", label: "Ханука, 7-я свеча", kind: "video", src: "/_blob/fb9132652d0931c18a7d65a652918739" },
   { from: "11.12.2026", to: "11.12.2026", until: "20:30", label: "Ханука, 8-я свеча", kind: "video", src: "/_blob/39a025cc544e274603a4e25b8e4e5137" },
   { from: "11.12.2026", to: "11.12.2026", after: "20:30", label: "Шаббат шалом", kind: "img", src: "/_blob/8e3f4300d0276c5c351d99712427bd05" },
-  { from: "12.12.2026", to: "12.12.2026", until: "18:00", label: "Шаббат шалом", kind: "img", src: "/_blob/8e3f4300d0276c5c351d99712427bd05" },
+  { from: "12.12.2026", to: "12.12.2026", label: "Шаббат шалом", kind: "img", src: "/_blob/8e3f4300d0276c5c351d99712427bd05" },
   { from: "18.12.2026", to: "18.12.2026", label: "Шаббат шалом", kind: "img", src: "/_blob/6114473abe43dc70cb22a1ba9aabc751" },
-  { from: "19.12.2026", to: "19.12.2026", until: "18:00", label: "Шаббат шалом", kind: "img", src: "/_blob/6114473abe43dc70cb22a1ba9aabc751" },
+  { from: "19.12.2026", to: "19.12.2026", label: "Шаббат шалом", kind: "img", src: "/_blob/6114473abe43dc70cb22a1ba9aabc751" },
   { from: "20.12.2026", to: "20.12.2026", label: "10 Тевета", kind: "img", src: "/_blob/4caa3bc1201fc3b68d8d53462ed33d66" },
-  { from: "26.12.2026", to: "26.12.2026", until: "18:00", label: "Шаббат шалом", kind: "img", src: "/_blob/ce294d000c13ccb86975e56a7d759c48" },
+  { from: "25.12.2026", to: "25.12.2026", label: "Шаббат шалом", kind: "img", src: "/_blob/ce294d000c13ccb86975e56a7d759c48" },
+  { from: "26.12.2026", to: "26.12.2026", label: "Шаббат шалом", kind: "img", src: "/_blob/ce294d000c13ccb86975e56a7d759c48" },
   { from: "31.12.2026", to: "31.12.2026", label: "Новый год", kind: "video", src: "/_blob/70f03667fa2cfe552896b2900246ecbc" },
   { from: "01.01.2027", to: "01.01.2027", label: "Новый год", kind: "video", src: "/_blob/70f03667fa2cfe552896b2900246ecbc" },
-  { from: "02.01.2027", to: "02.01.2027", until: "18:00", label: "Шаббат шалом", kind: "img", src: "/_blob/2f5906fcfbf56a7adf374debb98c28af" },
+  { from: "01.01.2027", to: "01.01.2027", label: "Шаббат шалом", kind: "img", src: "/_blob/2f5906fcfbf56a7adf374debb98c28af" },
+  { from: "02.01.2027", to: "02.01.2027", label: "Шаббат шалом", kind: "img", src: "/_blob/2f5906fcfbf56a7adf374debb98c28af" },
   { from: "08.01.2027", to: "08.01.2027", label: "Шаббат шалом", kind: "img", src: "/_blob/75e6d42acdc604e612eda5d55166a267" },
-  { from: "09.01.2027", to: "09.01.2027", until: "18:00", label: "Шаббат шалом", kind: "img", src: "/_blob/75e6d42acdc604e612eda5d55166a267" },
+  { from: "09.01.2027", to: "09.01.2027", label: "Шаббат шалом", kind: "img", src: "/_blob/75e6d42acdc604e612eda5d55166a267" },
   { from: "24.12.2026", to: "24.12.2026", label: "Сочельник", kind: "img", src: "/_blob/03461b0e568b13bcb4c98fd0dac6f20d", drive: "172pdnmpU-oaaNW1WNuE8WLANXa_Cmw1r" },
   { from: "25.12.2026", to: "25.12.2026", label: "Рождество", kind: "img", src: "/_blob/8b20cb3e23188de53bbd5e531b771902", drive: "1gWtKs7geO_qikavqVmNU_aN3cXMKPgXP" },
   { from: "27.12.2026", to: "27.12.2026", label: "Картинка дня", kind: "img", src: "/_blob/58767b20760f4f6ce8405f5b9ec6e7ab", drive: "1k7ApoivqS2_s5jruBjAkkHM-4D8E5mhA" },
@@ -813,23 +815,18 @@ const pickCard = () => {
   const t = new Date();
   const today = t.getFullYear() * 10000 + (t.getMonth() + 1) * 100 + t.getDate();
   const nowMin = t.getHours() * 60 + t.getMinutes();
-  // Открытка «Шаббат», которая кончается в субботу, без своего until действует в субботу до 18:00.
-  const isSat = (d) => { const [dd, mm, yy] = d.split('.'); return new Date(+yy, +mm - 1, +dd).getDay() === 6; };
-  const untilOf = (c) => c.until || (/шаббат/i.test(c.label) && isSat(c.to) ? "18:00" : null);
+  // Шаббат: в пятницу открытка «Шаббат» появляется с 15:00 (если у неё нет своего after)
+  // и стоит всю субботу до 00:00 воскресенья. Пока идёт Шаббат, показывается только она.
+  const SHABBAT_FROM = "15:00";
+  const isShab = (c) => /шаббат/i.test(c.label);
+  const isFri = (d) => { const [dd, mm, yy] = d.split('.'); return new Date(+yy, +mm - 1, +dd).getDay() === 5; };
+  const afterOf = (c) => c.after || (isShab(c) && isFri(c.from) ? SHABBAT_FROM : null);
   const now = CARDS.filter(c => num(c.from) <= today && today <= num(c.to)
-    && !(c.after && today === num(c.from) && nowMin < mins(c.after))
-    && !(untilOf(c) && today === num(c.to) && nowMin >= mins(untilOf(c))));
+    && !(afterOf(c) && today === num(c.from) && nowMin < mins(afterOf(c)))
+    && !(c.until && today === num(c.to) && nowMin >= mins(c.until)));
+  const shab = now.filter(isShab);
   const single = now.filter(c => c.from === c.to);
-  let list = single.length ? single : now;
-  // Шаббат вышел: сначала идущий праздник, иначе «Картинка дня» на завтра.
-  const ended = CARDS.some(c => /шаббат/i.test(c.label) && untilOf(c) && num(c.to) === today && nowMin >= mins(untilOf(c)));
-  if (ended && !single.length) {
-    const going = now.filter(c => num(c.to) > today);
-    const tm = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1);
-    const tom = tm.getFullYear() * 10000 + (tm.getMonth() + 1) * 100 + tm.getDate();
-    const next = CARDS.filter(c => c.from === c.to && num(c.from) === tom && !c.after);
-    list = going.length ? going : next.length ? next : now;
-  }
+  const list = shab.length ? shab : single.length ? single : now;
   const day = Math.floor(t.getTime() / 86400000);
   const c = list.length ? list[day % list.length] : CARD_FALLBACK;
   return { src: c.src, isVideo: c.kind === 'video', isImg: c.kind !== 'video', alt: 'Открытка дня: ' + c.label };
