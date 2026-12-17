@@ -186,7 +186,18 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <a href="{{zt.zernaHref}}" style="padding: 10px 16px; background: #F5872A; color: #02234C; text-decoration: none; border-radius: 10px; font-weight: 700; font-size: 14px">🌱 Смотреть все {{zt.count}} зёрен</a>
 <a href="{{zt.href}}" style="padding: 10px 16px; border: 1px solid #A9BCD6; background: #FFFFFF; color: #02234C; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 14px">Читать стенограмму урока</a>
+<button type="button" onClick="{{toggleNews}}" style="padding: 10px 16px; border: 1px solid #A9BCD6; background: #FFFFFF; color: #02234C; border-radius: 10px; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer">{{moreLabel}}</button>
 </div>
+<sc-if value="{{newsOpen}}">
+<div style="display: flex; flex-direction: column; max-height: 320px; overflow-y: auto; background: #FFFFFF; border: 1px solid #C9D7E6; border-radius: 14px">
+<sc-for list="{{rest}}" as="n">
+<a href="{{n.href}}" style="display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; padding: 12px 18px; border-bottom: 1px solid #E8EEF5; color: #02234C; text-decoration: none">
+<span style="font-size: 12px; font-weight: 700; color: #A44D00; flex: 0 0 auto">{{n.meta}}</span>
+<span style="font-size: 15px; font-weight: 600">{{n.title}}</span>
+</a>
+</sc-for>
+</div>
+</sc-if>
 </section>
 </div>
 <section id="media" style="min-width: 0">
@@ -410,11 +421,14 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 </a>
 </div>
 <div style="flex: 1 1 494px; display: flex; flex-wrap: wrap; gap: 14px">
-<a href="{{clip.href}}" data-yt-bg="{{clip.href}}" style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; min-height: 150px; box-sizing: border-box; padding: 18px; border-radius: 16px; text-decoration: none; background: #DCE6F0; color: #02234C">
+<div data-yt-bg="{{clip.href}}" style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; min-height: 150px; box-sizing: border-box; padding: 18px; border-radius: 16px; background: #DCE6F0; color: #02234C">
 <span style="font-size: 12px; font-weight: 700; color: #A44D00">Короткое видео дня</span>
-<span style="font-family: Manrope, sans-serif; font-size: 17px; line-height: 1.35; font-weight: 700">{{clip.title}}</span>
-<span style="margin-top: auto; font-size: 13px; font-weight: 700; color: #1E5AA8">▶ Смотреть</span>
-</a>
+<a href="{{clip.href}}" style="text-decoration: none; color: inherit"><span style="font-family: Manrope, sans-serif; font-size: 17px; line-height: 1.35; font-weight: 700">{{clip.title}}</span></a>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px">
+<a href="{{clip.href}}" style="text-decoration: none"><span style="font-size: 13px; font-weight: 700; color: #1E5AA8">▶ Смотреть</span></a>
+<a href="https://www.youtube.com/@unity-5PT/shorts" target="_blank" rel="noopener" style="text-decoration: none"><span style="font-size: 13px; font-weight: 700; color: #1E5AA8">Все видео ↗</span></a>
+</div>
+</div>
 <a href="https://drevo-myslei.unity5pt2025.workers.dev" target="_blank" rel="noopener" style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; min-height: 150px; box-sizing: border-box; padding: 18px; border-radius: 16px; text-decoration: none; background: #B9CCE0; color: #02234C; border: 1px solid #A9BCD6">
 <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #A44D00"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A44D00" stroke-width="2"><path d="M12 22V12"></path><circle cx="12" cy="8" r="6"></circle></svg>Наш второй сайт</span>
 <span style="font-family: Manrope, sans-serif; font-size: 17px; line-height: 1.35; font-weight: 700">Древо мыслей</span>
@@ -423,20 +437,8 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 </a>
 </div>
 </div>
-<div style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px 16px; padding-top: 16px">
-<button type="button" onClick="{{toggleNews}}" style="padding: 10px 22px; background: #FFFFFF; color: #02234C; border: 1px solid #D3DEEC; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer">{{moreLabel}}</button>
-<a href="https://www.youtube.com/@unity-5PT/shorts" style="padding: 10px 22px; background: #FFFFFF; color: #02234C; border: 1px solid #D3DEEC; border-radius: 10px; font-weight: 700; text-decoration: none">Все короткие видео канала ↗</a>
-</div>
-<sc-if value="{{newsOpen}}">
-<div style="display: flex; flex-direction: column; max-height: 320px; overflow-y: auto; margin-top: 12px; background: #FFFFFF; border: 1px solid #D3DEEC; border-radius: 14px">
-<sc-for list="{{rest}}" as="n">
-<a href="{{n.href}}" style="display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; padding: 12px 18px; border-bottom: 1px solid #E8EEF5; color: #02234C; text-decoration: none">
-<span style="font-size: 12px; font-weight: 700; color: #A44D00; flex: 0 0 auto">{{n.meta}}</span>
-<span style="font-size: 15px; font-weight: 600">{{n.title}}</span>
-</a>
-</sc-for>
-</div>
-</sc-if>
+
+
 </section>
 
 <section id="channels" style="max-width: 1180px; margin: 0 auto; padding: 28px 24px 4px">
@@ -1193,7 +1195,7 @@ class Component extends DCLogic {
         };
       })(),
       hasMoreTracks: MIXED.length > 2,
-      tracksLabel: (this.state.tracksShown || 2) >= MIXED.length ? 'Свернуть' : 'Далее',
+      tracksLabel: (this.state.tracksShown || 2) >= MIXED.length ? 'Свернуть ▴' : 'Далее',
       moreTracks: () => { const n = this.state.tracksShown || 2; this.setState({ tracksShown: n >= MIXED.length ? 2 : n + 3 }); },
       books: BOOKS.slice(0, 6).map((b, i) => ({ ...b, localImg: /^\/_blob\//.test(b.img || '') ? b.img : '', noLocal: !/^\/_blob\//.test(b.img || ''), extImg: /^https:\/\//.test(b.img || '') ? b.img : '', links: (b.parts || [{ label: "Читать далее →", href: b.href }]).concat(BOOK_VIDEOS[b.title] ? [BOOK_VIDEOS[b.title]] : []), cover: 'flex: 0 0 64px; height: 90px; border-radius: 2px 6px 6px 2px; background: ' + (i % 2 ? '#02234C' : '#F5872A') + '; box-shadow: inset 6px 0 0 ' + (i % 2 ? '#0B3466' : '#D96F15') + '; color: ' + (i % 2 ? '#FFFFFF' : '#02234C') + '; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px 4px 6px 10px; box-sizing: border-box; font-family: Manrope, sans-serif; font-size: 10px; line-height: 1.15; font-weight: 800' })),
       card: pickCard(),
@@ -1282,9 +1284,9 @@ class Component extends DCLogic {
       })(),
       zohar: ZOHAR, event: EVENT, clip: CLIP, article: ARTICLE,
       last: NEWS[0],
-      rest: NEWS.slice(1),
+      rest: NEWS,
       newsOpen: this.state.newsOpen,
-      moreLabel: this.state.newsOpen ? 'Свернуть' : 'Все стенограммы и материалы (' + (NEWS.length - 1) + ')',
+      moreLabel: this.state.newsOpen ? 'Свернуть ▴' : 'Все стенограммы (' + NEWS.length + ') ▾',
       toggleNews: () => this.setState({ newsOpen: !this.state.newsOpen })
     };
   }
