@@ -193,10 +193,10 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 <a href="{{z.href}}" style="flex: 0 0 132px; scroll-snap-align: start; display: block"><img src="{{z.img}}" alt="Зерно дня" style="width: 132px; height: 132px; border-radius: 12px; display: block; box-shadow: 0 2px 8px rgba(0,0,0,0.12)"></a>
 </sc-for>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<a href="{{zt.zernaHref}}" style="padding: 10px 16px; background: #F5872A; color: #02234C; text-decoration: none; border-radius: 10px; font-weight: 700; font-size: 14px">🌱 Смотреть все {{zt.count}} зёрен</a>
-<a href="{{zt.href}}" style="padding: 10px 16px; border: 1px solid #A9BCD6; background: #FFFFFF; color: #02234C; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 14px">Читать стенограмму урока</a>
-<button type="button" onClick="{{toggleNews}}" style="padding: 10px 16px; border: 1px solid #A9BCD6; background: #FFFFFF; color: #02234C; border-radius: 10px; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer">{{moreLabel}}</button>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<a href="{{zt.zernaHref}}" style="padding: 9px 12px; background: #F5872A; color: #02234C; text-decoration: none; border-radius: 10px; white-space: nowrap; font-weight: 700; font-size: 13px">🌱 Все {{zt.count}} зёрен</a>
+<a href="{{zt.href}}" style="padding: 9px 12px; border: 1px solid #A9BCD6; background: #FFFFFF; color: #02234C; text-decoration: none; border-radius: 10px; white-space: nowrap; font-weight: 600; font-size: 13px">Стенограмма урока</a>
+<button type="button" onClick="{{toggleNews}}" style="padding: 9px 12px; border: 1px solid #A9BCD6; background: #FFFFFF; color: #02234C; border-radius: 10px; white-space: nowrap; font: inherit; font-weight: 600; font-size: 13px; cursor: pointer">{{moreLabel}}</button>
 </div>
 <sc-if value="{{newsOpen}}">
 <div style="display: flex; flex-direction: column; max-height: 320px; overflow-y: auto; background: #FFFFFF; border: 1px solid #C9D7E6; border-radius: 14px">
@@ -458,8 +458,9 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 <a href="https://www.youtube.com/@unity-5PT" target="_blank" rel="noopener" title="YouTube-канал «Между нами»" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid #D3DEEC; border-radius: 999px; background: #FFFFFF; color: #34506F; font-size: 14px; font-weight: 600; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>YouTube «Между нами»</a>
 <a href="https://t.me/unitypt" target="_blank" rel="noopener" title="Telegram-канал «Между нами»" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid #D3DEEC; border-radius: 999px; background: #FFFFFF; color: #34506F; font-size: 14px; font-weight: 600; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></svg>Telegram «Между нами»</a>
 <a href="https://drevo-myslei-site.unity5pt2025.workers.dev/" target="_blank" rel="noopener" title="Высказывания великих каббалистов" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid #D3DEEC; border-radius: 999px; background: #FFFFFF; color: #34506F; font-size: 14px; font-weight: 600; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-8"/><path d="M12 14c-4 0-7-2.5-7-6a5 5 0 0 1 7-4.6A5 5 0 0 1 19 8c0 3.5-3 6-7 6z"/><path d="M9 17l3-3 3 3"/></svg>Древо мыслей</a>
-<details class="abt" style="text-align: center">
-<summary style="display: inline-block; padding: 8px 18px; border: 1px solid #D3DEEC; border-radius: 999px; background: #FFFFFF; font-size: 14px; font-weight: 600; color: #02234C; cursor: pointer">О проекте ▾</summary>
+<div class="abt" style="{{aboutBox}}">
+<button type="button" onClick="{{toggleAbout}}" style="display: inline-block; padding: 8px 18px; border: 1px solid #D3DEEC; border-radius: 999px; background: #FFFFFF; font-size: 14px; font-weight: 600; color: #02234C; cursor: pointer; font-family: inherit">{{aboutLabel}}</button>
+<sc-if value="{{aboutOpen}}">
 <div style="max-width: 680px; margin: 8px auto 0; padding-top: 12px; border-top: 1px solid #E8EEF5; text-align: left; font-size: 14px; line-height: 1.6; color: #50637D">
 <h3 style="margin: 0 0 10px; font-family: Manrope, sans-serif; font-size: 15px; font-weight: 700; color: #02234C">О проекте «Ступени к свету МЕЖДУ НАМИ»</h3>
 <p style="margin: 0 0 9px">Дорогие друзья!</p>
@@ -476,7 +477,8 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 <p style="margin: 0 0 9px">Мы будем рады идти этим путём вместе с вами, делиться знаниями и поддерживать стремление к духовному развитию и единству.</p>
 <p style="margin: 0 0 12px; font-size: 13px">Проект создан ученицами Рава Михаэля Лайтмана, участницами сообщества «МЕЖДУ НАМИ».</p>
 </div>
-</details>
+</sc-if>
+</div>
 </div>
 </section>
 
@@ -1297,6 +1299,10 @@ class Component extends DCLogic {
       rest: NEWS,
       newsOpen: this.state.newsOpen,
       moreLabel: this.state.newsOpen ? 'Свернуть ▴' : 'Все стенограммы (' + NEWS.length + ') ▾',
+      aboutOpen: !!this.state.aboutOpen,
+      aboutBox: this.state.aboutOpen ? 'text-align: center; flex: 1 1 100%' : 'text-align: center',
+      aboutLabel: this.state.aboutOpen ? 'О проекте ▴' : 'О проекте ▾',
+      toggleAbout: () => this.setState({ aboutOpen: !this.state.aboutOpen }),
       toggleNews: () => this.setState({ newsOpen: !this.state.newsOpen })
     };
   }
