@@ -58,6 +58,7 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 <a href="https://t.me/unitypt" target="_blank" rel="noopener" aria-label="Наш Telegram-канал «Между нами»" title="Telegram-канал" style="width: 44px; height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #E8EEF5; border-radius: 10px; color: #6B7F99; text-decoration: none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></svg></a>
 <a href="#share" style="padding: 11px 18px; border: 1px solid #D3DEEC; border-radius: 10px; color: #02234C; text-decoration: none; font-weight: 600; font-size: 15px">Поделиться</a>
 <a href="#subscribe" style="padding: 11px 18px; background: #F5872A; border-radius: 10px; color: #02234C; text-decoration: none; font-weight: 700; font-size: 15px">Подписаться</a>
+<a href="/telefon/" style="padding: 11px 18px; border: 1px solid #D3DEEC; border-radius: 10px; color: #02234C; text-decoration: none; font-weight: 600; font-size: 15px">📱 На телефон</a>
 </div>
 </div>
 </header>
@@ -542,6 +543,7 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 <a href="https://www.youtube.com/@unity-5PT" target="_blank" rel="noopener" style="padding: 8px 14px; border: 1px solid #3D5C85; border-radius: 999px; color: #FFFFFF; text-decoration: none">YouTube ↗</a>
 <a href="https://t.me/unitypt" target="_blank" rel="noopener" style="padding: 8px 14px; border: 1px solid #3D5C85; border-radius: 999px; color: #FFFFFF; text-decoration: none">Telegram ↗</a>
 <a href="https://drevo-myslei-site.unity5pt2025.workers.dev/" target="_blank" rel="noopener" style="padding: 8px 14px; border: 1px solid #3D5C85; border-radius: 999px; color: #FFFFFF; text-decoration: none">Древо мыслей ↗</a>
+<a href="/telefon/" style="padding: 8px 14px; border: 1px solid #3D5C85; border-radius: 999px; color: #FFFFFF; text-decoration: none">📱 На телефон</a>
 <a href="#shop" style="padding: 8px 14px; background: #F5872A; border-radius: 999px; color: #02234C; text-decoration: none; font-weight: 700">Где купить книги</a>
 </nav>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
@@ -980,7 +982,7 @@ const PROMO = [
   { label: "новая рубрика", title: "Азбука Каббалы", text: "Слова науки Каббала простым языком: каждый день новое слово с открыткой. Сохраняйте и делитесь.", btn: "Смотреть →", href: "#azbuka", img: "/_blob/0468a411d0ee5330a1d5591d65136295" },
   { label: "читайте", title: "Пылающий терновник в Коцке", text: "М. Лайтман о рабби Менахеме-Мендле из Коцка. А ещё — новое видео «Случай с яблоками».", btn: "Читать ↗", href: "https://www.kabbalah.info/rus/article/pylayushhij-ternovnik-v-koczke/", img: "https://www.kabbalah.info/rus/wp-content/uploads/2023/06/razvitie-dushi.png", ext: true },
   { label: "наш Telegram", title: "Между нами о науке Каббала", text: "Каждый день: доброе утро, слова великих каббалистов, зерно дня и открытки для близких.", btn: "Подписаться ↗", href: "https://t.me/unitypt", img: "/_blob/a3d532a89046a83acb3a78e0190a97c5", ext: true },
-  { label: "приложение", title: "«Ступени к свету» на телефоне", text: "Значок на экране — и сайт открывается одним касанием, даже без интернета.", btn: "Установить", href: "#", img: "/app/icon-512.png", app: true }
+  { label: "приложение", title: "«Ступени к свету» на телефоне", text: "Значок на экране — и сайт открывается одним касанием, даже без интернета.", btn: "Установить", href: "/telefon/", img: "/app/icon-512.png" }
 ].filter((p) => !(p.app && typeof matchMedia === 'function' && (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true)));
 const NEWS = [
   { title: "Бааль Сулам. Шамати, статья 1. Нет никого, кроме Него · 🌱 5 зёрен дня", meta: "Стенограммы · 19.12.2026", href: "Lesson-2026-12-19.dc.html#zerna" },
