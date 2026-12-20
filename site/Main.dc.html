@@ -893,7 +893,7 @@ function quoteView(q) {
   return { t: q.t, au: q.au, so: q.so || '', style: "margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: " + size + "px; line-height: 1.38; color: #02234C" };
 }
 function quoteStart() {
-  try { const c = JSON.parse(localStorage.getItem('stupeni-quote') || 'null'); if (c && c.day === QUOTE_DAY && c.q && c.q.t) return c.q; } catch (e) {}
+  try { const c = JSON.parse(localStorage.getItem('stupeni-quote2') || 'null'); if (c && c.day === QUOTE_DAY && c.q && c.q.t) return c.q; } catch (e) {}
   return QUOTE_FALLBACK[QUOTE_DAY % QUOTE_FALLBACK.length];
 }
 function quoteLoad() {
@@ -907,9 +907,9 @@ function quoteLoad() {
       if (t && au && so) ok.push({ t, au, so });
     });
     if (!ok.length) throw 0;
-    ok.reverse();
-    const q = ok[QUOTE_DAY % ok.length];
-    try { localStorage.setItem('stupeni-quote', JSON.stringify({ day: QUOTE_DAY, q })); } catch (e) {}
+    // По кругу без повторов: каждый день следующая цитата по порядку таблицы; новые встают в конец круга.
+    const q = ok[(QUOTE_DAY - 20786) % ok.length];
+    try { localStorage.setItem('stupeni-quote2', JSON.stringify({ day: QUOTE_DAY, q })); } catch (e) {}
     return q;
   });
 }
