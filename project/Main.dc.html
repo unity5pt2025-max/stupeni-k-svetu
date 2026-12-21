@@ -316,8 +316,8 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 <div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
 <div id="music" style="padding: 26px; border: 1px solid #D3DEEC; border-radius: 18px; display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
-<h2 style="margin: 0; font-family: Manrope, sans-serif; font-size: 28px; font-weight: 800; color: #02234C">Музыка</h2>
-<span style="font-size: 13px; color: #50637D">Бааль Сулам и песни товарищей</span>
+<h2 style="margin: 0; font-family: Manrope, sans-serif; font-size: 28px; font-weight: 800; color: #02234C">Поём вместе</h2>
+<span style="font-size: 13px; color: #50637D">Песни с переводом на русский · и мелодии Бааль Сулама</span>
 </div>
 <sc-for list="{{tracks}}" as="t" hint-placeholder-count="3">
 <div style="display: flex; align-items: center; gap: 14px; padding: 10px 12px; background: #F6F9FD; border-radius: 12px">
@@ -538,7 +538,7 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 <a href="#media" style="padding: 8px 14px; border: 1px solid #3D5C85; border-radius: 999px; color: #FFFFFF; text-decoration: none">Медиаисточники</a>
 <a href="#films" style="padding: 8px 14px; border: 1px solid #3D5C85; border-radius: 999px; color: #FFFFFF; text-decoration: none">Фильмы</a>
 <a href="#audio" style="padding: 8px 14px; border: 1px solid #3D5C85; border-radius: 999px; color: #FFFFFF; text-decoration: none">Аудио</a>
-<a href="#music" style="padding: 8px 14px; border: 1px solid #3D5C85; border-radius: 999px; color: #FFFFFF; text-decoration: none">Музыка</a>
+<a href="#music" style="padding: 8px 14px; border: 1px solid #3D5C85; border-radius: 999px; color: #FFFFFF; text-decoration: none">Поём вместе</a>
 <a href="#read" style="padding: 8px 14px; border: 1px solid #3D5C85; border-radius: 999px; color: #FFFFFF; text-decoration: none">Рекомендуем почитать</a>
 <a href="https://www.youtube.com/@unity-5PT" target="_blank" rel="noopener" style="padding: 8px 14px; border: 1px solid #3D5C85; border-radius: 999px; color: #FFFFFF; text-decoration: none">YouTube ↗</a>
 <a href="https://t.me/unitypt" target="_blank" rel="noopener" style="padding: 8px 14px; border: 1px solid #3D5C85; border-radius: 999px; color: #FFFFFF; text-decoration: none">Telegram ↗</a>
@@ -1041,23 +1041,13 @@ const BOOK_VIDEOS = {
   "Пылающий терновник в Коцке": { label: "▶ Новинка: видео «Случай с яблоками»", href: "/video/kotsk-sluchai-s-yablokami.mp4" }
 };
 const TRACKS = [
-  { name: "Мелодии Высших миров", note: "Бааль Сулам", href: "https://www.youtube.com/watch?v=jWfy9eHtrrw&list=PLOV1L-vrW0KXJl8NbXNDXMCIb5ct4_5Mc" },
+  { name: "Нес (Чудо). Поём вместе", note: "Между нами", href: "https://www.youtube.com/watch?v=wy4HNrueUJ4" },
   { name: "Душа просила о любви… Душа просила…", note: "Между нами", href: "https://www.youtube.com/watch?v=HOKC5snCPXw" },
-  { name: "Caddish", note: "Maya Zabaro", href: "https://www.youtube.com/watch?v=BP5RwiK-di8&list=PLgREiJ_5zRMIjr2bgsVwqdx5a52G8_XGY" },
   { name: "Шма Исраэль (Слушай, Исраэль)", note: "Между нами", href: "https://www.youtube.com/watch?v=WTCP9yban7M" },
-  { name: "В десятке сила", note: "Lilia Plotnik", href: "https://www.youtube.com/watch?v=M9a8S09YlVg" },
-  { name: "Песня М. Лайтмана", note: "Marina Sameta", href: "https://www.youtube.com/watch?v=N7idWlHfSFc" },
-  { name: "Шофар — кричит миру (Цоэк ле-олам)", note: "Jacques Douieb", href: "https://www.youtube.com/watch?v=q0-GK8ibjxk" },
-  { name: "Пламя в пустыне (Шальгевет ба-мидбар)", note: "Мотти Мор", href: "https://www.youtube.com/watch?v=UBI5D32uC9A" },
   { name: "Поём вместе!", note: "Между нами", href: "https://www.youtube.com/watch?v=oHUE9JhtBu0" },
   { name: "В сердце моём (Бетох либи). Поём вместе!", note: "Между нами", href: "https://www.youtube.com/watch?v=A2ayWRZV-QY" },
   { name: "Ашомер Шаббат (Хранящие субботу). Поём вместе", note: "Между нами", href: "https://www.youtube.com/watch?v=IHjTiyKYvzs", shabbat: true },
-  { name: "Победили Меня сыновья Мои (Ницхуни банай)", note: "Jacques Douieb", href: "https://www.youtube.com/watch?v=eKJweeeWuG4" },
-  { name: "Вера в своего Рава", note: "Michael Laitman · Path Of Love&Truth", href: "https://www.youtube.com/watch?v=Ie74q4DoELc" },
-  { name: "Один за всех и все за одного", note: "Мотти Мор", href: "https://www.youtube.com/watch?v=sbUQTkmg2R8" },
-  { name: "Учитель, расскажи нам", note: "Игорь Дион", href: "https://www.youtube.com/watch?v=z3TIEkiLBOA" },
-  { name: "Свет Зоар (Ор а-Зоар)", note: "Jacques Douieb", href: "https://www.youtube.com/watch?v=kvzRcbCELyg" },
-  { name: "Песни Всемирного конгресса Каббалы", note: "Kabbalah La'am Music · SoundCloud", href: "https://soundcloud.com/kabbalah-laam-music/sets/world-kabbalah-convention" }
+  { name: "Мелодии Высших миров", note: "Бааль Сулам", href: "https://www.youtube.com/watch?v=jWfy9eHtrrw&list=PLOV1L-vrW0KXJl8NbXNDXMCIb5ct4_5Mc" }
 ];
 const IS_SHABBAT = [5, 6].includes(new Date().getDay());
 const MIXED = IS_SHABBAT ? TRACKS.filter((t) => t.shabbat).map((t) => ({ ...t, note: 'Песня Шаббата · ' + t.note })).concat(TRACKS.filter((t) => !t.shabbat)) : TRACKS;
