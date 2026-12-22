@@ -176,16 +176,23 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 </div>
 </section>
 <section id="zerna-today" style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 12px; padding: 24px; background: #DCE6F0; border: 1px solid #C9D7E6; border-radius: 18px">
-<span style="display: flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: #A77B22"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A77B22" stroke-width="2"><path d="M12 22V11"></path><path d="M12 11c0-4 3-7 8-7 0 5-3 8-8 7z"></path><path d="M12 13c0-3-2-6-7-6 0 4 2 7 7 6z"></path></svg>Утренний урок · зёрна дня <span style="background: #F5872A; color: #FFFFFF; font-size: 11px; padding: 2px 8px; border-radius: 20px; letter-spacing: 0.05em">НОВОЕ</span></span>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: #A77B22"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A77B22" stroke-width="2"><path d="M12 22V11"></path><path d="M12 11c0-4 3-7 8-7 0 5-3 8-8 7z"></path><path d="M12 13c0-3-2-6-7-6 0 4 2 7 7 6z"></path></svg>{{zt.label}} <span style="background: #F5872A; color: #FFFFFF; font-size: 11px; padding: 2px 8px; border-radius: 20px; letter-spacing: 0.05em">НОВОЕ</span></span>
 <span style="font-family: Manrope, sans-serif; font-size: 24px; line-height: 1.2; font-weight: 800; color: #02234C">{{zt.title}}</span>
+<sc-if value="{{zt.has}}" hint-placeholder-val="{{ true }}">
 <p style="margin: 0; font-size: 15px; color: #5A4A2E">{{zt.date}} · <i style="font-family: Lora, 'Cormorant Garamond', serif; font-size: 17px">{{zt.count}} главных мыслей урока</i> — в открытках. Листайте, сохраняйте и делитесь с близкими.</p>
 <div style="display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 8px">
 <sc-for list="{{zt.items}}" as="z" hint-placeholder-count="5">
 <a href="{{z.href}}" style="flex: 0 0 132px; scroll-snap-align: start; display: block"><img src="{{z.img}}" alt="Зерно дня" style="width: 132px; height: 132px; border-radius: 12px; display: block; box-shadow: 0 2px 8px rgba(0,0,0,0.12)"></a>
 </sc-for>
 </div>
+</sc-if>
+<sc-if value="{{zt.none}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 15px; color: #5A4A2E">{{zt.date}} · Полный текст утреннего урока. Читайте, ищите по словам и делитесь с близкими.</p>
+</sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-if value="{{zt.has}}" hint-placeholder-val="{{ true }}">
 <a href="{{zt.zernaHref}}" style="padding: 9px 12px; background: #F5872A; color: #02234C; text-decoration: none; border-radius: 10px; white-space: nowrap; font-weight: 700; font-size: 13px">🌱 Все {{zt.count}} зёрен</a>
+</sc-if>
 <a href="{{zt.href}}" style="padding: 9px 12px; border: 1px solid #A9BCD6; background: #FFFFFF; color: #02234C; text-decoration: none; border-radius: 10px; white-space: nowrap; font-weight: 600; font-size: 13px">Стенограмма урока</a>
 <button type="button" onClick="{{toggleNews}}" style="padding: 9px 12px; border: 1px solid #A9BCD6; background: #FFFFFF; color: #02234C; border-radius: 10px; white-space: nowrap; font: inherit; font-weight: 600; font-size: 13px; cursor: pointer">{{moreLabel}}</button>
 </div>
@@ -949,8 +956,6 @@ const SHORTS = [
 ];
 // Короткое видео дня: каждый день следующее по кругу.
 const CLIP = SHORTS[Math.floor(Date.now() / 86400000) % SHORTS.length];
-// Зёрна дня на главной: обновляется каждый день вместе с новым уроком.
-const ZERNA_TODAY = { title: "РАБАШ. Письмо 18", date: "15.12.2026", href: "Lesson-2026-12-15.dc.html", imgs: ["/_blob/5d174643a2024933bb249cd6fd4c5259", "/_blob/bc3cd9579816ff6c9e599ffdbeba111b", "/_blob/fe05265fad8b82ca8a4996895c3f19d1", "/_blob/c1af45520f8959218b9bddf331c5bc5d", "/_blob/f8bd7f778333880d41979641efe7500f"] };
 const AZBUKA = [
   { word: "Свет", img: "/_blob/0468a411d0ee5330a1d5591d65136295" },
   { word: "Творец", img: "/_blob/f16327c384dcffac42f987c19b737d70" },
@@ -1091,17 +1096,14 @@ const SERIES = {
 function rnd(i) { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); }
 const DUST = Array.from({ length: 24 }, (_, i) => ({ style: 'position: absolute; width: ' + (rnd(i + 2) > 0.6 ? 4 : 3) + 'px; height: ' + (rnd(i + 2) > 0.6 ? 4 : 3) + 'px; border-radius: 50%; background: #F5C48E; left: ' + (rnd(i + 9) * 100).toFixed(1) + '%; top: ' + (30 + rnd(i + 17) * 70).toFixed(1) + '%; animation: float ' + (4 + rnd(i + 4) * 5).toFixed(1) + 's ease-in ' + (rnd(i + 6) * 6).toFixed(1) + 's infinite' }));
 const VISITORS = [[22, 32], [48, 28], [52, 36], [57, 30], [70, 44], [30, 60], [80, 66]].map((p) => 'position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #F5872A; box-shadow: 0 0 10px 3px rgba(245,135,42,0.5); left: ' + p[0] + '%; top: ' + p[1] + '%');
-// Свежие зёрна: берём самый новый урок с зёрнами из NEWS и читаем его ZERNA.
+// Самая новая стенограмма (по дате урока). Зёрна показываются, если они у этого урока уже есть.
+const lessonDate = (n) => ((n.href || '').match(/^Lesson-(\d{4}-\d{2}-\d{2})/) || [])[1] || '';
+const LAST_LESSON = ((n) => ({ title: n.title.split(' · 🌱')[0], date: lessonDate(n).split('-').reverse().join('.'), href: n.href.replace(/#.*$/, ''), imgs: [], zerna: /#zerna$/.test(n.href) }))(NEWS.reduce((a, x) => (lessonDate(x) > lessonDate(a) ? x : a), NEWS[0]));
 function zernaLatest() {
-  const n = NEWS.find((x) => /#zerna$/.test(x.href || ''));
-  if (!n) return Promise.reject();
-  const href = n.href.replace(/#zerna$/, '');
-  if (href === ZERNA_TODAY.href) return Promise.resolve(ZERNA_TODAY);
-  return fetch(href).then((r) => r.text()).then((h) => {
-    const m = h.match(/const ZERNA = (\{[\s\S]*?\});\s*\n/);
-    const z = JSON.parse(m[1]);
-    const d = (n.meta || '').match(/\d{2}\.\d{2}\.\d{4}/);
-    return { title: n.title.split(' · ')[0], date: d ? d[0] : '', href, imgs: z.items.map((i) => i.img) };
+  if (!LAST_LESSON.zerna) return Promise.resolve(LAST_LESSON);
+  return fetch(LAST_LESSON.href).then((r) => r.text()).then((h) => {
+    const z = JSON.parse(h.match(/const ZERNA = (\{[\s\S]*?\});\s*\n/)[1]);
+    return { ...LAST_LESSON, imgs: z.items.map((i) => i.img) };
   });
 }
 class Component extends DCLogic {
@@ -1112,7 +1114,7 @@ class Component extends DCLogic {
   componentDidMount() {
     if (super.componentDidMount) super.componentDidMount();
     quoteLoad().then((q) => this.setState({ quote: q, reviews: READER_REVIEWS })).catch(() => {});
-    zernaLatest().then((z) => { if (z !== ZERNA_TODAY) this.setState({ zt: z }); }).catch(() => {});
+    zernaLatest().then((z) => { if (z !== LAST_LESSON) this.setState({ zt: z }); }).catch(() => {});
     this.promoTimer = setInterval(() => { if (!document.hidden) this.setState({ promo: ((this.state.promo || 0) + 1) % PROMO.length }); }, 7000);
     this.cardTimer = setInterval(() => { const c = pickCard(); if (!this.lastCard || this.lastCard !== c.src) { this.lastCard = c.src; this.forceUpdate(); } }, 20000);
   }
@@ -1130,7 +1132,7 @@ class Component extends DCLogic {
       promoPrev: () => this.setState({ promo: ((this.state.promo || 0) - 1 + PROMO.length) % PROMO.length }),
       promoNext: () => this.setState({ promo: ((this.state.promo || 0) + 1) % PROMO.length }),
       promoDots: PROMO.map((p, i) => ({ label: 'Приглашение ' + (i + 1) + ': ' + p.title, go: () => this.setState({ promo: i }), style: 'width: ' + (i === (this.state.promo || 0) % PROMO.length ? 22 : 9) + 'px; height: 9px; padding: 0; border: none; border-radius: 9px; cursor: pointer; transition: width .3s; background: ' + (i === (this.state.promo || 0) % PROMO.length ? '#F5872A' : '#C9D7E6') })),
-      zt: ((Z) => ({ title: Z.title, date: Z.date, href: Z.href, zernaHref: Z.href + '#zerna', count: Z.imgs.length, items: Z.imgs.map((img) => ({ img, href: Z.href + '#zerna' })) }))(this.state.zt || ZERNA_TODAY),
+      zt: ((Z) => ({ has: Z.imgs.length > 0, none: !Z.imgs.length, label: Z.imgs.length ? 'Утренний урок · зёрна дня' : 'Утренний урок · стенограмма', title: Z.title, date: Z.date, href: Z.href, zernaHref: Z.href + '#zerna', count: Z.imgs.length, items: Z.imgs.map((img) => ({ img, href: Z.href + '#zerna' })) }))(this.state.zt || LAST_LESSON),
       dust: DUST,
       sealStyle: 'position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: #9A3B2A; box-shadow: 0 3px 8px rgba(60,20,10,0.45), inset 0 0 0 4px #B04C38; display: flex; align-items: center; justify-content: center; transition: opacity 0.5s ease, transform 0.6s ease; opacity: ' + (open ? 0 : 1) + '; transform: scale(' + (open ? 1.6 : 1) + ')',
       isQuote: !holiday,
