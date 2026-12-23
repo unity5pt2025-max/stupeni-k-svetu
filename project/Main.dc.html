@@ -29,6 +29,11 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 @keyframes ink{from{opacity:0;filter:blur(6px);letter-spacing:0.08em}to{opacity:1;filter:none;letter-spacing:normal}}
 @keyframes breathe{0%,100%{opacity:0.6;transform:scale(0.92)}50%{opacity:1;transform:scale(1.05)}}
 @keyframes float{0%{opacity:0;transform:translateY(0)}30%{opacity:0.9}100%{opacity:0;transform:translateY(-60px)}}
+@keyframes snowfall{from{transform:translate3d(0,-12px,0)}to{transform:translate3d(var(--dx),var(--h),0)}}
+@keyframes sparkup{0%{transform:translate3d(0,var(--h),0);opacity:0}25%{opacity:0.9}100%{transform:translate3d(var(--dx),-10px,0);opacity:0}}
+.winter{position:absolute;inset:0;overflow:hidden;pointer-events:none;--h:640px}
+@media (max-width:900px){.winter{--h:1200px}}
+@media (prefers-reduced-motion:reduce){.winter{display:none}}
 #channels details.abt[open]{flex:1 1 100%}
 .daygrid{max-width:1180px;margin:0 auto;padding:56px 24px;display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"foryou right" "media right";align-items:start}
 .daygrid #foryou{grid-area:foryou}
@@ -63,8 +68,9 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 </div>
 </header>
 
-<section style="background: #02234C; color: #FFFFFF">
-<div style="max-width: 1180px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<section style="position: relative; overflow: hidden; background: #02234C; color: #FFFFFF">
+<div class="winter" aria-hidden="true"><sc-for list="{{winter}}" as="w" hint-placeholder-count="0"><span style="{{w.style}}"></span></sc-for></div>
+<div style="position: relative; max-width: 1180px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
 <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 18px">
 <span style="align-self: flex-start; padding: 6px 12px; border: 1px solid #F5872A; border-radius: 999px; font-size: 13px; font-weight: 600; color: #F5872A">Каждый день что-то новое</span>
 <h1 style="margin: 0; font-family: Manrope, sans-serif; font-size: 42px; line-height: 1.15; font-weight: 800">Святые источники и наука Каббала — <span style="color: #F5872A">просто и понятно</span></h1>
@@ -999,6 +1005,7 @@ const PROMO = [
   { label: "наш фильм", title: "«Молитва каббалиста»", text: Date.now() >= Date.UTC(2026, 11, 20, 8) ? "Воспоминания рабанит Фейги Ашлаг о РАБАШе. Полный фильм уже на нашем YouTube." : "Воспоминания рабанит Фейги Ашлаг о РАБАШе. Полный фильм — 20 декабря на нашем YouTube.", btn: "Смотреть ▶", href: "https://www.youtube.com/watch?v=HYKgPAyUUbs", img: "https://drive.google.com/thumbnail?id=1ZC1QRG_x-9LW9DGiBPPIOva1VEsBLHbp&sz=w600", ext: true },
   { label: "путеводитель", title: "Шаг за шагом по «Ступеням к свету»", text: "Путеводитель по сайту: каждая рубрика и как ею пользоваться — просто, понятно и с любовью.", btn: "📖 Листать путеводитель", href: "https://drive.google.com/file/d/1Qga6cojvPIC6gWTm0JuQY2lkxdeTEHNb/view", img: "/_blob/1f3f1bae232ec2fce15557bd15643113", ext: true },
   { label: "новая рубрика", title: "Живой родник", text: "Слова Бааль Сулама, Рабаша и великих каббалистов в открытках. Выберите тему, листайте и делитесь с близкими.", btn: "Открыть родник →", href: "/rodnik/", img: "/rodnik/thumbs/spring-1.jpg" },
+  { label: "песни с переводом", title: "Поём вместе", text: "Песни единства с русским переводом: слушайте, понимайте каждое слово и пойте вместе с нами. Перевели для вас с любовью.", btn: "Слушать и петь ♪", href: "#music", img: "/_blob/4b505725363fd3fccec29efac557ab4c" },
   { label: "наша книга", title: "Этапы развития души", text: "Книга в открытках: Бааль Сулам, Рабаш и великие каббалисты о вере, молитве, любви к товарищам и единстве.", btn: "Открыть книгу →", href: "/kniga/", img: "/kniga/cover.jpg" },
   { label: "новая рубрика", title: "Азбука Каббалы", text: "Слова науки Каббала простым языком: каждый день новое слово с открыткой. Сохраняйте и делитесь.", btn: "Смотреть →", href: "#azbuka", img: "/_blob/0468a411d0ee5330a1d5591d65136295" },
   { label: "читайте", title: "Пылающий терновник в Коцке", text: "М. Лайтман о рабби Менахеме-Мендле из Коцка. А ещё — новое видео «Случай с яблоками».", btn: "Читать ↗", href: "https://www.kabbalah.info/rus/article/pylayushhij-ternovnik-v-koczke/", img: "https://www.kabbalah.info/rus/wp-content/uploads/2023/06/razvitie-dushi.png", ext: true },
@@ -1112,6 +1119,11 @@ const SERIES = {
 })();
 function rnd(i) { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); }
 const DUST = Array.from({ length: 24 }, (_, i) => ({ style: 'position: absolute; width: ' + (rnd(i + 2) > 0.6 ? 4 : 3) + 'px; height: ' + (rnd(i + 2) > 0.6 ? 4 : 3) + 'px; border-radius: 50%; background: #F5C48E; left: ' + (rnd(i + 9) * 100).toFixed(1) + '%; top: ' + (30 + rnd(i + 17) * 70).toFixed(1) + '%; animation: float ' + (4 + rnd(i + 4) * 5).toFixed(1) + 's ease-in ' + (rnd(i + 6) * 6).toFixed(1) + 's infinite' }));
+// Зимняя шапка: снежинки падают, искры света поднимаются. С 11.01.2027 исчезает сама.
+const WINTER = Date.now() < new Date(2027, 0, 11).getTime() ? Array.from({ length: 48 }, (_, i) => {
+  const snow = i < 34, z = (2 + rnd(i + 31) * 4).toFixed(1), d = (snow ? 13 : 11) + rnd(i + 53) * 10;
+  return { style: 'position: absolute; top: 0; left: ' + (rnd(i + 71) * 100).toFixed(1) + '%; width: ' + z + 'px; height: ' + z + 'px; border-radius: 50%; background: ' + (snow ? '#FFFFFF' : '#F5B45A') + '; opacity: ' + (snow ? (0.35 + rnd(i + 97) * 0.5).toFixed(2) : 0) + '; --dx: ' + (rnd(i + 113) * 50 - 25).toFixed(0) + 'px; animation: ' + (snow ? 'snowfall ' : 'sparkup ') + d.toFixed(1) + 's linear -' + (rnd(i + 131) * d).toFixed(1) + 's infinite' };
+}) : [];
 const VISITORS = [[22, 32], [48, 28], [52, 36], [57, 30], [70, 44], [30, 60], [80, 66]].map((p) => 'position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #F5872A; box-shadow: 0 0 10px 3px rgba(245,135,42,0.5); left: ' + p[0] + '%; top: ' + p[1] + '%');
 // Самая новая стенограмма (по дате урока). Зёрна показываются, если они у этого урока уже есть.
 const lessonDate = (n) => ((n.href || '').match(/^Lesson-(\d{4}-\d{2}-\d{2})/) || [])[1] || '';
@@ -1151,6 +1163,7 @@ class Component extends DCLogic {
       promoDots: PROMO.map((p, i) => ({ label: 'Приглашение ' + (i + 1) + ': ' + p.title, go: () => this.setState({ promo: i }), style: 'width: ' + (i === (this.state.promo || 0) % PROMO.length ? 22 : 9) + 'px; height: 9px; padding: 0; border: none; border-radius: 9px; cursor: pointer; transition: width .3s; background: ' + (i === (this.state.promo || 0) % PROMO.length ? '#F5872A' : '#C9D7E6') })),
       zt: ((Z) => ({ has: Z.imgs.length > 0, none: !Z.imgs.length, label: Z.imgs.length ? 'Утренний урок · зёрна дня' : 'Утренний урок · стенограмма', title: Z.title, date: Z.date, href: Z.href, zernaHref: Z.href + '#zerna', count: Z.imgs.length, items: Z.imgs.map((img) => ({ img, href: Z.href + '#zerna' })) }))(this.state.zt || LAST_LESSON),
       dust: DUST,
+      winter: WINTER,
       sealStyle: 'position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: #9A3B2A; box-shadow: 0 3px 8px rgba(60,20,10,0.45), inset 0 0 0 4px #B04C38; display: flex; align-items: center; justify-content: center; transition: opacity 0.5s ease, transform 0.6s ease; opacity: ' + (open ? 0 : 1) + '; transform: scale(' + (open ? 1.6 : 1) + ')',
       isQuote: !holiday,
       isHoliday: holiday,
