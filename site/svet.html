@@ -320,6 +320,7 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 <a href="{{audio.href}}" aria-label="Слушать: {{audio.title}}" style="flex: 0 0 56px; width: 56px; height: 56px; border-radius: 50%; background: #F5872A; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#02234C"><path d="M8 5v14l11-7z"/></svg></a>
 <div aria-hidden="true" style="flex: 1 1 auto; height: 6px; border-radius: 999px; background: #8AA2BB"><div style="width: 0%; height: 100%; border-radius: 999px; background: #F5872A"></div></div>
 </div>
+<sc-if value="{{audioBook}}" hint-placeholder-val="{{ false }}"><a href="{{audioBook}}" target="_blank" rel="noopener" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; margin-top: 6px; border-radius: 10px; background: #FFFFFF; color: #02234C; font-weight: 700; font-size: 15px; text-decoration: none">📖 Читать книгу ↗</a></sc-if>
 </div>
 </div>
 <div style="flex: 1 1 300px; min-width: 0; background: #4A6683; display: flex; flex-direction: column">
@@ -1133,6 +1134,8 @@ const AUDIO = [
     { label: "Книга 3", href: "https://www.youtube.com/watch?v=vv0pIhdooAY" }
   ] }
 ];
+// Текст к аудиокнигам: кнопка «Читать книгу» рядом с плеером.
+const AUDIO_BOOKS = { "Каббалист": "https://files.kabbalahmedia.info/files/rus_o_norav_book_kabbalist_web.pdf" };
 const FILMS = [
   { title: "«Всегда со мной»", note: "Фильм Семёна Винокура · Открытый телеканал", href: "https://www.youtube.com/watch?v=KMwKqKIxQak", date: "" },
   { title: "24 часа из жизни каббалиста", note: "Фильм учеников · Михаэль Лайтман", href: "https://www.youtube.com/watch?v=ibZEOi-8lX4", date: "" },
@@ -1260,6 +1263,7 @@ class Component extends DCLogic {
         const ps = cur.parts || [];
         return {
           audio: ps.length ? { ...cur, href: ps[Math.min(pi, ps.length - 1)].href } : cur,
+          audioBook: AUDIO_BOOKS[cur.title] || '',
           hasParts: ps.length > 0,
           parts: ps.map((p, i) => ({ label: p.label, pick: () => this.setState({ part: i }), style: 'padding: 7px 14px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; ' + (i === pi ? 'background: #FFFFFF; color: #02234C; border: 1px solid #FFFFFF' : 'background: transparent; color: #FFFFFF; border: 1px solid #B5C6D8') }))
         };
