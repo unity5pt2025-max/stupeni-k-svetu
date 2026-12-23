@@ -51,6 +51,9 @@ if os.path.isdir(os.path.join(os.path.dirname(here), 'static', 'kniga')):
 # «Живой родник» (открытки из книги «Вход на духовную ступень»)
 if os.path.isdir(os.path.join(os.path.dirname(here), 'static', 'rodnik')):
     shutil.copytree(os.path.join(os.path.dirname(here), 'static', 'rodnik'), os.path.join(out, 'rodnik'), dirs_exist_ok=True)
+# «Пылающий терновник в Коцке» (истории в открытках)
+if os.path.isdir(os.path.join(os.path.dirname(here), 'static', 'ternovnik')):
+    shutil.copytree(os.path.join(os.path.dirname(here), 'static', 'ternovnik'), os.path.join(out, 'ternovnik'), dirs_exist_ok=True)
 # страничка «Приложение на телефон»
 if os.path.isdir(os.path.join(os.path.dirname(here), 'static', 'telefon')):
     shutil.copytree(os.path.join(os.path.dirname(here), 'static', 'telefon'), os.path.join(out, 'telefon'), dirs_exist_ok=True)
@@ -62,7 +65,7 @@ for f in os.listdir(sdir):
 
 # карта сайта и robots.txt для поисковиков
 BASE = 'https://stupeni-k-svetu.pages.dev/'
-urls = [BASE, BASE + 'kniga/', BASE + 'rodnik/', BASE + 'telefon/'] + sorted(BASE + f for f in os.listdir(out) if f.endswith('.dc.html') and f != 'Main.dc.html')
+urls = [BASE, BASE + 'kniga/', BASE + 'rodnik/', BASE + 'ternovnik/', BASE + 'telefon/'] + sorted(BASE + f for f in os.listdir(out) if f.endswith('.dc.html') and f != 'Main.dc.html')
 open(os.path.join(out, 'sitemap.xml'), 'w', encoding='utf-8').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join('  <url><loc>%s</loc></url>\n' % u for u in urls) + '</urlset>\n')

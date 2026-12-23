@@ -1008,7 +1008,7 @@ const PROMO = [
   { label: "песни с переводом", title: "Поём вместе", text: "Песни единства с русским переводом: слушайте, понимайте каждое слово и пойте вместе с нами. Перевели для вас с любовью.", btn: "Слушать и петь ♪", href: "#music", img: "/_blob/4b505725363fd3fccec29efac557ab4c" },
   { label: "наша книга", title: "Этапы развития души", text: "Книга в открытках: Бааль Сулам, Рабаш и великие каббалисты о вере, молитве, любви к товарищам и единстве.", btn: "Открыть книгу →", href: "/kniga/", img: "/kniga/cover.jpg" },
   { label: "новая рубрика", title: "Азбука Каббалы", text: "Слова науки Каббала простым языком: каждый день новое слово с открыткой. Сохраняйте и делитесь.", btn: "Смотреть →", href: "#azbuka", img: "/_blob/0468a411d0ee5330a1d5591d65136295" },
-  { label: "читайте", title: "Пылающий терновник в Коцке", text: "М. Лайтман о рабби Менахеме-Мендле из Коцка. А ещё — новое видео «Случай с яблоками».", btn: "Читать ↗", href: "https://www.kabbalah.info/rus/article/pylayushhij-ternovnik-v-koczke/", img: "https://www.kabbalah.info/rus/wp-content/uploads/2023/06/razvitie-dushi.png", ext: true },
+  { label: "читайте", title: "Пылающий терновник в Коцке", text: "Эту книгу Рав советует прочитать. Короткие истории о человеке, который не терпел лжи: листайте, сохраняйте и делитесь.", btn: "Открыть истории →", href: "/ternovnik/", img: "/ternovnik/thumbs/hirurg.jpg" },
   { label: "наш Telegram", title: "Между нами о науке Каббала", text: "Каждый день: доброе утро, слова великих каббалистов, зерно дня и открытки для близких.", btn: "Подписаться ↗", href: "https://t.me/unitypt", img: "/_blob/a3d532a89046a83acb3a78e0190a97c5", ext: true },
   { label: "приложение", title: "«Ступени к свету» на телефоне", text: "Значок на экране — и сайт открывается одним касанием, даже без интернета.", btn: "Установить", href: "/telefon/", img: "/app/icon-512.png" }
 ].filter((p) => !(p.app && typeof matchMedia === 'function' && (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true)));
@@ -1066,10 +1066,10 @@ const BOOKS = [
 ];
 // У книги «Вход на духовную ступень» рядом с чтением — открытки «Живой родник» (ссылка на книгу берётся из таблицы).
 BOOKS.forEach((b) => { if (b.title === "Вход на духовную ступень" && !b.parts && b.href) b.parts = [{ label: "Читать книгу →", href: b.href }, { label: "Открыть открытки →", href: "/rodnik/" }]; });
+// У книги «Пылающий терновник в Коцке» — истории в открытках.
+BOOKS.forEach((b) => { if (b.title === "Пылающий терновник в Коцке" && !b.parts && b.href) b.parts = [{ label: "Читать книгу →", href: b.href }, { label: "Открыть истории →", href: "/ternovnik/" }]; });
 // Видео к книгам: показываются рядом с книгой как вторая ссылка (утренняя задача этот блок не меняет).
-const BOOK_VIDEOS = {
-  "Пылающий терновник в Коцке": { label: "▶ Новинка: видео «Случай с яблоками»", href: "/video/kotsk-sluchai-s-yablokami.mp4" }
-};
+const BOOK_VIDEOS = {};
 const TRACKS = [
   { name: "Нес (Чудо). Поём вместе", note: "Между нами", href: "https://www.youtube.com/watch?v=wy4HNrueUJ4" },
   { name: "Шма Исраэль (Слушай, Исраэль). Поём вместе", note: "Поёт Михаэль Лайтман", href: "https://www.youtube.com/watch?v=D1uu8FUwLJY" },
