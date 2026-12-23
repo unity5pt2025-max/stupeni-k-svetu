@@ -119,10 +119,6 @@
   Content-Type: video/mp4
   Cache-Control: public, max-age=31536000, immutable
 
-/_blob/39a617fa21b08c126f760fa406e40760
-  Content-Type: image/jpeg
-  Cache-Control: public, max-age=31536000, immutable
-
 /_blob/3e9647645bd2d7ccd367fe4776afdab3
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
@@ -356,10 +352,6 @@
   Cache-Control: public, max-age=31536000, immutable
 
 /_blob/be3f9068b0859ec13c434aad2c7b46e0
-  Content-Type: image/jpeg
-  Cache-Control: public, max-age=31536000, immutable
-
-/_blob/c062671aff24b6610efb825e2ded17d6
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
 
