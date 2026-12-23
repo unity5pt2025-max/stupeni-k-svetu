@@ -112,7 +112,7 @@ button{font:inherit;cursor:pointer}
 .rows .card blockquote{font-size:calc(var(--fs,17px)*.74)}
 .rows .card .src{font-size:15px}
 .rows .card{padding:20px}
-.rows .acts{gap:4px}.rows .acts button,.rows .acts a{min-height:38px;padding:0 10px;font-size:13px}
+.acts button,.acts a{flex:1 1 0;justify-content:center;font-size:15px}
 .rows .card .foot{font-size:10px}
 .hid{display:none}
 .cimg{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:12px;box-shadow:0 14px 30px #0002;background:#f4ece3}
@@ -271,7 +271,7 @@ function chips(){
 function card(c){
  const t=T[c.th];
  return `<div class="slot" id="${c.id}"><img class="cimg" src="cards/${c.id}.png" alt="${esc(t.n+': '+c.s)}" loading="lazy" width="1080" height="1350">
- <div class="acts"><button data-a="copy" data-id="${c.id}">Копировать</button><button data-a="link" data-id="${c.id}">Ссылка</button><a class="dl" href="cards/${c.id}.png" download="${c.id}.png">Скачать</a><button data-a="share" data-id="${c.id}">Поделиться</button></div></div>`;
+ <div class="acts"><button data-a="copy" data-id="${c.id}">Копировать</button><a class="dl" href="cards/${c.id}.png" download="${c.id}.png">Скачать</a></div></div>`;
 }
 function draw(){
  const L=list();
