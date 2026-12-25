@@ -403,12 +403,15 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 <article style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; padding: 28px; border-radius: 20px; background: #02234C; color: #FFFFFF; margin-bottom: 14px">
 <img src="/_blob/e0f44afc9a37bbb1c8e8ad9b7473486a" alt="Книга Зоар, Михаэль Лайтман" style="flex: 0 0 150px; width: 150px; height: 200px; object-fit: cover; border-radius: 12px; display: block; box-shadow: 0 18px 40px rgba(0,0,0,0.35)">
 <div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<span style="font-size: 13px; font-weight: 700; color: #F5872A; letter-spacing: 0.06em">ЗОАР · НОВЫЙ ТОМ</span>
-<h3 style="margin: 0; font-family: Manrope, sans-serif; font-size: 26px; line-height: 1.2; font-weight: 800">{{zohar.title}}</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #C9D7E6">{{zohar.text}}</p>
+<span style="font-size: 13px; font-weight: 700; color: #F5872A; letter-spacing: 0.06em">КНИГА ЗОАР · ОТРЫВОК ДНЯ</span>
+<div key="{{zq.key}}" style="display: flex; flex-direction: column; justify-content: center; gap: 10px; min-height: 150px; animation: rise 0.4s ease both">
+<p style="margin: 0; font-family: Lora, Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.55; color: #FFFFFF">{{zq.t}}</p>
+<span style="font-size: 14px; font-weight: 700; color: #C9D7E6">{{zq.s}}</span>
+</div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px">
-<a href="{{zohar.href}}" style="padding: 10px 18px; border-radius: 10px; background: #F5872A; color: #02234C; font-weight: 700; font-size: 14px; text-decoration: none">О томе →</a>
-<a href="{{zohar.video}}" style="padding: 10px 18px; border-radius: 10px; border: 1px solid #5B7896; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none">Смотреть «Открываем Зоар» →</a>
+<button type="button" onClick="{{zq.next}}" style="padding: 10px 18px; border-radius: 10px; border: 0; background: #F5872A; color: #02234C; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">Следующий отрывок →</button>
+<button type="button" onClick="{{zq.copy}}" style="padding: 10px 18px; border-radius: 10px; border: 1px solid #5B7896; background: transparent; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">{{zq.copyLabel}}</button>
+<a href="{{zohar.href}}" style="padding: 10px 18px; border-radius: 10px; border: 1px solid #5B7896; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none">Новый том Зоара →</a>
 </div>
 </div>
 </article>
@@ -840,7 +843,8 @@ const PAGES = [
 const MEDIA = [
   { name: "Тайны вечной книги", ep: "Берешит, передача 1", count: 364, href: "https://www.youtube.com/watch?v=NpyV2Up2GQ0&list=PLbmHXIm9sr6R-QnU0wYTE0u9wXHYe36X0" },
   { name: "Тайна зачатия и рождения", ep: "Урок · 21.08.2013", count: 174, href: "https://www.youtube.com/watch?v=cC7kVoPLtrQ&list=PLC44043BEA6C599E6" },
-  { name: "Птиха", ep: "Урок 1 · 16.09.2003", count: 33, href: "https://www.youtube.com/watch?v=E5Zi7DJ324I&list=PL2oNXmZVtGdrxgJPhFeCMy5T7w4_lpM6a" }
+  { name: "Птиха", ep: "Урок 1 · 16.09.2003", count: 33, href: "https://www.youtube.com/watch?v=E5Zi7DJ324I&list=PL2oNXmZVtGdrxgJPhFeCMy5T7w4_lpM6a" },
+  { name: "Открываем Зоар", ep: "1 · Роза · 08.11.2009", count: 31, href: "https://www.youtube.com/watch?v=LelkMNMTJC8&list=PL2oNXmZVtGdpyhku9ygMqxojsPODG6VgQ" }
 ];
 // Открытки: показывается та, чей период включает сегодняшний день (однодневные — в первую очередь);
 // если в периоде несколько картинок — они сменяются каждый день по кругу.
@@ -983,7 +987,25 @@ const RABASH = [
 ];
 // Статья дня: каждый день следующая по кругу.
 const RABASH_TODAY = RABASH[Math.floor(Date.now() / 86400000) % RABASH.length];
-const ZOHAR = { vol: "Том 19", title: "Книга Зоар. Главы Пинхас, Матот", text: "Девятнадцатый том первого полного перевода Книги Зоар на русский язык с комментарием «Сулам». Издание Международной академии каббалы.", href: "https://www.kabbalah.info/rus/books/kniga-zoar-glavy-pinhas-matot-tom-19/", video: "https://www.youtube.com/watch?v=LelkMNMTJC8&list=PL2oNXmZVtGdpyhku9ygMqxojsPODG6VgQ" };
+const ZOHAR = { vol: "Том 19", title: "Книга Зоар. Главы Пинхас, Матот", text: "Девятнадцатый том первого полного перевода Книги Зоар на русский язык с комментарием «Сулам». Издание Международной академии каббалы.", href: "https://www.kabbalah.info/rus/books/kniga-zoar-glavy-pinhas-matot-tom-19/" };
+// Отрывки из Книги Зоар: каждый день следующий по кругу (из книги «Этапы развития души», дословно).
+const ZOHAR_Q = [
+  { t: "Этот чертог, превознесенный более всех, называется «любовь». И на любви держится всё. Как сказано: «Воды великие не смогут погасить этой любви». И всё держится на любви.", s: "Зоар для всех. Глава Веэтханан, пп. 145–146" },
+  { t: "Насколько же человек должен любить Творца – ведь нет иной работы пред Творцом, кроме любви. И каждого, кто любит Его и выполняет работу с любовью, Творец называет любящим.", s: "Зоар для всех. Глава Бешалах, п. 245" },
+  { t: "Все создания в мире – это органы, находящиеся друг над другом. И когда все они исправятся, то на самом деле станут единым организмом.", s: "Зоар для всех. Глава Толдот, п. 3" },
+  { t: "«Крик» означает, что кричит и ничего не говорит, – без речи. Посему крик важнее всех их, потому что крик – он в сердце, и он ближе к Творцу, чем молитва и стон…", s: "Зоар для всех. Глава Шмот, п. 354" },
+  { t: "Со дня пребывания Исраэля в мире, они не пребывали перед Творцом в едином сердце и в едином желании так, как в тот день, когда стояли они на горе Синай.", s: "Зоар для всех. Глава Кдошим, п. 80" },
+  { t: "Это самое большое милосердие называется истинным милосердием, когда человек не желает награды за свои действия, но совершает их из любви к Царю, ведь любит Его больше всего.", s: "Зоар для всех. Глава Веэтханан, п. 47" },
+  { t: "Когда мы молимся за весь Исраэль, мы молимся за святую Шхину, потому что это – то же самое.", s: "Зоар для всех. Предисловие, п. 183" },
+  { t: "Авраам любил Ицхака, Ицхак – Авраама, открывая объятия навстречу друг другу. Яакова они оба поддерживали в любви и согласии и воодушевляли друг друга. Товарищи должны быть подобны им, и не создавать брешь в своих рядах.", s: "Зоар для всех. Глава Ки-тиса, п. 54" },
+  { t: "Царь Давид всегда принижал себя перед Творцом, а каждого, кто принижает себя перед Творцом, Творец возносит над всем.", s: "Зоар для всех. Глава Пкудей, п. 233" },
+  { t: "Нет в мире того, кто может сравниться с величием Авраама, который проявлял милосердие ко всем творениям.", s: "Зоар для всех. Предисловие, п. 177" },
+  { t: "Как Давид, который занимался Торой денно и нощно, так и человек должен заниматься Торой ночью и днем. И пока будут заниматься ею, будут возвышаться в ней подобно башне Давида, возвышению построенному, зданию прочному и большому.", s: "Новый Зоар. Глава Ваеце, пп. 58–59" },
+  { t: "Насколько же любимы Исраэль Творцом, и в любом месте, где они находятся, Творец пребывает среди них, потому что Он никогда не оставляет их в Своей любви.", s: "Зоар для всех. Глава Насо, п. 105" },
+  { t: "Как пастух управляет стадом и ведет их к доброму пастбищу, к тучному пастбищу, в место полноводных рек, направляя их прямым путем по справедливости и закону, так и о Творце сказано: «На пастбищах травянистых Он укладывает меня, к водам тихим приводит меня, душу мою оживляет».", s: "Зоар для всех. Глава Шмот, п. 371" },
+  { t: "В конце исправления, когда будет искоренен Сам, раскроется всем, что Сам никогда и не жил, но всегда правило только единство, как сказано: «Нет никого кроме Него».", s: "Зоар для всех. Берешит-1, п. 255" }
+];
+const ZQ_START = Math.floor(Date.now() / 86400000) % ZOHAR_Q.length;
 const EVENT = { title: "Книга, которая давно вас ждет", date: "20.11.2026", href: "https://www.kabbalah.info/rus/event/kniga-kotoraya-davno-vas-zhdet/" };
 const ARTICLE = { since: "21.12.2026", title: "Счастливая жизнь — это ловушка?", href: "https://www.michaellaitman.com/ru/articles/schastlivaya-zhizn-eto-lovushka/" };
 const SHORTS = [
@@ -1388,6 +1410,10 @@ class Component extends DCLogic {
         const results = items.filter((it) => (it.title + ' ' + it.kind).toLowerCase().indexOf(q) >= 0).slice(0, 12);
         return { hasQ: true, results, noResults: results.length === 0 };
       })(),
+      zq: ((i) => { const q = ZOHAR_Q[i]; return { ...q, key: 'zq' + i,
+        next: () => this.setState({ zq: (i + 1) % ZOHAR_Q.length, zqCopied: false }),
+        copyLabel: this.state.zqCopied ? 'Скопировано' : 'Копировать',
+        copy: () => { if (navigator.clipboard) navigator.clipboard.writeText(q.t + '\n\n' + q.s).then(() => this.setState({ zqCopied: true }), () => {}); } }; })(this.state.zq ?? ZQ_START),
       zohar: ZOHAR, event: EVENT, clip: CLIP, article: ARTICLE,
       last: NEWS[0],
       rest: NEWS,
