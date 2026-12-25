@@ -618,7 +618,7 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 <a href="https://t.me/unitypt" target="_blank" rel="noopener" style="padding: 8px 14px; border: 1px solid #3D5C85; border-radius: 999px; color: #FFFFFF; text-decoration: none">Telegram ↗</a>
 <a href="https://drevo-myslei-site.unity5pt2025.workers.dev/" target="_blank" rel="noopener" style="padding: 8px 14px; border: 1px solid #3D5C85; border-radius: 999px; color: #FFFFFF; text-decoration: none">Древо мыслей ↗</a>
 <a href="/telefon/" style="padding: 8px 14px; border: 1px solid #3D5C85; border-radius: 999px; color: #FFFFFF; text-decoration: none">📱 На телефон</a>
-<a href="https://drive.google.com/file/d/1Qga6cojvPIC6gWTm0JuQY2lkxdeTEHNb/view" target="_blank" rel="noopener" style="padding: 8px 14px; border: 1px solid #3D5C85; border-radius: 999px; color: #FFFFFF; text-decoration: none">📖 Путеводитель ↗</a>
+<a href="/putevoditel/shag-za-shagom.pdf" target="_blank" rel="noopener" style="padding: 8px 14px; border: 1px solid #3D5C85; border-radius: 999px; color: #FFFFFF; text-decoration: none">📖 Путеводитель ↗</a>
 <a href="#shop" style="padding: 8px 14px; background: #F5872A; border-radius: 999px; color: #02234C; text-decoration: none; font-weight: 700">Где купить книги</a>
 </nav>
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
@@ -904,7 +904,8 @@ const CARDS = [
   { from: "21.12.2026", to: "21.12.2026", label: "Картинка дня", kind: "img", src: "/_blob/b15c0f225263d5d0f4ff7c2fcc6baebc", drive: "1Qa3EB2DYWL4J28eUmw4xGPsZWYgj7kKv" },
   { from: "22.12.2026", to: "22.12.2026", label: "Картинка дня", kind: "img", src: "/_blob/bb816396e0b4d01111f41a7cbc73d135", drive: "1GHir0WdSBM4K63IkRXLjPVZ74ns4e-8u" },
   { from: "23.12.2026", to: "23.12.2026", label: "Картинка дня", kind: "img", src: "/_blob/13afea9c47801ac6b9a3845545bb5ac6", drive: "1Z70sLIZke63rrZ-sBacgYtq4ln9Da5fk" },
-  { from: "11.01.2027", to: "11.01.2027", label: "Картинка дня", kind: "img", src: "/_blob/584ceb5dbf7d551a8dbcde7408909ae4", drive: "19ZMGr_5nl5yXZKPbGWrZ5rWlu8GwFk-5" },
+  { from: "11.01.2027", to: "11.01.2027", label: "Картинка дня", kind: "img", src: "/_blob/c062671aff24b6610efb825e2ded17d6", drive: "1npyFP_t5HPd5YawNNQbuGSd4LycQUmSG" },
+  { from: "08.01.2027", to: "08.01.2027", label: "Картинка дня", kind: "img", src: "/_blob/39a617fa21b08c126f760fa406e40760", drive: "15e-Te6k-Sw_-7qvGa4ZMr4OYQyHypvoI" },
   { from: "12.01.2027", to: "12.01.2027", label: "Картинка дня", kind: "img", src: "/_blob/077ed82bf6fced73d5858c9fb604abb6", drive: "1W2z9D0pHmFlwWkvMLqkoCA2w6-IW9pu1" },
   { from: "28.12.2026", to: "28.12.2026", label: "Картинка дня", kind: "img", src: "/_blob/501b87767bbb3a9b98050f66fbf01c1d", drive: "1p8lgSKsdrYS3LiWoLzbVeoerWRqG2_3v" },
   { from: "13.01.2027", to: "13.01.2027", label: "Картинка дня", kind: "img", src: "/_blob/7a6673aa170278ee634c250f9c42d72d", drive: "1YaM4TtcaZKgxKNAAutmF4Sw9SsMY1T1P" },
@@ -1090,7 +1091,7 @@ const AZ_START = Math.floor(Date.now() / 86400000) % AZBUKA.length;
 const PROMO = [
   { label: "наш второй сайт", title: "Древо мыслей", text: "Слова великих каббалистов на каждый день. Читайте, размышляйте и делитесь с близкими.", btn: "Открыть сайт ↗", href: "https://drevo-myslei-site.unity5pt2025.workers.dev/", img: "/_blob/ff916d94940a2025909b2e454e98799b", ext: true },
   { label: "наш фильм", title: "«Молитва каббалиста»", text: Date.now() >= Date.UTC(2026, 11, 20, 8) ? "Воспоминания рабанит Фейги Ашлаг о РАБАШе. Полный фильм уже на нашем YouTube." : "Воспоминания рабанит Фейги Ашлаг о РАБАШе. Полный фильм — 20 декабря на нашем YouTube.", btn: "Смотреть ▶", href: "https://www.youtube.com/watch?v=HYKgPAyUUbs", img: "https://drive.google.com/thumbnail?id=1ZC1QRG_x-9LW9DGiBPPIOva1VEsBLHbp&sz=w600", ext: true },
-  { label: "путеводитель", title: "Шаг за шагом по «Ступеням к свету»", text: "Путеводитель по сайту: каждая рубрика и как ею пользоваться — просто, понятно и с любовью.", btn: "📖 Листать путеводитель", href: "https://drive.google.com/file/d/1Qga6cojvPIC6gWTm0JuQY2lkxdeTEHNb/view", img: "/_blob/1f3f1bae232ec2fce15557bd15643113", ext: true },
+  { label: "путеводитель", title: "Шаг за шагом по «Ступеням к свету»", text: "Путеводитель по сайту: каждая рубрика и как ею пользоваться — просто, понятно и с любовью.", btn: "📖 Листать путеводитель", href: "/putevoditel/shag-za-shagom.pdf", img: "/_blob/1f3f1bae232ec2fce15557bd15643113", ext: true },
   { label: "новая рубрика", title: "Живой родник", text: "Слова Бааль Сулама, Рабаша и великих каббалистов в открытках. Выберите тему, листайте и делитесь с близкими.", btn: "Открыть родник →", href: "/rodnik/", img: "/rodnik/thumbs/spring-1.jpg" },
   { label: "песни с переводом", title: "Поём вместе", text: "Песни единства с русским переводом: слушайте, понимайте каждое слово и пойте вместе с нами. Перевели для вас с любовью.", btn: "Слушать и петь ♪", href: "#music", img: "/_blob/4b505725363fd3fccec29efac557ab4c" },
   { label: "наша книга", title: "Этапы развития души", text: "Книга в открытках: Бааль Сулам, Рабаш и великие каббалисты о вере, молитве, любви к товарищам и единстве.", btn: "Открыть книгу →", href: "/kniga/", img: "/kniga/cover.jpg" },
