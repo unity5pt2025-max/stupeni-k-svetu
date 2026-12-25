@@ -49,6 +49,8 @@ if os.path.isdir(os.path.join(os.path.dirname(here), 'static', 'video')):
 if os.path.isdir(os.path.join(os.path.dirname(here), 'static', 'kniga')):
     shutil.copytree(os.path.join(os.path.dirname(here), 'static', 'kniga'), os.path.join(out, 'kniga'), dirs_exist_ok=True)
 # «Живой родник» (открытки из книги «Вход на духовную ступень»)
+if os.path.isdir(os.path.join(os.path.dirname(here), 'static', 'zoar')):
+    shutil.copytree(os.path.join(os.path.dirname(here), 'static', 'zoar'), os.path.join(out, 'zoar'), dirs_exist_ok=True)
 if os.path.isdir(os.path.join(os.path.dirname(here), 'static', 'rodnik')):
     shutil.copytree(os.path.join(os.path.dirname(here), 'static', 'rodnik'), os.path.join(out, 'rodnik'), dirs_exist_ok=True)
 # «Пылающий терновник в Коцке» (истории в открытках)

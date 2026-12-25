@@ -400,11 +400,23 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px">
 <button type="button" onClick="{{zq.next}}" style="padding: 10px 18px; border-radius: 10px; border: 0; background: #F5872A; color: #02234C; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">Следующий отрывок →</button>
-<button type="button" onClick="{{zq.copy}}" style="padding: 10px 18px; border-radius: 10px; border: 1px solid #5B7896; background: transparent; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">{{zq.copyLabel}}</button>
+<button type="button" onClick="{{zq.send}}" style="padding: 10px 18px; border-radius: 10px; border: 1px solid #5B7896; background: transparent; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">Отправить открытку</button>
 <a href="{{zohar.href}}" style="padding: 10px 18px; border-radius: 10px; border: 1px solid #5B7896; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none">Новый том Зоара →</a>
 </div>
 </div>
 </article>
+<sc-if value="{{zq.open}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Открытка с отрывком из Зоара" onClick="{{zq.close}}" style="position: fixed; inset: 0; z-index: 60; background: rgba(2,20,44,0.88); display: flex; align-items: center; justify-content: center; padding: 18px">
+<div onClick="{{zq.stay}}" style="width: min(520px, 100%, 74vh); display: flex; flex-direction: column; gap: 14px">
+<img src="{{zq.img}}" alt="{{zq.t}}" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 16px; display: block; box-shadow: 0 20px 50px rgba(0,0,0,0.45)">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center">
+<a href="{{zq.img}}" download="{{zq.file}}" style="padding: 11px 20px; border-radius: 10px; background: #F5872A; color: #02234C; font-weight: 700; font-size: 15px; text-decoration: none">Скачать</a>
+<button type="button" onClick="{{zq.copy}}" style="padding: 11px 20px; border-radius: 10px; border: 1px solid #8FA9C6; background: #02234C; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer">{{zq.copyLabel}}</button>
+<button type="button" onClick="{{zq.close}}" style="padding: 11px 20px; border-radius: 10px; border: 1px solid #8FA9C6; background: #02234C; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer">Закрыть</button>
+</div>
+</div>
+</div>
+</sc-if>
 <article id="kniga" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; padding: 28px; border-radius: 20px; background: radial-gradient(ellipse at 20% 40%, #4a2018, #1c0d0b 80%); color: #F3ECDC; margin-bottom: 14px; overflow: hidden">
 <a href="/kniga/" aria-label="Открыть книгу в открытках" style="position: relative; flex: 0 0 auto; width: 380px; max-width: 100%; height: 300px; display: block">
 <img src="https://stupeni-k-svetu.pages.dev/kniga/cover.jpg" alt="Обложка книги «Этапы развития души»" style="position: absolute; left: 0; top: 0; width: 200px; height: 278px; object-fit: cover; border-radius: 3px 8px 8px 3px; box-shadow: 0 24px 44px rgba(0,0,0,0.6); z-index: 4">
@@ -1400,9 +1412,19 @@ class Component extends DCLogic {
         const results = items.filter((it) => (it.title + ' ' + it.kind).toLowerCase().indexOf(q) >= 0).slice(0, 12);
         return { hasQ: true, results, noResults: results.length === 0 };
       })(),
-      zq: ((i) => { const q = ZOHAR_Q[i]; return { ...q, key: 'zq' + i,
+      zq: ((i) => { const q = ZOHAR_Q[i], nn = String(i + 1).padStart(2, '0'), img = '/zoar/zoar-' + nn + '.jpg', file = 'Книга Зоар - отрывок ' + nn + '.jpg'; return { ...q, key: 'zq' + i, img, file, open: !!this.state.zqOpen,
+        close: () => this.setState({ zqOpen: false }), stay: (e) => e.stopPropagation(),
+        send: async () => {
+          // На телефоне сразу уходит сама открытка (WhatsApp, Telegram, Viber…), на компьютере открывается окно со «Скачать».
+          const show = () => this.setState({ zqOpen: true, zqCopied: false });
+          if (!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) return show();
+          try {
+            const b = await (await fetch(img)).blob(); const f = new File([b], file, { type: 'image/jpeg' });
+            if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], text: 'Книга Зоар · отрывок дня ' + SITE_URL }); else show();
+          } catch (e) { if (!e || e.name !== 'AbortError') show(); }
+        },
         next: () => this.setState({ zq: (i + 1) % ZOHAR_Q.length, zqCopied: false }),
-        copyLabel: this.state.zqCopied ? 'Скопировано' : 'Копировать',
+        copyLabel: this.state.zqCopied ? 'Скопировано' : 'Копировать текст',
         copy: () => { if (navigator.clipboard) navigator.clipboard.writeText(q.t + '\n\n' + q.s).then(() => this.setState({ zqCopied: true }), () => {}); } }; })(this.state.zq ?? ZQ_START),
       zohar: ZOHAR, event: EVENT, clip: CLIP, article: ARTICLE,
       last: NEWS[0],
