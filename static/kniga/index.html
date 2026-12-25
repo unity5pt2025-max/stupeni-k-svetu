@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://stupeni-k-svetu.pages.dev/kniga/og.jpg">
 <meta property="og:url" content="https://stupeni-k-svetu.pages.dev/kniga/">
 <link rel="icon" href="/app/icon-192.png">
-<meta name="description" content="Книга в открытках: 20 отрывков из книги «Этапы развития души» — Бааль Сулам, Рабаш и великие каббалисты о вере, молитве, любви к товарищам и единстве.">
+<meta name="description" content="Книга в открытках: отрывки из книги «Этапы развития души» — Бааль Сулам, Рабаш и великие каббалисты о вере, молитве, любви к товарищам и единстве.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
 <style>
@@ -70,7 +70,17 @@ button{font:inherit;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .ctl{display:flex;flex-wrap:wrap;gap:8px}
 </style>
-<nav class="bar" id="cards" aria-label="Темы и вид">
+<style>
+.bar{padding-inline:max(5vw,16px)}
+.chaps{padding-block:18px 14px;background:var(--bg)}
+.chaps p{margin:0 0 8px;font-size:14px;color:var(--soft)}
+#chaps{display:flex;flex-wrap:wrap;gap:8px}
+#chaps button{min-height:46px;padding:8px 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 19px/1.15 "Cormorant Garamond",Georgia,serif;text-align:left}
+#chaps button[aria-pressed=true]{background:#4a2018;border-color:#4a2018;color:#f6e7bf}
+#chaps i{font:600 11px/1 Lora,serif;letter-spacing:.05em;text-transform:uppercase;background:#d9b765;color:#17130a;border-radius:20px;padding:4px 9px;margin-left:10px;display:inline-block;vertical-align:2px}
+</style>
+<section class="band chaps" id="cards" aria-label="Главы"><div class="wrap"><p>Главы книги</p><div id="chaps"></div></div></section>
+<nav class="bar" aria-label="Темы и вид">
   <div class="wrap">
     <div class="chips" id="chips"></div>
     <div class="ctl">
@@ -132,12 +142,139 @@ button{font:inherit;cursor:pointer}
 <script>
 {
 const T={
- vera:{n:'Вера',c:'#6b4a3a',d:['#2b1d1b','#f4ece3'],g:['#4f3428','#fbf6ef'],t:['#f1e6d4','#3a2622'],a:['#d6b25e','#8a6a2e']},
- molitva:{n:'Молитва',c:'#8a5a2b',d:['#36231a','#f6ebd9'],g:['#64422a','#fdf6ea'],t:['#f5e9d6','#3d2816'],a:['#e0b46e','#9a6a26']},
- tovarishchi:{n:'Любовь к товарищам',c:'#7a3330',d:['#391a1b','#f5e6df'],g:['#5e2c29','#fcf4ef'],t:['#f4e4da','#42201f'],a:['#dcaa78','#9a5a3c']},
- edinstvo:{n:'Единство',c:'#5c5630',d:['#29271a','#eeebd9'],g:['#4b472c','#faf8ee'],t:['#efe9d4','#2f2c18'],a:['#cbb468','#7d6a28']}
+ derevo:{ch:'tu',n:'Человек – дерево',c:'#4f6136'},
+ plody:{ch:'tu',n:'Плоды',c:'#7d4631'},
+ miloserdie:{ch:'tu',n:'Милосердие',c:'#86652a'},
+ rost:{ch:'tu',n:'Рост и обновление',c:'#3f625a'},
+ vera:{ch:'osn',n:'Вера',c:'#6b4a3a',d:['#2b1d1b','#f4ece3'],g:['#4f3428','#fbf6ef'],t:['#f1e6d4','#3a2622'],a:['#d6b25e','#8a6a2e']},
+ molitva:{ch:'osn',n:'Молитва',c:'#8a5a2b',d:['#36231a','#f6ebd9'],g:['#64422a','#fdf6ea'],t:['#f5e9d6','#3d2816'],a:['#e0b46e','#9a6a26']},
+ tovarishchi:{ch:'osn',n:'Любовь к товарищам',c:'#7a3330',d:['#391a1b','#f5e6df'],g:['#5e2c29','#fcf4ef'],t:['#f4e4da','#42201f'],a:['#dcaa78','#9a5a3c']},
+ edinstvo:{ch:'osn',n:'Единство',c:'#5c5630',d:['#29271a','#eeebd9'],g:['#4b472c','#faf8ee'],t:['#efe9d4','#2f2c18'],a:['#cbb468','#7d6a28']}
 };
+// Главы книги: первая в списке — самая новая, с неё открывается страница.
+const CH=[{k:'tu',n:'Ту би-Шват',isNew:true},{k:'osn',n:'Вера, молитва, товарищи, единство'}];
+let chap=CH[0].k;
 const C=[
+{
+"id": "derevo-1",
+"th": "derevo",
+"s": "Рабаш. Письмо 29",
+"x": "Сказано: «Человек – полевое дерево». То есть, все работы, проделываемые с деревьями для того, чтобы они плодоносили, проделываются и с человеком. Поскольку до того, как человек будет способен приносить плоды, ему необходимо пройти через все те работы, через которые принято проходить деревьям. Плоды же являются конечной целью человека."
+},
+{
+"id": "derevo-2",
+"th": "derevo",
+"s": "Рабаш. Письмо 29",
+"x": "Ту би-Шват называется Рош а-Шана (новым годом), потому что человек уже взвесил для себя, стоит ли ему продолжать работу или же, не дай бог, наоборот. Потому что тогда он уже знает, от какого свойства он может притянуть жизнь, от получения ради себя, или же из желания насладить своего Создателя."
+},
+{
+"id": "derevo-3",
+"th": "derevo",
+"s": "Рабаш. 901. «Новый год деревьев»",
+"x": "Человек называется деревом в поле, а Рош а-Шана (новый год) – это время суда: судить или миловать."
+},
+{
+"id": "derevo-4",
+"th": "derevo",
+"s": "Рабаш. Письмо 29",
+"x": "«Рош» (голова) называется корнем, из которого исходят ветви, а ветви всегда следуют сути корня, ведь из корня апельсина не вырастут ветви яблони. Согласно корню и голове, которые человек строит для себя в начале, продолжится и весь порядок его жизни. Корень – это тот фундамент, на котором строится всё здание."
+},
+{
+"id": "derevo-5",
+"th": "derevo",
+"s": "Псалом 1",
+"x": "Счастлив человек, который не ходил по совету нечестивых, на пути грешников не стоял, и в собрании легкомысленных не сидел. Только к Торе Творца влечение его, Тору Его изучает он днем и ночью. И будет он, как дерево, посаженное при потоках вод, которое плод свой дает во время свое и чей лист не вянет; и во всем, что ни сделает он, преуспеет."
+},
+{
+"id": "plody-1",
+"th": "plody",
+"s": "Рабаш. Письмо 55",
+"x": "Отсюда происходит обычай есть плоды пятнадцатого числа месяца шват, что указывает на то, что мы идем по пути Святости, так как у нас есть плоды."
+},
+{
+"id": "plody-2",
+"th": "plody",
+"s": "Рабаш. Письмо 29",
+"x": "Мой отец и учитель однажды объяснил на трапезе 15-го швата, почему принято есть плоды. И сказал, что в этом вся разница между святостью и её обратной стороной (Ситрой Ахрой), как написано в Зоар: «Иной бог бесплоден и не плодоносит», и сказано в комментарии «Сулам»: «Осушаются их истоки, и увядают они, пока не закрываются вовсе. А идущие в святости удостаиваются благословения в делах рук своих, ибо плодоносить будет во время своё, и лист его не увянет»."
+},
+{
+"id": "plody-3",
+"th": "plody",
+"s": "Бааль Сулам. Шамати, 102",
+"x": "«И возьмите себе… плод дерева великолепного», т.е. свойство праведника, который называется «деревом плодоносным», и в этом вся разница между святостью и Ситрой Ахрой – что «другой бог будет выхолощен и не принесет плодов». В то же время праведник называется «великолепием» (а-дар), поскольку он приносит плод, который «живет» (дар) на его дереве из года в год."
+},
+{
+"id": "plody-4",
+"th": "plody",
+"s": "Рабаш. Письмо 55",
+"x": "Если он праведный, т.е. учится «лишма», что означает, что он изучает вещи, которые будут способствовать тому, что он станет приносить плоды, т.е. эта учеба приведет его к тому, что у него будут плоды, т.е. заповеди и добрые дела. Таким образом он будет учиться – потому что благодаря этому он удостоится эликсира жизни."
+},
+{
+"id": "plody-5",
+"th": "plody",
+"s": "Новый Зоар. Глава Ваешев, п. 15",
+"x": "Сказано: «Росток плодоносный Йосеф, росток плодоносный при источнике». Ибо нет среди всех органов тела того, кто принес бы плоды, кроме праведника, основы этого мира. Поэтому называется Йосеф, являющийся основой (есодом), «росток плодоносный» (бен порат) – от слов «плодись и размножайся» (пре у-рве)."
+},
+{
+"id": "miloserdie-1",
+"th": "miloserdie",
+"s": "Рабаш. 901. «Новый год деревьев»",
+"x": "В Ту би-Шват, называемый новый год деревьев, нужно усилиться в милосердии, благодаря чему удостаиваются плодов, называемых «дерево, приносящее плод»."
+},
+{
+"id": "miloserdie-2",
+"th": "miloserdie",
+"s": "Рабаш. 901. «Новый год деревьев»",
+"x": "Успех работы, чтобы удостоиться плодов – только благодаря милосердию, потому что когда работают в мере отдачи, называемой милосердие, то удостаиваются слияния с Творцом. А когда удостаиваются слияния, то удостаиваются всего."
+},
+{
+"id": "miloserdie-3",
+"th": "miloserdie",
+"s": "Зоар для всех. Глава Веэтханан, п. 47",
+"x": "Тот, кто любит Царя, отличается самым большим милосердием (хесед), проявляет милосердие ко всем. Это самое большое милосердие называется истинным милосердием, когда человек не желает награды за свои действия, но совершает их из любви к Царю, ведь любит Его больше всего. И поэтому от любви к Царю зависит милосердие."
+},
+{
+"id": "miloserdie-4",
+"th": "miloserdie",
+"s": "Вавилонский Талмуд. Трактат Бейца",
+"x": "Каждый, кто милосерден ко всему живому – он из семени Авраама, а не милосердный к творениям – он не из семени Авраама."
+},
+{
+"id": "miloserdie-5",
+"th": "miloserdie",
+"s": "Зоар для всех. Предисловие, п. 177",
+"x": "Нет в мире того, кто может сравниться с величием Авраама, который проявлял милосердие ко всем творениям."
+},
+{
+"id": "rost-1",
+"th": "rost",
+"s": "Рабаш. Письмо 29",
+"x": "Человек должен каждый день отдавать себе отчёт, обновлять заново свою работу по преодолению, забывая о прошлом. Кроме того, он должен быть в полной уверенности, что с этого момента и далее мы придем к вечному постоянному слиянию."
+},
+{
+"id": "rost-2",
+"th": "rost",
+"s": "Рабаш. Статья 3 (1984)",
+"x": "Поле, где блуждает человек, – это место, где должен расти урожай, дающий пропитание миру. Полевые работы – пахота, посев и жатва. Сказано об этом: «Сеявшие в слезах – будут жать в радости». И это называется «поле, благословенное Творцом»."
+},
+{
+"id": "rost-3",
+"th": "rost",
+"s": "Рабаш. 468",
+"x": "Каждый день, когда человек принимает на себя высшую малхут, в мере величины веры в Творца растет и величие Торы. Поэтому насколько человек постигает величие Творца, настолько обновляется у него и Тора."
+},
+{
+"id": "rost-4",
+"th": "rost",
+"s": "Бааль Сулам. Шамати, 59",
+"x": "Именно на основе веры, называемой свойством посоха, мы удостаиваемся плодиться и размножаться в Торе, как сказано выше. И это называется: «Расцвел посох Аарона», т.е. цветение и рост возникают именно благодаря посоху."
+},
+{
+"id": "rost-5",
+"th": "rost",
+"s": "Бааль Сулам. Письмо 2",
+"x": "И в этом вся наша работа – буквально день изо дня раскрывать в себе любовь между нами, точно так же, как в самый момент получения, т.е. плодить и размножать разум многочисленными добавками к первооснове, пока добавки сегодняшнего благословения не коснутся наших чувств, так же как первоначальный подарок в первый раз."
+},
 {
 "id": "vera-1",
 "th": "vera",
@@ -263,9 +400,11 @@ const $=s=>document.querySelector(s);
 let topic='all',view='rows',tone=1;
 const esc=s=>s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const fs=x=>{const n=x.length;return n>440?'15.5px':n>370?'16.5px':n>300?'17.5px':n>230?'19px':n>160?'21px':'24px'};
-const list=()=>topic==='all'?C:C.filter(c=>c.th===topic);
+const inCh=()=>Object.keys(T).filter(k=>T[k].ch===chap);
+const list=()=>topic==='all'?C.filter(c=>T[c.th].ch===chap):C.filter(c=>c.th===topic);
+function chaps(){$('#chaps').innerHTML=CH.map(h=>`<button data-c="${h.k}" aria-pressed="${h.k===chap}">${h.n}${h.isNew?'<i>новое</i>':''}</button>`).join('')}
 function chips(){
- const all=[['all','Все темы','#4a2a22'],...Object.entries(T).map(([k,v])=>[k,v.n,v.c])];
+ const all=[['all','Все темы','#4a2a22'],...inCh().map(k=>[k,T[k].n,T[k].c])];
  $('#chips').innerHTML=all.map(([k,n,c])=>`<button class="chip" style="--c:${c}" data-k="${k}" aria-pressed="${k===topic}">${n}</button>`).join('');
 }
 function card(c){
@@ -275,10 +414,10 @@ function card(c){
 }
 function draw(){
  const L=list();
- $('#th').textContent=topic==='all'?'Все темы':T[topic].n;
+ $('#th').textContent=topic==='all'?CH.find(h=>h.k===chap).n:T[topic].n;
  const box=$('#box');
  if(view==='rows'){box.className='rows';
-  const ks=topic==='all'?Object.keys(T):[topic];
+  const ks=topic==='all'?inCh():[topic];
   box.innerHTML=ks.map(k=>{const R=C.filter(c=>c.th===k);return `<section class="row"><div class="rh"><h3>${T[k].n}</h3><span>${R.length}</span><div class="ar"><button data-g="-1" aria-label="Назад">‹</button><button data-g="1" aria-label="Вперёд">›</button></div></div><div class="track">${R.map(card).join('')}</div></section>`}).join('');
  }else{box.className=view==='book'?'track':'grid';box.innerHTML=L.map(card).join('');}
  $('#pager').classList.toggle('hid',view!=='book');
@@ -289,6 +428,7 @@ function pos(){const n=$('#box').children.length;$('#pos').textContent=(idx()+1)
 function go(d){const s=[...$('#box').children],i=Math.max(0,Math.min(s.length-1,idx()+d));s[i]?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}
 let tm;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),2200)}
 async function copy(s,m){try{await navigator.clipboard.writeText(s);toast(m)}catch(e){toast('Не удалось скопировать в этом окне')}}
+$('#chaps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.c===chap)return;chap=b.dataset.c;topic='all';chaps();chips();draw()});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;topic=b.dataset.k;chips();draw()});
 $('#view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;[...$('#view').children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
 0&&$("#tone").addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tone=b.dataset.t==='light'?1:0;[...$('#tone').children].forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
@@ -299,9 +439,9 @@ $('#box').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  else if(b.dataset.a==='share'){const u=location.origin+'/kniga/#'+c.id;if(navigator.share){fetch('cards/'+c.id+'.png').then(r=>r.blob()).then(bl=>{const f=new File([bl],c.id+'.png',{type:'image/png'});const d={title:'Этапы развития души',text:c.s,url:u};if(navigator.canShare&&navigator.canShare({files:[f]}))d.files=[f];return navigator.share(d)}).catch(()=>{})}else copy(u,'Ссылка на открытку скопирована')}});
 $('#prev').addEventListener('click',()=>go(-1));$('#next').addEventListener('click',()=>go(1));
 document.addEventListener('keydown',e=>{if(view!=='book'||e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
-function hash(){const h=location.hash.slice(1),c=C.find(x=>x.id===h);if(c){topic='all';chips();draw();setTimeout(()=>document.getElementById(h)?.scrollIntoView({block:'center',inline:'center'}),80)}}
+function hash(){const h=location.hash.slice(1),c=C.find(x=>x.id===h);if(c){chap=T[c.th].ch;topic='all';chaps();chips();draw();setTimeout(()=>document.getElementById(h)?.scrollIntoView({block:'center',inline:'center'}),80)}}
 window.addEventListener('hashchange',hash);
-chips();draw();hash();
+chaps();chips();draw();hash();
 }
 </script>
 </body>
