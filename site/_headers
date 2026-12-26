@@ -23,6 +23,10 @@
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
 
+/_blob/08734c8bbff579d95f3f8a47aa85877a
+  Content-Type: image/jpeg
+  Cache-Control: public, max-age=31536000, immutable
+
 /_blob/092fa3f96909727edec199664d89e642
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
@@ -40,6 +44,10 @@
   Cache-Control: public, max-age=31536000, immutable
 
 /_blob/122ff11cf5ec80f02f998fea7ba6c849
+  Content-Type: image/jpeg
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/12441ec26665ed1740d154884956b994
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
 
@@ -179,6 +187,10 @@
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
 
+/_blob/4afd188df2e20d57002bb8f037d0d7dd
+  Content-Type: image/jpeg
+  Cache-Control: public, max-age=31536000, immutable
+
 /_blob/4b0012bf33f7f66ec448c91d7e00d169
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
@@ -229,6 +241,10 @@
 
 /_blob/6288f69b17891d934e1506b88c0b9354
   Content-Type: video/mp4
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/659133808cb62661127799868e757abe
+  Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
 
 /_blob/664527be09185ff498b52decfcf7df50
@@ -556,6 +572,10 @@
   Cache-Control: public, max-age=31536000, immutable
 
 /_blob/f701f2197ad223352d90fb7813945ccb
+  Content-Type: image/jpeg
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/f8b6d21c01089d49faf6514ff4c5145f
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
 
