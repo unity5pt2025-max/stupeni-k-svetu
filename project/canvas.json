@@ -260,6 +260,15 @@
    "title": "Стенограмма 27.12.2026",
    "expand": "fill",
    "is_interactive": true
+  },
+  "Lesson-2026-12-27-2.dc.html": {
+   "x": 38080,
+   "y": 0,
+   "w": 1280,
+   "h": 8000,
+   "title": "Стенограмма 27.12.2026, часть 2",
+   "expand": "fill",
+   "is_interactive": true
   }
  },
  "order": [
@@ -289,7 +298,8 @@
   "Lesson-2026-12-24.dc.html",
   "Lesson-2026-12-25.dc.html",
   "Lesson-2026-12-26.dc.html",
-  "Lesson-2026-12-27.dc.html"
+  "Lesson-2026-12-27.dc.html",
+  "Lesson-2026-12-27-2.dc.html"
  ],
  "notes": {},
  "designSystems": []
