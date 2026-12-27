@@ -55,7 +55,7 @@ img.paste(ph, (px0, py0))
 d = ImageDraw.Draw(img)
 
 def wrap(text, f, maxw):
-    text = re.sub(r'(^|\s)([А-Яа-яЁё]{1,2}) ', lambda m: m.group(1) + m.group(2) + '\u00a0', text)
+    text = re.sub(r'(?<![А-Яа-яЁё])([А-Яа-яЁё]{1,2}) ', '\\1\u00a0', text)
     text = re.sub(r' (—|–)', '\u00a0\\1', text)
     lines, cur = [], ''
     for w in text.split(' '):
