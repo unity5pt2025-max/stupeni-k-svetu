@@ -93,6 +93,7 @@ self.addEventListener('fetch', function (e) {
   var same = url.origin === self.location.origin;
 
   if (same && url.pathname.indexOf('/cdn-cgi/') === 0) return;
+  if (same && url.pathname.indexOf('/api/') === 0) return; // свежие записи Рава — всегда из сети
   if (req.mode === 'navigate' || (same && /\.html$/.test(url.pathname))) { e.respondWith(page(req)); return; }
   if (same && url.pathname.indexOf('/_blob/') === 0) { e.respondWith(media(req)); return; }
   if (same || url.host === 'fonts.googleapis.com' || url.host === 'fonts.gstatic.com') { e.respondWith(fresh(req)); return; }

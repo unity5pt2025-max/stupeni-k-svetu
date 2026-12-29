@@ -1005,7 +1005,7 @@ function quoteLoad() {
 }
 // Адрес Google Apps Script: принимает подписки и ведёт карту посетителей. Пусто — ещё не подключено.
 const SUBSCRIBE_URL = "https://script.google.com/macros/s/AKfycbxWJhSahW_Ue1LaP5_NMZJWynUwsW3MhYWCgstjIaX7Wmwv7PgLADO96k74HJoNFM2JcQ/exec";
-const BLOG = { title: "Какой шаг верный, а какой – нет", date: "21.12.2026", href: "https://www.laitman.ru/questions-answers/306141.html" };
+const BLOG = { title: "Другая пересадка сердца", date: "28.12.2026", href: "https://www.laitman.ru/zdorovie/248609.html" };
 const RABASH = [
   { title: "Любовь к товарищам", note: "РАБАШ · статьи о работе в группе", href: "https://kabbalahmedia.info/ru/sources/O9a0iCL0" },
   { title: "Вся Тора есть одно святое имя", note: "Статья 22, 1985", href: "https://kabbalahmedia.info/ru/sources/54EIkJ0X" },
@@ -1038,7 +1038,7 @@ const ZOHAR_Q = [
 ];
 const ZQ_START = Math.floor(Date.now() / 86400000) % ZOHAR_Q.length;
 const EVENT = { title: "Книга, которая давно вас ждет", date: "20.11.2026", href: "https://www.kabbalah.info/rus/event/kniga-kotoraya-davno-vas-zhdet/" };
-const ARTICLE = { since: "21.12.2026", title: "Счастливая жизнь — это ловушка?", href: "https://www.michaellaitman.com/ru/articles/schastlivaya-zhizn-eto-lovushka/" };
+const ARTICLE = { since: "27.12.2026", title: "Бог не вмешается — спасаться придется самим", href: "https://www.michaellaitman.com/ru/articles/bog-ne-vmeshaetsya-spasatsya-pridetsya-samim/" };
 const SHORTS = [
   { title: "Слепи свое счастье!", href: "https://www.youtube.com/shorts/d8Pu4PBqdHA" },
   { title: "Тора написана для того, кто живет здесь, в этом мире", href: "https://www.youtube.com/shorts/AJplqCF2N2s" },
@@ -1243,6 +1243,16 @@ function zernaLatest() {
     return { ...LAST_LESSON, imgs: z.items.map((i) => i.img) };
   });
 }
+// Блог Рава и статья: сайт сам берёт самое новое из лент Рава (/api/latest). BLOG и ARTICLE выше — запасные.
+function rabFresh() {
+  const day = (d) => String(d || '').split('.').reverse().join('');
+  return fetch('/api/latest').then((r) => r.json()).then((j) => {
+    let changed = false;
+    if (j.blog && day(j.blog.date) >= day(BLOG.date) && j.blog.href !== BLOG.href) { Object.assign(BLOG, j.blog); changed = true; }
+    if (j.article && day(j.article.date) >= day(ARTICLE.since) && j.article.href !== ARTICLE.href) { Object.assign(ARTICLE, { since: j.article.date, title: j.article.title, href: j.article.href }); changed = true; }
+    return changed;
+  });
+}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -1252,6 +1262,7 @@ class Component extends DCLogic {
     if (super.componentDidMount) super.componentDidMount();
     quoteLoad().then((q) => this.setState({ quote: q, reviews: READER_REVIEWS })).catch(() => {});
     zernaLatest().then((z) => { if (z !== LAST_LESSON) this.setState({ zt: z }); }).catch(() => {});
+    rabFresh().then((c) => { if (c) this.setState({ rabFresh: true }); }).catch(() => {});
     this.promoTimer = setInterval(() => { if (!document.hidden) this.setState({ promo: ((this.state.promo || 0) + 1) % PROMO.length }); }, 7000);
     this.cardTimer = setInterval(() => { const c = pickCard(); if (!this.lastCard || this.lastCard !== c.src) { this.lastCard = c.src; this.forceUpdate(); } }, 20000);
   }
