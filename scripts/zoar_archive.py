@@ -64,10 +64,10 @@ dialog{border:0;padding:0;background:none;max-width:none;max-height:none;width:1
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.c .s{display:none}.acts{flex-direction:column}.acts>*{min-height:38px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header class="hero"><div class="w"><div class="k">КНИГА ЗОАР · __COUNT__</div><h1>Книга Зоар в открытках</h1>
+<header class="hero"><div class="w"><div class="k">КНИГА ЗОАР</div><h1>Книга Зоар в открытках</h1>
 <p>Отрывки из Книги Зоар. Нажмите на открытку, чтобы открыть её крупно, сохраните и отправьте тем, кто дорог.</p>
 <div class="btns"><a class="b p" href="#box">Смотреть открытки</a><a class="b" href="/">На главную</a></div></div></header>
-<div class="bar"><div class="w"><input id="q" type="search" placeholder="Найти по слову: любовь, молитва, единство…" aria-label="Поиск по отрывкам"><span class="cnt" id="cnt"></span></div></div>
+<div class="bar"><div class="w"><input id="q" type="search" placeholder="Найти по слову: любовь, молитва, единство…" aria-label="Поиск по отрывкам"></div></div>
 <main><div class="w"><div class="grid" id="box"></div></div></main>
 <footer class="w"><div class="src">Дословные отрывки из Книги Зоар (по книге «Этапы развития души»). Полный перевод Книги Зоар с комментарием «Сулам» — издание Международной академии каббалы.<br>Между нами о науке Каббала · <a href="/">Ступени к свету</a></div></footer>
 <dialog id="dlg" aria-label="Открытка крупно"><div class="lb"><img id="li" alt=""><div class="cap" id="lcap"></div><div class="lc"><button id="lp" aria-label="Предыдущая">‹</button><a id="ldl">Скачать</a><button id="lcp">Копировать</button><button id="lsh">Поделиться</button><button id="lx">Закрыть</button><button id="ln" aria-label="Следующая">›</button></div></div></dialog>
@@ -82,15 +82,15 @@ const copy=z=>{try{navigator.clipboard.writeText(txt(z)).then(()=>say('Текс�
 async function share(z){try{const b=await (await fetch(z.img)).blob();const f=new File([b],fname(z),{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:z.s+' · '+LINK});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{if(navigator.share){await navigator.share({title:'Книга Зоар',text:txt(z)});return}}catch(e){if(e&&e.name==='AbortError')return}copy(z)}
 function card(z){const e=document.createElement('div');e.className='c';e.id=String(z.n);
-  e.innerHTML='<button class="pic"><img loading="lazy" width="440" height="440" alt=""><span class="num"></span></button><div class="s"></div><div class="acts"><a>Скачать</a><button>Копировать</button><button>Поделиться</button></div>';
-  const i=e.querySelector('img');i.src=z.th;i.alt=z.t;e.querySelector('.num').textContent=z.n;e.querySelector('.s').textContent=z.s;
-  const p=e.querySelector('.pic');p.setAttribute('aria-label','Открыть крупно, отрывок '+z.n);p.onclick=()=>openZ(z);
+  e.innerHTML='<button class="pic"><img loading="lazy" width="440" height="440" alt=""></button><div class="s"></div><div class="acts"><a>Скачать</a><button>Копировать</button><button>Поделиться</button></div>';
+  const i=e.querySelector('img');i.src=z.th;i.alt=z.t;e.querySelector('.s').textContent=z.s;
+  const p=e.querySelector('.pic');p.setAttribute('aria-label','Открыть крупно: '+z.s);p.onclick=()=>openZ(z);
   const a=e.querySelector('a');a.href=z.img;a.download=fname(z);const b=e.querySelectorAll('.acts button');b[0].onclick=()=>copy(z);b[1].onclick=()=>share(z);return e}
 const norm=s=>s.toLowerCase().replace(/ё/g,'е');
 const word=n=>n%10==1&&n%100!=11?'открытка':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'открытки':'открыток';
 function draw(){const q=norm($('q').value.trim());list=Z.filter(z=>!q||norm(z.t+' '+z.s).includes(q));const o=$('box');o.innerHTML='';list.forEach(z=>o.append(card(z)));
-  $('cnt').textContent=list.length+' '+word(list.length);if(!list.length)o.innerHTML='<p class="empty">Ничего не нашлось. Попробуйте другое слово.</p>'}
-function show(){const z=list[at];$('li').src=z.img;$('li').alt=z.t;$('lcap').textContent='Отрывок '+z.n+' из '+Z.length+' · '+z.s;$('ldl').href=z.img;$('ldl').download=fname(z);$('lp').disabled=!at;$('ln').disabled=at===list.length-1;history.replaceState(null,'','#'+z.n)}
+  if(!list.length)o.innerHTML='<p class="empty">Ничего не нашлось. Попробуйте другое слово.</p>'}
+function show(){const z=list[at];$('li').src=z.img;$('li').alt=z.t;$('lcap').textContent=z.s;$('ldl').href=z.img;$('ldl').download=fname(z);$('lp').disabled=!at;$('ln').disabled=at===list.length-1;history.replaceState(null,'','#'+z.n)}
 function openZ(z){at=Math.max(0,list.indexOf(z));show();$('dlg').showModal()}
 const go=d=>{const k=at+d;if(k>=0&&k<list.length){at=k;show()}};
 $('lp').onclick=()=>go(-1);$('ln').onclick=()=>go(1);$('lx').onclick=()=>$('dlg').close();$('lcp').onclick=()=>copy(list[at]);$('lsh').onclick=()=>share(list[at]);
