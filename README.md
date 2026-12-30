@@ -26,3 +26,8 @@
 
 Страницу `site/zerna/index.html` собирает `scripts/zerna_archive.py` (его вызывает `build_static.py`) из `const ZERNA` во всех `project/Lesson-*.dc.html`.
 Отдельно её править не нужно: новое зерно попадает в архив само при утренней сборке.
+
+## «Книга Зоар в открытках» (/zoar/)
+
+Страницу собирает `scripts/zoar_archive.py` (из `build_static.py`) по списку `ZOHAR_Q` в `Main.dc.html`.
+Новая открытка: строка в `ZOHAR_Q` (в макете и в `project/`) и картинка `static/zoar/zoar-NN.jpg` по номеру.

@@ -80,10 +80,13 @@ for f in os.listdir(sdir):
 sys.path.insert(0, here)
 import zerna_archive
 print('zerna:', zerna_archive.build(src, blobs, out))
+# «Книга Зоар в открытках» (/zoar/) — все отрывки ZOHAR_Q с главной
+import zoar_archive
+print('zoar:', zoar_archive.build(src, os.path.join(os.path.dirname(here), 'static', 'zoar'), out))
 
 # карта сайта и robots.txt для поисковиков
 BASE = 'https://stupeni-k-svetu.pages.dev/'
-urls = [BASE, BASE + 'kniga/', BASE + 'rodnik/', BASE + 'ternovnik/', BASE + 'okno/', BASE + 'shamati/', BASE + 'pisma/', BASE + 'zerna/', BASE + 'telefon/'] + sorted(BASE + f for f in os.listdir(out) if f.endswith('.dc.html') and f != 'Main.dc.html')
+urls = [BASE, BASE + 'kniga/', BASE + 'rodnik/', BASE + 'ternovnik/', BASE + 'okno/', BASE + 'shamati/', BASE + 'pisma/', BASE + 'zerna/', BASE + 'zoar/', BASE + 'telefon/'] + sorted(BASE + f for f in os.listdir(out) if f.endswith('.dc.html') and f != 'Main.dc.html')
 open(os.path.join(out, 'sitemap.xml'), 'w', encoding='utf-8').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join('  <url><loc>%s</loc></url>\n' % u for u in urls) + '</urlset>\n')
