@@ -7,6 +7,10 @@
 /manifest.webmanifest
   Content-Type: application/manifest+json
 
+/_blob/01387de7bb70c41889bab701c0d8091d
+  Content-Type: image/jpeg
+  Cache-Control: public, max-age=31536000, immutable
+
 /_blob/01db4200157853e57f0b5ab94a3777cc
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
@@ -112,6 +116,10 @@
   Cache-Control: public, max-age=31536000, immutable
 
 /_blob/30d3562a247d68e2cf8677d02b36b663
+  Content-Type: image/jpeg
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/30f24543fa253f65671630208c1ebca3
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
 
@@ -240,6 +248,10 @@
   Cache-Control: public, max-age=31536000, immutable
 
 /_blob/5d174643a2024933bb249cd6fd4c5259
+  Content-Type: image/jpeg
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/5d859e11a4013061b8c3f43ef1895cc5
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
 
@@ -515,6 +527,10 @@
   Content-Type: image/png
   Cache-Control: public, max-age=31536000, immutable
 
+/_blob/c2848ba8a2e446a8aa31d61306225a2f
+  Content-Type: image/jpeg
+  Cache-Control: public, max-age=31536000, immutable
+
 /_blob/c4607ea64a78a846217314f3cad2c39c
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
@@ -552,6 +568,10 @@
   Cache-Control: public, max-age=31536000, immutable
 
 /_blob/d2a2ab44ac650073c05d8067fa1c2fd3
+  Content-Type: image/jpeg
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/d47c0e5f880e6498f5c4f74485d3195d
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
 

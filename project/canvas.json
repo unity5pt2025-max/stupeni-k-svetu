@@ -288,6 +288,15 @@
       "title": "Стенограмма 29.12.2026",
       "expand": "fill",
       "is_interactive": true
+    },
+    "Lesson-2026-12-30.dc.html": {
+      "x": 43520,
+      "y": 0,
+      "w": 1280,
+      "h": 8000,
+      "title": "Стенограмма 30.12.2026",
+      "expand": "fill",
+      "is_interactive": true
     }
   },
   "createdOnFiles": {
@@ -331,7 +340,8 @@
     "Lesson-2026-12-23.dc.html",
     "Lesson-2026-12-28.dc.html",
     "Lesson-2026-12-28-2.dc.html",
-    "Lesson-2026-12-29.dc.html"
+    "Lesson-2026-12-29.dc.html",
+    "Lesson-2026-12-30.dc.html"
   ],
   "pages": [],
   "title": "Сайт науки Каббала — макет"
