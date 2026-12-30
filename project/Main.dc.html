@@ -200,6 +200,7 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 <a href="{{zt.zernaHref}}" style="padding: 9px 12px; background: #F5872A; color: #02234C; text-decoration: none; border-radius: 10px; white-space: nowrap; font-weight: 700; font-size: 13px">🌱 Все {{zt.count}} зёрен</a>
 </sc-if>
 <a href="{{zt.href}}" style="padding: 9px 12px; border: 1px solid #A9BCD6; background: #FFFFFF; color: #02234C; text-decoration: none; border-radius: 10px; white-space: nowrap; font-weight: 600; font-size: 13px">Стенограмма урока</a>
+<a href="/zerna/" style="padding: 9px 12px; border: 1px solid #A9BCD6; background: #FFFFFF; color: #02234C; text-decoration: none; border-radius: 10px; white-space: nowrap; font-weight: 600; font-size: 13px">🌱 Архив зёрен</a>
 <button type="button" onClick="{{toggleNews}}" style="padding: 9px 12px; border: 1px solid #A9BCD6; background: #FFFFFF; color: #02234C; border-radius: 10px; white-space: nowrap; font: inherit; font-weight: 600; font-size: 13px; cursor: pointer">{{moreLabel}}</button>
 </div>
 <sc-if value="{{newsOpen}}">
@@ -1117,6 +1118,7 @@ const PROMO = [
   { label: "наш фильм", title: "«Молитва каббалиста»", text: Date.now() >= Date.UTC(2026, 11, 20, 8) ? "Воспоминания рабанит Фейги Ашлаг о РАБАШе. Полный фильм уже на нашем YouTube." : "Воспоминания рабанит Фейги Ашлаг о РАБАШе. Полный фильм — 20 декабря на нашем YouTube.", btn: "Смотреть ▶", href: "https://www.youtube.com/watch?v=HYKgPAyUUbs", img: "https://drive.google.com/thumbnail?id=1ZC1QRG_x-9LW9DGiBPPIOva1VEsBLHbp&sz=w600", ext: true },
   { label: "путеводитель", title: "Шаг за шагом по «Ступеням к свету»", text: "Путеводитель по сайту: каждая рубрика и как ею пользоваться — просто, понятно и с любовью.", btn: "📖 Листать путеводитель", href: "/putevoditel/shag-za-shagom.pdf", img: "/_blob/1f3f1bae232ec2fce15557bd15643113", ext: true },
   { label: "новая книга", title: "Тетрадь Учителя", text: "«Шамати», «Услышанное»: записи РАБАШа со слов Бааль Сулама. Слушайте, читайте и открывайте статью по своему состоянию.", btn: "Открыть тетрадь →", href: "/shamati/", img: "/shamati/cover.jpg" },
+  { label: "новая рубрика", title: "Зёрна дня: архив", text: "Все главные мысли утренних уроков в открытках — с первого дня. Ищите по словам, сохраняйте и делитесь.", btn: "Открыть архив →", href: "/zerna/", img: "/_blob/f11df3dcde6d090a30e8e2b98f4d9c79" },
   { label: "новая рубрика", title: "Письма Бааль Сулама", text: "Он писал ученикам, а кажется, что тебе. Откройте письмо, сохраните и отправьте тому, кто дорог.", btn: "Открыть письма →", href: "/pisma/", img: "/pisma/thumbs/56.jpg" },
   { label: "новая рубрика", title: "Живой родник", text: "Слова Бааль Сулама, Рабаша и великих каббалистов в открытках. Выберите тему, листайте и делитесь с близкими.", btn: "Открыть родник →", href: "/rodnik/", img: "/rodnik/thumbs/spring-1.jpg" },
   { label: "песни с переводом", title: "Поём вместе", text: "Песни единства с русским переводом: слушайте, понимайте каждое слово и пойте вместе с нами. Перевели для вас с любовью.", btn: "Слушать и петь ♪", href: "#music", img: "/_blob/4b505725363fd3fccec29efac557ab4c" },

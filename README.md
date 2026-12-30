@@ -21,3 +21,8 @@
 
 Обновляются сами: `functions/api/latest.js` (Cloudflare Pages Function, адрес `/api/latest`) читает ленты laitman.ru и michaellaitman.com, главная берёт оттуда самое новое.
 Строки `const BLOG` и `const ARTICLE` в `Main.dc.html` — запасные, на случай если лента не открылась.
+
+## Архив «Зёрна дня» (/zerna/)
+
+Страницу `site/zerna/index.html` собирает `scripts/zerna_archive.py` (его вызывает `build_static.py`) из `const ZERNA` во всех `project/Lesson-*.dc.html`.
+Отдельно её править не нужно: новое зерно попадает в архив само при утренней сборке.
