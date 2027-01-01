@@ -323,6 +323,10 @@
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
 
+/_blob/61efd9bff5916e1486e345be001f438a
+  Content-Type: image/jpeg
+  Cache-Control: public, max-age=31536000, immutable
+
 /_blob/659133808cb62661127799868e757abe
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
