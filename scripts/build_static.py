@@ -96,7 +96,8 @@ headers = ['/*.dc.html', '  Content-Type: text/html; charset=utf-8', '',
            '/sw.js', '  Cache-Control: no-cache', '',
            '/manifest.webmanifest', '  Content-Type: application/manifest+json', '']
 missing = []
-for bid in sorted(used):
+# Cloudflare читает только первые 100 правил _headers: видео и png идут первыми, им тип важнее всего
+for bid in sorted(used, key=lambda b: (os.path.exists(os.path.join(blobs, b + '.jpg')), b)):
     found = None
     for ext in ('jpg', 'png', 'mp4', 'webp', 'gif'):
         p = os.path.join(blobs, bid + '.' + ext)

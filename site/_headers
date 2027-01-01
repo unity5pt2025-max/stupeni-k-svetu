@@ -7,6 +7,46 @@
 /manifest.webmanifest
   Content-Type: application/manifest+json
 
+/_blob/38b6e4732a051068483c104844bdf692
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/39a025cc544e274603a4e25b8e4e5137
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/6288f69b17891d934e1506b88c0b9354
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/6eabb0e409e964cabb6f2d43e19b7338
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/70f03667fa2cfe552896b2900246ecbc
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/a4ef4077550e99fdd338e2cf3d790a7e
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/a6cc7923cc121ad8d4bb9ebc7a192832
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/b71f2742141d37939de7dcba9b61b764
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/c275b9e8b152c02b747b1f1268faf14c
+  Content-Type: image/png
+  Cache-Control: public, max-age=31536000, immutable
+
+/_blob/fb9132652d0931c18a7d65a652918739
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=31536000, immutable
+
 /_blob/01387de7bb70c41889bab701c0d8091d
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
@@ -163,16 +203,8 @@
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
 
-/_blob/38b6e4732a051068483c104844bdf692
-  Content-Type: video/mp4
-  Cache-Control: public, max-age=31536000, immutable
-
 /_blob/391f4e1766be946ac833340b871189a6
   Content-Type: image/jpeg
-  Cache-Control: public, max-age=31536000, immutable
-
-/_blob/39a025cc544e274603a4e25b8e4e5137
-  Content-Type: video/mp4
   Cache-Control: public, max-age=31536000, immutable
 
 /_blob/3c9cf47a098fc7feeb50a3a04a7513b2
@@ -287,10 +319,6 @@
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
 
-/_blob/6288f69b17891d934e1506b88c0b9354
-  Content-Type: video/mp4
-  Cache-Control: public, max-age=31536000, immutable
-
 /_blob/659133808cb62661127799868e757abe
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
@@ -319,20 +347,12 @@
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
 
-/_blob/6eabb0e409e964cabb6f2d43e19b7338
-  Content-Type: video/mp4
-  Cache-Control: public, max-age=31536000, immutable
-
 /_blob/6eeb227fa0d1a8ea397a3f130fb774b2
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
 
 /_blob/6fdccce54a3cb6d658e8a1cbd845b119
   Content-Type: image/jpeg
-  Cache-Control: public, max-age=31536000, immutable
-
-/_blob/70f03667fa2cfe552896b2900246ecbc
-  Content-Type: video/mp4
   Cache-Control: public, max-age=31536000, immutable
 
 /_blob/747976709e1d68fb65d6add512d41fd2
@@ -467,14 +487,6 @@
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
 
-/_blob/a4ef4077550e99fdd338e2cf3d790a7e
-  Content-Type: video/mp4
-  Cache-Control: public, max-age=31536000, immutable
-
-/_blob/a6cc7923cc121ad8d4bb9ebc7a192832
-  Content-Type: video/mp4
-  Cache-Control: public, max-age=31536000, immutable
-
 /_blob/a7f0855c673e7af6d60240335513add8
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
@@ -531,10 +543,6 @@
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
 
-/_blob/b71f2742141d37939de7dcba9b61b764
-  Content-Type: video/mp4
-  Cache-Control: public, max-age=31536000, immutable
-
 /_blob/b94206c69621ccff4df6f20be6fe8625
   Content-Type: image/jpeg
   Cache-Control: public, max-age=31536000, immutable
@@ -581,10 +589,6 @@
 
 /_blob/c1af45520f8959218b9bddf331c5bc5d
   Content-Type: image/jpeg
-  Cache-Control: public, max-age=31536000, immutable
-
-/_blob/c275b9e8b152c02b747b1f1268faf14c
-  Content-Type: image/png
   Cache-Control: public, max-age=31536000, immutable
 
 /_blob/c2848ba8a2e446a8aa31d61306225a2f
@@ -749,10 +753,6 @@
 
 /_blob/fae2391f3e21a0a7d73910f7a98dfa0d
   Content-Type: image/jpeg
-  Cache-Control: public, max-age=31536000, immutable
-
-/_blob/fb9132652d0931c18a7d65a652918739
-  Content-Type: video/mp4
   Cache-Control: public, max-age=31536000, immutable
 
 /_blob/fc1cd20d3366ee8d3d0bc172618944db
