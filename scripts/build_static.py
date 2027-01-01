@@ -46,6 +46,9 @@ shutil.copytree(os.path.join(os.path.dirname(here), 'static', 'app'), os.path.jo
 if os.path.isdir(os.path.join(os.path.dirname(here), 'static', 'video')):
     shutil.copytree(os.path.join(os.path.dirname(here), 'static', 'video'), os.path.join(out, 'video'), dirs_exist_ok=True)
 # «Книга в открытках» (Этапы развития души)
+if os.path.isdir(os.path.join(os.path.dirname(here), 'static', 'kanal')):
+    shutil.copytree(os.path.join(os.path.dirname(here), 'static', 'kanal'), os.path.join(out, 'kanal'), dirs_exist_ok=True)
+
 if os.path.isdir(os.path.join(os.path.dirname(here), 'static', 'kniga')):
     shutil.copytree(os.path.join(os.path.dirname(here), 'static', 'kniga'), os.path.join(out, 'kniga'), dirs_exist_ok=True)
 # «Живой родник» (открытки из книги «Вход на духовную ступень»)
