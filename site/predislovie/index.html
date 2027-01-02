@@ -234,6 +234,6 @@ const ok=s=>{const m=/^(\d+)-(\d+)$/.exec(s);return m&&N[m[1]-1]>=+m[2]&&+m[2]>0
 const draw=()=>{const L=last?+last.split('-')[0]:0;$('way').innerHTML=S.map((s,i)=>{const p=i+1,o=p<=N.length,c=p===L;
 return `<li${o?' class="now"':''}><i>${p}</i><div><h2>${s[0]}</h2><p>${s[1]}</p><small>пп. ${s[2]}${o?'':'. Готовится'}</small>${o?`<a class="btn${c||(!L&&!i)?'':' line'}" href="#chast-${c?last:p+'-1'}">${c?'Продолжить':!L&&!i?'Начать путь':'Открыть'}</a>`:''}</div></li>`}).join('')};
 const go=()=>{const k=/^#otkrytka-(\d+)$/.exec(location.hash),m=ok(k&&N[k[1]-1]?k[1]+'-'+N[k[1]-1]:location.hash.replace('#chast-','')),n=m&&m[0];if(n){last=n;try{localStorage.setItem('kp-path',n)}catch(e){}}else draw();
-$('shag').hidden=!n;$('karta').hidden=!!n;for(const s of document.querySelectorAll('#shag section'))s.hidden=s.id!=='v'+n;scrollTo(0,0);const c=k&&m&&document.querySelector('#v'+n+' .card');if(c){c.scrollIntoView();document.fonts.ready.then(()=>c.scrollIntoView())}};
+$('shag').hidden=!n;$('karta').hidden=!!n;for(const s of document.querySelectorAll('#shag section'))s.hidden=s.id!=='v'+n;scrollTo(0,0);const c=location.hash==='#otkrytki'?$('otkrytki'):k&&m&&document.querySelector('#v'+n+' .card');if(c){c.scrollIntoView();document.fonts.ready.then(()=>c.scrollIntoView())}};
 addEventListener('hashchange',go);go();
 }</script></body></html>
