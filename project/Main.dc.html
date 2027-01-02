@@ -43,6 +43,17 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 #zerna-today>div:last-child{margin-top:auto}
 .daygrid #media{grid-area:media}
 @media (max-width:900px){.daygrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"foryou" "right" "media"}}
+#zoar{box-sizing:border-box;border-radius:20px;background:linear-gradient(160deg,#FFFFFF,#E3EDF8);border:1px solid #C9D7E6;padding:28px;margin-bottom:14px;color:#02234C;display:flex;flex-direction:column;gap:20px}
+#zoar *{box-sizing:border-box;min-width:0}#zoar h2,#zoar h3,#zoar p{margin:0}#zoar h2,#zoar h3,#zoar strong{font-family:Manrope,sans-serif;font-weight:800}
+.zh{display:flex;gap:34px;align-items:center}.zh img{flex:0 0 220px;width:220px;mix-blend-mode:multiply}#zoar h2{font-size:40px;line-height:1.15}#zoar .zh p{font-size:18px;color:#3C5370;margin-top:8px}
+.zd,.zg{display:flex;flex-wrap:wrap;gap:16px}.zk{flex:1 1 300px;border-radius:18px;padding:22px;color:#FFFFFF;display:flex;gap:20px;align-items:flex-start}.zk>img{flex:0 0 112px;width:112px;height:152px;object-fit:cover;border-radius:8px;box-shadow:0 12px 26px rgba(0,0,0,0.4)}
+.zk>div{flex:1 1 0;display:flex;flex-direction:column;gap:9px;align-self:stretch}.zk h3{font-size:21px;line-height:1.25}.zt{font:italic 17px/1.5 Lora,Georgia,serif}.zn{font-size:14px;line-height:1.45;opacity:0.86}.zk a{align-self:flex-start;margin-top:auto;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.zl{background:linear-gradient(150deg,#3A3F49,#15181E)}.zl a,.zl a:hover{background:#DDE2EA;color:#15181E}.zs{background:linear-gradient(150deg,#1D5B98,#0A2F5C)}.zs a,.zs a:hover{background:#FFE2AE;color:#0A2F5C}
+#zoar .zo{font-size:25px;margin-bottom:-6px}.zc{flex:1 1 260px;background:#FFFFFF;border:1px solid #C9D7E6;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:#02234C}.zc:hover{border-color:#1E5AA8}
+.zp{height:150px;display:flex;justify-content:center;overflow:hidden}.zp1{background:radial-gradient(ellipse at 50% 40%,#8A625F,#5F3D46 60%,#47303A)}.zp2{background:radial-gradient(ellipse at 50% 40%,#C98BA6,#8C5A86 70%,#6F4672)}.zp3{background:radial-gradient(ellipse at 50% 40%,#6FA0CF,#33679C 65%,#234D7B)}
+.zf{position:relative;flex:0 0 190px;height:138px;margin-top:6px}.zf img{position:absolute;width:104px;height:104px;border-radius:8px;box-shadow:0 10px 22px rgba(0,0,0,0.35)}.f1{left:4px;top:20px;transform:rotate(-7deg)}.f2{left:42px;top:12px;z-index:3}.f3{left:80px;top:20px;transform:rotate(7deg);z-index:2}
+.zx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}.zx strong{font-size:20px;line-height:1.25}.zq{font:italic 16px/1.5 Lora,Georgia,serif;color:#20395A;flex:1}.zx small{font-size:13px;color:#50637D}.zx b{color:#B4540A;font-size:15px}
+@media (max-width:600px){#zoar{padding:16px;gap:16px}.zh{gap:14px}.zh img{flex:0 0 118px;width:118px}#zoar h2{font-size:28px}#zoar .zh p{font-size:15px}.zk{flex:1 1 100%;flex-wrap:wrap;padding:16px;gap:10px 14px}.zk>img{flex:0 0 84px;width:84px;height:114px}.zk>div{display:contents}.zk h3{flex:1 1 150px;font-size:20px;align-self:center}.zt{flex:1 1 100%}.zn{display:none}.zg{gap:12px}.zc{flex:1 1 100%;flex-direction:row}.zp{flex:0 0 112px;height:auto;min-height:130px;align-items:center}.zf{transform:scale(0.56);margin:0 -40px}.zx{padding:12px 14px;gap:5px}.zq{font-size:15px}}
 </style>
 </helmet>
 <div style="background: #FFFFFF; color: #0F2A4A; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.6">
@@ -391,38 +402,19 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 <h2 style="margin: 0; font-family: Manrope, sans-serif; font-size: 34px; font-weight: 800; color: #02234C">Новое на сайте</h2>
 <span style="font-size: 14px; color: #50637D">Обновляется каждое утро</span>
 </div>
-<article style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; padding: 28px; border-radius: 20px; background: #02234C; color: #FFFFFF; margin-bottom: 14px">
-<img src="/_blob/e0f44afc9a37bbb1c8e8ad9b7473486a" alt="Книга Зоар, Михаэль Лайтман" style="flex: 0 0 150px; width: 150px; height: 200px; object-fit: cover; border-radius: 12px; display: block; box-shadow: 0 18px 40px rgba(0,0,0,0.35)">
-<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px; min-width: 0">
-<span style="font-size: 13px; font-weight: 700; color: #F5872A; letter-spacing: 0.06em">КНИГА ЗОАР · ОТРЫВОК ДНЯ</span>
-<div key="{{zq.key}}" style="display: flex; flex-direction: column; justify-content: center; gap: 10px; min-height: 150px; animation: rise 0.4s ease both">
-<p style="margin: 0; font-family: Lora, Georgia, serif; font-style: italic; font-size: 20px; line-height: 1.55; color: #FFFFFF">{{zq.t}}</p>
-<span style="font-size: 14px; font-weight: 700; color: #C9D7E6">{{zq.s}}</span>
+<article id="zoar">
+<div class="zh"><img src="https://stupeni-k-svetu.pages.dev/zoar-rav/toma.jpg" alt="Тома Книги Зоар"><div><h2>Книга Зоар</h2><p>Книга Сияния. Выберите, с чего начать.</p></div></div>
+<div class="zd">
+<div class="zk zl"><img src="/_blob/e0f44afc9a37bbb1c8e8ad9b7473486a" alt="Книга Зоар, Михаэль Лайтман"><div><h3>Зоар с пояснениями Рава Лайтмана</h3><p class="zt">{{zr.q}}</p><p class="zn">Отрывок и пояснения Рава: что это значит для каждого из нас.</p><a href="{{zr.href}}">Читать далее →</a></div></div>
+<div class="zk zs"><img src="https://stupeni-k-svetu.pages.dev/zoar-rav/sulam.jpg" alt="Книга Зоар с комментарием «Сулам»"><div><h3>Зоар с комментарием «Сулам»</h3><p class="zt">{{zs.q}}</p><p class="zn">Комментарий Бааль Сулама.</p><a href="{{zs.href}}">Читать далее →</a></div></div>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px">
-<button type="button" onClick="{{zq.next}}" style="padding: 10px 18px; border-radius: 10px; border: 0; background: #F5872A; color: #02234C; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">Следующий отрывок →</button>
-<a href="/zoar/" style="padding: 10px 18px; border-radius: 10px; border: 1px solid #F5872A; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none">Все открытки →</a>
-<button type="button" onClick="{{zq.send}}" style="padding: 10px 18px; border-radius: 10px; border: 1px solid #5B7896; background: transparent; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">Отправить открытку</button>
-<a href="{{zohar.href}}" style="padding: 10px 18px; border-radius: 10px; border: 1px solid #5B7896; color: #FFFFFF; font-weight: 700; font-size: 14px; text-decoration: none">Новый том Зоара →</a>
-</div>
+<h3 class="zo">О чём говорит Зоар</h3>
+<div class="zg">
+<a id="vrata" class="zc" href="/vrata/"><span class="zp zp1"><span class="zf"><img src="https://stupeni-k-svetu.pages.dev/vrata/thumbs/krik.jpg" alt="" aria-hidden="true" class="f1"><img src="https://stupeni-k-svetu.pages.dev/vrata/thumbs/slezy.jpg" alt="" aria-hidden="true" class="f2"><img src="https://stupeni-k-svetu.pages.dev/vrata/thumbs/za-ruku.jpg" alt="" aria-hidden="true" class="f3"></span></span><span class="zx"><strong>О молитве</strong><span class="zq" style="font-style: normal">Врата молитвы: слова, которые рождаются в сердце.</span><small>Зоар, Рабаш, Бааль Сулам</small><b>Открыть врата →</b></span></a>
+<a class="zc" href="/zoar/#lyubov"><span class="zp zp2"><span class="zf"><img src="https://stupeni-k-svetu.pages.dev/zoar/thumbs/zoar-02.jpg" alt="" aria-hidden="true" class="f1"><img src="https://stupeni-k-svetu.pages.dev/zoar/thumbs/zoar-01.jpg" alt="" aria-hidden="true" class="f2"><img src="https://stupeni-k-svetu.pages.dev/zoar/thumbs/zoar-06.jpg" alt="" aria-hidden="true" class="f3"></span></span><span class="zx"><strong>О любви</strong><span class="zq">Этот чертог, превознесенный более всех, называется «любовь». И на любви…</span><small>Зоар с комментарием «Сулам»</small><b>Читать далее →</b></span></a>
+<a class="zc" href="/zoar/#edinstvo"><span class="zp zp3"><span class="zf"><img src="https://stupeni-k-svetu.pages.dev/zoar/thumbs/zoar-05.jpg" alt="" aria-hidden="true" class="f1"><img src="https://stupeni-k-svetu.pages.dev/zoar/thumbs/zoar-03.jpg" alt="" aria-hidden="true" class="f2"><img src="https://stupeni-k-svetu.pages.dev/zoar/thumbs/zoar-08.jpg" alt="" aria-hidden="true" class="f3"></span></span><span class="zx"><strong>О единстве</strong><span class="zq">Все создания в мире – это органы, находящиеся друг над другом. И когда…</span><small>Зоар с комментарием «Сулам»</small><b>Читать далее →</b></span></a>
 </div>
 </article>
-<sc-if value="{{zq.open}}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-modal="true" aria-label="Открытка с отрывком из Зоара" onClick="{{zq.close}}" style="position: fixed; inset: 0; z-index: 60; background: rgba(2,20,44,0.88); display: flex; align-items: center; justify-content: center; padding: 18px">
-<div onClick="{{zq.stay}}" style="width: min(520px, 100%, 74vh); display: flex; flex-direction: column; gap: 14px">
-<div onTouchStart="{{zq.ts}}" onTouchEnd="{{zq.te}}" style="position: relative">
-<img src="{{zq.img}}" alt="{{zq.t}}" style="width: 100%; aspect-ratio: 1 / 1; border-radius: 16px; display: block; box-shadow: 0 20px 50px rgba(0,0,0,0.45)">
-<button type="button" onClick="{{zq.prev}}" aria-label="Предыдущая открытка" style="position: absolute; bottom: 10px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #FFFFFF; background: rgba(2,35,76,0.82); color: #FFFFFF; font: inherit; font-size: 28px; line-height: 1; padding: 0 0 4px; cursor: pointer; left: 10px">‹</button>
-<button type="button" onClick="{{zq.next}}" aria-label="Следующая открытка" style="position: absolute; bottom: 10px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid #FFFFFF; background: rgba(2,35,76,0.82); color: #FFFFFF; font: inherit; font-size: 28px; line-height: 1; padding: 0 0 4px; cursor: pointer; right: 10px">›</button>
-<button type="button" onClick="{{zq.close}}" aria-label="Закрыть открытку" style="position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(2,35,76,0.6); color: #FFFFFF; font: inherit; font-size: 22px; line-height: 1; padding: 0 0 2px; cursor: pointer">×</button>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center">
-<a href="{{zq.img}}" download="{{zq.file}}" style="padding: 11px 20px; border-radius: 10px; background: #F5872A; color: #02234C; font-weight: 700; font-size: 15px; text-decoration: none">Скачать</a>
-<button type="button" onClick="{{zq.copy}}" style="padding: 11px 20px; border-radius: 10px; border: 1px solid #8FA9C6; background: #02234C; color: #FFFFFF; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer">{{zq.copyLabel}}</button>
-</div>
-</div>
-</div>
-</sc-if>
 <article id="tochka" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; padding: 28px; border-radius: 20px; background: radial-gradient(ellipse at 22% 45%, #FFF6DF, #ECD6A6 60%, #D9B880); color: #3A2713; margin-bottom: 14px; overflow: hidden">
 <a href="/tochka/" aria-label="Открыть книгу «Точка в сердце»" style="position: relative; flex: 0 0 auto; width: 410px; max-width: 100%; height: 268px; display: block">
 <img src="https://stupeni-k-svetu.pages.dev/tochka/spread.webp" alt="" aria-hidden="true" style="position: absolute; right: 0; top: 36px; width: 318px; max-width: 84%; height: auto; filter: drop-shadow(0 14px 18px rgba(90,58,20,0.4))">
@@ -484,19 +476,6 @@ a{color:#1E5AA8}a:hover{color:#02234C}
 </div>
 </article>
 </div>
-<article id="vrata" style="display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; padding: 14px 28px; border-radius: 20px; background: radial-gradient(ellipse at 14% 50%, #A57C78, #6F4850 48%, #4F3039); color: #FFF6E8; margin-bottom: 14px; overflow: hidden">
-<a href="/vrata/" aria-label="Открыть «Врата молитвы»" style="position: relative; flex: 0 0 216px; height: 164px; display: block">
-<img src="https://stupeni-k-svetu.pages.dev/vrata/thumbs/krik.jpg" alt="" aria-hidden="true" style="position: absolute; left: 4px; top: 24px; width: 122px; height: 122px; object-fit: cover; border-radius: 8px; box-shadow: 0 10px 22px rgba(0,0,0,0.3); transform: rotate(-7deg); z-index: 1">
-<img src="https://stupeni-k-svetu.pages.dev/vrata/thumbs/slezy.jpg" alt="" aria-hidden="true" style="position: absolute; left: 47px; top: 16px; width: 122px; height: 122px; object-fit: cover; border-radius: 8px; box-shadow: 0 10px 22px rgba(0,0,0,0.3); transform: rotate(0deg); z-index: 3">
-<img src="https://stupeni-k-svetu.pages.dev/vrata/thumbs/za-ruku.jpg" alt="" aria-hidden="true" style="position: absolute; left: 90px; top: 24px; width: 122px; height: 122px; object-fit: cover; border-radius: 8px; box-shadow: 0 10px 22px rgba(0,0,0,0.3); transform: rotate(7deg); z-index: 2">
-</a>
-<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: 13px; font-weight: 700; color: #F6DFB4; letter-spacing: 0.06em">ЗОАР О МОЛИТВЕ · НОВОЕ</span>
-<h2 style="margin: 0; font-family: Manrope, sans-serif; font-size: 24px; line-height: 1.2; font-weight: 800; color: #F6DFB4">Врата молитвы</h2>
-<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #FFF6E8">Зоар, Рабаш и Бааль Сулам о молитве, которая рождается в сердце. Откройте и отправьте тому, кому сейчас нужны эти слова.</p>
-</div>
-<a href="/vrata/" style="flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; background: #F6DFB4; color: #4A2A32; font-weight: 800; font-size: 16px; text-decoration: none">Открыть врата →</a>
-</article>
 <article id="shamati" style="display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; padding: 18px 28px; border-radius: 20px; background: radial-gradient(ellipse at 12% 45%, #6B5232, #122238 48%); color: #FFF4E0; margin-bottom: 14px; overflow: hidden">
 <a href="/shamati/" aria-label="Открыть «Тетрадь Учителя»" style="flex: 0 0 auto; width: 150px; height: 150px; display: block"><img src="https://stupeni-k-svetu.pages.dev/shamati/cover.jpg" alt="" aria-hidden="true" style="width: 150px; height: 150px; object-fit: cover; border-radius: 12px; display: block"></a>
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
@@ -1062,8 +1041,17 @@ const RABASH = [
 ];
 // Статья дня: каждый день следующая по кругу.
 const RABASH_TODAY = RABASH[Math.floor(Date.now() / 86400000) % RABASH.length];
-const ZOHAR = { vol: "Том 19", title: "Книга Зоар. Главы Пинхас, Матот", text: "Девятнадцатый том первого полного перевода Книги Зоар на русский язык с комментарием «Сулам». Издание Международной академии каббалы.", href: "https://www.kabbalah.info/rus/books/kniga-zoar-glavy-pinhas-matot-tom-19/" };
-// Отрывки из Книги Зоар: каждый день следующий по кругу (из книги «Этапы развития души», дословно).
+// Места из книги «Зоар с пояснениями Рава Лайтмана» (страницы static/zoar-rav/): каждый день следующее по кругу, с 2 января 2027.
+const ZOHAR_RAV = [
+  { t: "Голос внутри", q: "Каждый день взывает голос ко всем людям в мире: «От вас зависит это. Отделите…", href: "/zoar-rav/golos/" },
+  { t: "Роза среди шипов", q: "Как роза среди шипов, есть в ней красное и белое, так и Собрание Израиля…", href: "/zoar-rav/roza/" },
+  { t: "Где рождается молитва", q: "Молитва – это желание в сердце, а не то, что произносят уста, изнутри сердца…", href: "/zoar-rav/molitva/" },
+  { t: "Пробудите их!", q: "Раздался голос: «Опусти глаза, не поднимай головы, не смотри». Опустил свои…", href: "/zoar-rav/svet/" },
+  { t: "Замки, которые становятся входами", q: "Обращаем этим замки во входы, тьму – в свет, горечь – в сладость. Потому…", href: "/zoar-rav/zamki/" },
+  { t: "Слёзы любви", q: "Эти слезы исходят от любви и сострадания высшего к низшему. И как жгут…", href: "/zoar-rav/slezy/" },
+  { t: "Червячок в горьком плоде", q: "Они подобны тому червяку, родившемуся внутри горького плода, сидящему в нем…", href: "/zoar-rav/plod/" }
+];
+// Отрывки из Книги Зоар с комментарием «Сулам» (сверены с томами). На главной каждый день следующий из ZOHAR_DAY; все вместе на /zoar/.
 const ZOHAR_Q = [
   { t: "Этот чертог, превознесенный более всех, называется «любовь». И на любви держится всё. Как сказано: «Воды великие не смогут погасить этой любви». И всё держится на любви.", s: "Зоар для всех. Глава Веэтханан, пп. 145–146" },
   { t: "Насколько же человек должен любить Творца – ведь нет иной работы пред Творцом, кроме любви. И каждого, кто любит Его и выполняет работу с любовью, Творец называет любящим.", s: "Зоар для всех. Глава Бешалах, п. 245" },
@@ -1080,7 +1068,10 @@ const ZOHAR_Q = [
   { t: "Как пастух управляет стадом и ведет их к доброму пастбищу, к тучному пастбищу, в место полноводных рек, направляя их прямым путем по справедливости и закону, так и о Творце сказано: «На пастбищах травянистых Он укладывает меня, к водам тихим приводит меня, душу мою оживляет».", s: "Зоар для всех. Глава Шмот, п. 371" },
   { t: "В конце исправления, когда будет искоренен Сам, раскроется всем, что Сам никогда и не жил, но всегда правило только единство, как сказано: «Нет никого кроме Него».", s: "Зоар для всех. Берешит-1, п. 255" }
 ];
-const ZQ_START = Math.floor(Date.now() / 86400000) % ZOHAR_Q.length;
+// Номера отрывков для главной: 1 и 3 уже стоят в «О любви» и «О единстве», 11 — «Новый Зоар», его не показываем.
+const ZOHAR_DAY = [6, 2, 4, 5, 7, 8, 9, 10, 12, 13, 14];
+const ZOHAR_N = Math.max(0, Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000) - 20820);
+const ZOHAR_CUT = (t, n) => { if (t.length <= n) return t; let c = t.slice(0, n); c = c.slice(0, c.lastIndexOf(' ')); while (/(^|\s)(и|в|к|на|не|от|с|а|что|как|так|его|это|но|из|он)$/i.test(c)) c = c.slice(0, c.lastIndexOf(' ')); return c.replace(/[\s,.:;–«-]+$/, '') + '…'; };
 const EVENT = { title: "Книга, которая давно вас ждет", date: "20.11.2026", href: "https://www.kabbalah.info/rus/event/kniga-kotoraya-davno-vas-zhdet/" };
 const ARTICLE = { since: "27.12.2026", title: "Бог не вмешается — спасаться придется самим", href: "https://www.michaellaitman.com/ru/articles/bog-ne-vmeshaetsya-spasatsya-pridetsya-samim/" };
 const SHORTS = [
@@ -1491,30 +1482,16 @@ class Component extends DCLogic {
           TRACKS.map((t) => ({ kind: 'Музыка', title: t.name, href: t.href })),
           MEDIA.map((m) => ({ kind: 'Медиаисточники', title: m.name + ' · ' + m.ep, href: m.href })),
           BOOKS.map((b) => ({ kind: 'Рекомендуем почитать', title: b.title, href: b.href || (b.parts && b.parts[0].href) })),
-          [{ kind: 'Зоар', title: ZOHAR.title, href: ZOHAR.href }, { kind: 'Статья М. Лайтмана', title: ARTICLE.title, href: ARTICLE.href }, { kind: 'Событие академии', title: EVENT.title, href: EVENT.href }, { kind: 'Блог Рава', title: BLOG.title, href: BLOG.href }],
+          ZOHAR_RAV.map((z) => ({ kind: 'Книга Зоар', title: z.t, href: z.href })),
+          [{ kind: 'Книга Зоар', title: 'Книга Зоар в открытках', href: '/zoar/' }, { kind: 'Зоар о молитве', title: 'Врата молитвы', href: '/vrata/' }, { kind: 'Статья М. Лайтмана', title: ARTICLE.title, href: ARTICLE.href }, { kind: 'Событие академии', title: EVENT.title, href: EVENT.href }, { kind: 'Блог Рава', title: BLOG.title, href: BLOG.href }],
           PAGES.map((p) => ({ kind: 'Цитата · ' + p[1], title: p[0], href: '#foryou' }))
         );
         const results = items.filter((it) => (it.title + ' ' + it.kind).toLowerCase().indexOf(q) >= 0).slice(0, 12);
         return { hasQ: true, results, noResults: results.length === 0 };
       })(),
-      zq: ((i) => { const q = ZOHAR_Q[i], nn = String(i + 1).padStart(2, '0'), img = '/zoar/zoar-' + nn + '.jpg', file = 'Книга Зоар - отрывок ' + nn + '.jpg'; return { ...q, key: 'zq' + i, img, file, open: !!this.state.zqOpen,
-        close: () => this.setState({ zqOpen: false }), stay: (e) => e.stopPropagation(),
-        send: async () => {
-          // На телефоне сразу уходит сама открытка (WhatsApp, Telegram, Viber…), на компьютере открывается окно со «Скачать».
-          const show = () => this.setState({ zqOpen: true, zqCopied: false });
-          if (!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) return show();
-          try {
-            const b = await (await fetch(img)).blob(); const f = new File([b], file, { type: 'image/jpeg' });
-            if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], text: 'Книга Зоар · отрывок дня ' + SITE_URL }); else show();
-          } catch (e) { if (!e || e.name !== 'AbortError') show(); }
-        },
-        next: () => this.setState({ zq: (i + 1) % ZOHAR_Q.length, zqCopied: false }),
-        prev: () => this.setState({ zq: (i + ZOHAR_Q.length - 1) % ZOHAR_Q.length, zqCopied: false }),
-        ts: (e) => { this.zqX = e.changedTouches[0].clientX; },
-        te: (e) => { const d = e.changedTouches[0].clientX - this.zqX; if (Math.abs(d) > 45) this.setState({ zq: (i + (d < 0 ? 1 : ZOHAR_Q.length - 1)) % ZOHAR_Q.length, zqCopied: false }); },
-        copyLabel: this.state.zqCopied ? 'Скопировано' : 'Копировать текст',
-        copy: () => { if (navigator.clipboard) navigator.clipboard.writeText(q.t + '\n\n' + q.s).then(() => this.setState({ zqCopied: true }), () => {}); } }; })(this.state.zq ?? ZQ_START),
-      zohar: ZOHAR, event: EVENT, clip: CLIP, article: ARTICLE,
+      zr: ZOHAR_RAV[ZOHAR_N % ZOHAR_RAV.length],
+      zs: ((n) => ({ q: ZOHAR_CUT(ZOHAR_Q[n - 1].t, 82), href: '/zoar/#' + n }))(ZOHAR_DAY[ZOHAR_N % ZOHAR_DAY.length]),
+      event: EVENT, clip: CLIP, article: ARTICLE,
       last: NEWS[0],
       rest: NEWS,
       newsOpen: this.state.newsOpen,

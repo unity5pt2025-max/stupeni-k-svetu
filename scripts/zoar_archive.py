@@ -4,6 +4,10 @@
 """
 import html, json, os, re, sys
 
+# темы для кнопок на /zoar/ (#lyubov, #edinstvo, #molitva) и отрывки, которые не показываем (11 — «Новый Зоар»)
+THEMES = {1: 'lyubov', 2: 'lyubov', 6: 'lyubov', 12: 'lyubov', 3: 'edinstvo', 5: 'edinstvo', 8: 'edinstvo', 14: 'edinstvo', 4: 'molitva', 7: 'molitva'}
+HIDE = {11}
+
 BASE = 'https://stupeni-k-svetu.pages.dev/'
 
 
@@ -13,12 +17,14 @@ def collect(src, static_zoar):
     block = s[start:s.index('];', start)]
     out = []
     for i, (t, src_) in enumerate(re.findall(r'\{ t: "((?:[^"\\]|\\.)*)", s: "((?:[^"\\]|\\.)*)" \}', block), 1):
+        if i in HIDE:
+            continue
         nn = '%02d' % i
         img = 'zoar-%s.jpg' % nn
         if not os.path.exists(os.path.join(static_zoar, img)):
             continue
         thumb = 'thumbs/' + img if os.path.exists(os.path.join(static_zoar, 'thumbs', img)) else img
-        out.append({'n': i, 't': json.loads('"%s"' % t), 's': json.loads('"%s"' % src_), 'img': img, 'th': thumb})
+        out.append({'n': i, 't': json.loads('"%s"' % t), 's': json.loads('"%s"' % src_), 'img': img, 'th': thumb, 'th2': THEMES.get(i, '')})
     return out
 
 
@@ -44,6 +50,7 @@ body{margin:0;background:#F3F6FA;color:#14233A;font:17px/1.55 Lora,Georgia,serif
 .bar{position:sticky;top:0;z-index:5;background:#F3F6FAf2;backdrop-filter:blur(6px);border-bottom:1px solid #D3DEEC;padding:10px 0}
 .bar .w{display:flex;gap:12px;align-items:center}.bar input{flex:1;min-height:46px;padding:0 16px;border:1px solid #C9D7E6;border-radius:999px;font:inherit;font-size:16px;background:#fff}
 .cnt{font-size:15px;color:#50637D;white-space:nowrap}
+.bar .th{flex-wrap:wrap;gap:8px;margin-top:10px}.th button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #C9D7E6;background:#fff;color:#02234C;font:700 14px Manrope,sans-serif}.th button[aria-pressed=true]{background:#02234C;border-color:#02234C;color:#fff}
 main{padding:26px 0 40px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:20px}
 .c{scroll-margin-top:80px;display:flex;flex-direction:column;gap:8px}
 .pic{position:relative;display:block;width:100%;padding:0;border:0;background:none;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(2,35,76,.16)}
@@ -65,16 +72,16 @@ dialog{border:0;padding:0;background:none;max-width:none;max-height:none;width:1
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header class="hero"><div class="w"><div class="k">КНИГА ЗОАР</div><h1>Книга Зоар в открытках</h1>
-<p>Отрывки из Книги Зоар. Нажмите на открытку, чтобы открыть её крупно, сохраните и отправьте тем, кто дорог.</p>
+<p>Отрывки из Книги Зоар с комментарием «Сулам». Нажмите на открытку, чтобы открыть её крупно, сохраните и отправьте тем, кто дорог.</p>
 <div class="btns"><a class="b p" href="#box">Смотреть открытки</a><a class="b" href="/">На главную</a></div></div></header>
-<div class="bar"><div class="w"><input id="q" type="search" placeholder="Найти по слову: любовь, молитва, единство…" aria-label="Поиск по отрывкам"></div></div>
+<div class="bar"><div class="w"><input id="q" type="search" placeholder="Найти по слову: любовь, молитва, единство…" aria-label="Поиск по отрывкам"></div><div class="w th" id="th"><button data-t="">Все</button><button data-t="lyubov">О любви</button><button data-t="edinstvo">О единстве</button><button data-t="molitva">О молитве</button></div></div>
 <main><div class="w"><div class="grid" id="box"></div></div></main>
-<footer class="w"><div class="src">Дословные отрывки из Книги Зоар (по книге «Этапы развития души»). Полный перевод Книги Зоар с комментарием «Сулам» — издание Международной академии каббалы.<br>Между нами о науке Каббала · <a href="/">Ступени к свету</a></div></footer>
+<footer class="w"><div class="src">Отрывки из Книги Зоар с комментарием «Сулам», издание Международной академии каббалы.<br>Между нами о науке Каббала · <a href="/">Ступени к свету</a></div></footer>
 <dialog id="dlg" aria-label="Открытка крупно"><div class="lb"><img id="li" alt=""><div class="cap" id="lcap"></div><div class="lc"><button id="lp" aria-label="Предыдущая">‹</button><a id="ldl">Скачать</a><button id="lcp">Копировать</button><button id="lsh">Поделиться</button><button id="lx">Закрыть</button><button id="ln" aria-label="Следующая">›</button></div></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const Z=__DATA__,LINK=location.origin+'/zoar/';
-const $=i=>document.getElementById(i);let tt,list=Z,at=0;
+const $=i=>document.getElementById(i);let tt,list=Z,at=0,tema='';
 const say=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),1900)};
 const txt=z=>z.t+'\n\n'+z.s+'\n'+LINK+'#'+z.n;
 const fname=z=>'Книга Зоар - отрывок '+String(z.n).padStart(2,'0')+'.jpg';
@@ -88,17 +95,19 @@ function card(z){const e=document.createElement('div');e.className='c';e.id=Stri
   const a=e.querySelector('a');a.href=z.img;a.download=fname(z);const b=e.querySelectorAll('.acts button');b[0].onclick=()=>copy(z);b[1].onclick=()=>share(z);return e}
 const norm=s=>s.toLowerCase().replace(/ё/g,'е');
 const word=n=>n%10==1&&n%100!=11?'открытка':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'открытки':'открыток';
-function draw(){const q=norm($('q').value.trim());list=Z.filter(z=>!q||norm(z.t+' '+z.s).includes(q));const o=$('box');o.innerHTML='';list.forEach(z=>o.append(card(z)));
+function draw(){const q=norm($('q').value.trim());list=Z.filter(z=>(!tema||z.th2===tema)&&(!q||norm(z.t+' '+z.s).includes(q)));document.querySelectorAll('#th button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tema));const o=$('box');o.innerHTML='';list.forEach(z=>o.append(card(z)));
   if(!list.length)o.innerHTML='<p class="empty">Ничего не нашлось. Попробуйте другое слово.</p>'}
 function show(){const z=list[at];$('li').src=z.img;$('li').alt=z.t;$('lcap').textContent=z.s;$('ldl').href=z.img;$('ldl').download=fname(z);$('lp').disabled=!at;$('ln').disabled=at===list.length-1;history.replaceState(null,'','#'+z.n)}
 function openZ(z){at=Math.max(0,list.indexOf(z));show();$('dlg').showModal()}
 const go=d=>{const k=at+d;if(k>=0&&k<list.length){at=k;show()}};
 $('lp').onclick=()=>go(-1);$('ln').onclick=()=>go(1);$('lx').onclick=()=>$('dlg').close();$('lcp').onclick=()=>copy(list[at]);$('lsh').onclick=()=>share(list[at]);
-$('dlg').addEventListener('close',()=>history.replaceState(null,'',location.pathname));
+$('dlg').addEventListener('close',()=>history.replaceState(null,'',location.pathname+(tema?'#'+tema:'')));
 $('dlg').onclick=e=>{if(e.target===$('dlg')||e.target.className==='lb')$('dlg').close()};
 let sx=0;$('li').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});$('li').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>45)go(d<0?1:-1)});
 document.addEventListener('keydown',e=>{if(!$('dlg').open)return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
-$('q').oninput=draw;draw();
+$('q').oninput=draw;
+const setT=t=>{tema=t;$('q').value='';history.replaceState(null,'',location.pathname+(t?'#'+t:''));draw()};document.querySelectorAll('#th button').forEach(b=>b.onclick=()=>setT(b.dataset.t));
+const h0=location.hash.slice(1);if(['lyubov','edinstvo','molitva'].includes(h0))tema=h0;draw();
 const h=+location.hash.slice(1);if(h){const z=Z.find(x=>x.n===h);if(z)setTimeout(()=>openZ(z),80)}
 </script></body></html>
 '''

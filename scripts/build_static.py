@@ -73,6 +73,9 @@ if os.path.isdir(os.path.join(os.path.dirname(here), 'static', 'pisma')):
 # «Врата молитвы» (открытки)
 if os.path.isdir(os.path.join(os.path.dirname(here), 'static', 'vrata')):
     shutil.copytree(os.path.join(os.path.dirname(here), 'static', 'vrata'), os.path.join(out, 'vrata'), dirs_exist_ok=True)
+# «Зоар с пояснениями Рава Лайтмана» (/zoar-rav/)
+if os.path.isdir(os.path.join(os.path.dirname(here), 'static', 'zoar-rav')):
+    shutil.copytree(os.path.join(os.path.dirname(here), 'static', 'zoar-rav'), os.path.join(out, 'zoar-rav'), dirs_exist_ok=True)
 # «Точка в сердце» (книга с перелистыванием)
 if os.path.isdir(os.path.join(os.path.dirname(here), 'static', 'tochka')):
     shutil.copytree(os.path.join(os.path.dirname(here), 'static', 'tochka'), os.path.join(out, 'tochka'), dirs_exist_ok=True)
@@ -95,7 +98,7 @@ print('zoar:', zoar_archive.build(src, os.path.join(os.path.dirname(here), 'stat
 
 # карта сайта и robots.txt для поисковиков
 BASE = 'https://stupeni-k-svetu.pages.dev/'
-urls = [BASE, BASE + 'kniga/', BASE + 'rodnik/', BASE + 'ternovnik/', BASE + 'okno/', BASE + 'shamati/', BASE + 'pisma/', BASE + 'vrata/', BASE + 'tochka/', BASE + 'zerna/', BASE + 'zoar/', BASE + 'telefon/'] + sorted(BASE + f for f in os.listdir(out) if f.endswith('.dc.html') and f != 'Main.dc.html')
+urls = [BASE, BASE + 'kniga/', BASE + 'rodnik/', BASE + 'ternovnik/', BASE + 'okno/', BASE + 'shamati/', BASE + 'pisma/', BASE + 'vrata/', BASE + 'tochka/', BASE + 'zerna/', BASE + 'zoar/', BASE + 'zoar-rav/'] + [BASE + 'zoar-rav/' + d + '/' for d in ('golos', 'roza', 'molitva', 'svet', 'zamki', 'slezy', 'plod')] + [ BASE + 'telefon/'] + sorted(BASE + f for f in os.listdir(out) if f.endswith('.dc.html') and f != 'Main.dc.html')
 open(os.path.join(out, 'sitemap.xml'), 'w', encoding='utf-8').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join('  <url><loc>%s</loc></url>\n' % u for u in urls) + '</urlset>\n')
