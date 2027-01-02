@@ -1230,6 +1230,13 @@ const TRACKS = [
   { name: "Ашомер Шаббат (Хранящие субботу). Поём вместе", note: "Между нами", href: "https://www.youtube.com/watch?v=IHjTiyKYvzs", shabbat: true },
   { name: "Мелодии Высших миров", note: "Бааль Сулам", href: "https://www.youtube.com/watch?v=jWfy9eHtrrw&list=PLOV1L-vrW0KXJl8NbXNDXMCIb5ct4_5Mc" }
 ];
+// Песни «Поём вместе», которые откроются на YouTube позже: на сайте появляются сами в день выхода, первыми в списке.
+const SOON_TRACKS = [
+  { name: "Только просить (Рак левакеш). Поём вместе", note: "Между нами", href: "https://www.youtube.com/watch?v=qLbgRbbBCdM", opens: "2027-02-17T10:00:00+02:00" },
+  { name: "Когда Ты близко (Бигьётха каров). Поём вместе", note: "Между нами", href: "https://www.youtube.com/watch?v=JHMVR9qFyJo", opens: "2027-02-24T10:00:00+02:00" },
+  { name: "Открытое сердце (Wide Open). Поём вместе", note: "Между нами", href: "https://www.youtube.com/watch?v=GLFRJ6Bp8Bg", opens: "2027-03-03T10:00:00+02:00" }
+];
+SOON_TRACKS.forEach((t) => { if (Date.now() >= Date.parse(t.opens) && !TRACKS.some((x) => x.href === t.href)) TRACKS.unshift(t); });
 const IS_SHABBAT = [5, 6].includes(new Date().getDay());
 const MIXED = IS_SHABBAT ? TRACKS.filter((t) => t.shabbat).map((t) => ({ ...t, note: 'Песня Шаббата · ' + t.note })).concat(TRACKS.filter((t) => !t.shabbat)) : TRACKS;
 const AUDIO = [
