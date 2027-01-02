@@ -1231,22 +1231,20 @@ BOOKS.forEach((b) => { if (b.title === "Молитва каббалиста" && 
 // Видео к книгам: показываются рядом с книгой как вторая ссылка (утренняя задача этот блок не меняет).
 const BOOK_VIDEOS = {};
 const TRACKS = [
+  { name: "Только просить (Рак левакеш). Поём вместе", note: "Между нами", href: "https://www.youtube.com/watch?v=qLbgRbbBCdM" },
+  { name: "Когда Ты близко (Бигьётха каров). Поём вместе", note: "Между нами", href: "https://www.youtube.com/watch?v=JHMVR9qFyJo" },
+  { name: "Открытое сердце (Wide Open). Поём вместе", note: "Между нами", href: "https://www.youtube.com/watch?v=GLFRJ6Bp8Bg" },
   { name: "Шир ла-маалот (Песнь восхождения). Поём вместе", note: "Между нами", href: "https://www.youtube.com/watch?v=xBEu7hE7KMM" },
+  { name: "Войди в десятку (Enter the 10). Поём вместе", note: "Между нами", href: "https://www.youtube.com/watch?v=B1Yq2HRPgg8" },
+  { name: "Жаждем соединиться (Миштокеким). Поём вместе", note: "Между нами", href: "https://www.youtube.com/watch?v=yYG87xhMIik" },
   { name: "Нес (Чудо). Поём вместе", note: "Между нами", href: "https://www.youtube.com/watch?v=wy4HNrueUJ4" },
   { name: "Шма Исраэль (Слушай, Исраэль). Поём вместе", note: "Поёт Михаэль Лайтман", href: "https://www.youtube.com/watch?v=D1uu8FUwLJY" },
   { name: "Кавэ эль а-Шем (Надейся на Творца). Поём вместе", note: "Поёт Михаэль Лайтман", href: "https://www.youtube.com/watch?v=Qq7Rsx86M6c" },
   { name: "Поём вместе!", note: "Между нами", href: "https://www.youtube.com/watch?v=oHUE9JhtBu0" },
-  { name: "В сердце моём (Бетох либи). Поём вместе!", note: "Между нами", href: "https://www.youtube.com/watch?v=A2ayWRZV-QY" },
-  { name: "Ашомер Шаббат (Хранящие субботу). Поём вместе", note: "Между нами", href: "https://www.youtube.com/watch?v=IHjTiyKYvzs", shabbat: true },
+  { name: "В моём сердце (Бетох либи). Поём вместе", note: "Между нами", href: "https://www.youtube.com/watch?v=7Fa7YEFFyhg" },
+  { name: "Ашомер Шаббат (Хранящие субботу). Поём вместе", note: "Между нами", href: "https://www.youtube.com/watch?v=NbcqCGKOGjY", shabbat: true },
   { name: "Мелодии Высших миров", note: "Бааль Сулам", href: "https://www.youtube.com/watch?v=jWfy9eHtrrw&list=PLOV1L-vrW0KXJl8NbXNDXMCIb5ct4_5Mc" }
 ];
-// Песни «Поём вместе», которые откроются на YouTube позже: на сайте появляются сами в день выхода, первыми в списке.
-const SOON_TRACKS = [
-  { name: "Только просить (Рак левакеш). Поём вместе", note: "Между нами", href: "https://www.youtube.com/watch?v=qLbgRbbBCdM", opens: "2027-02-17T10:00:00+02:00" },
-  { name: "Когда Ты близко (Бигьётха каров). Поём вместе", note: "Между нами", href: "https://www.youtube.com/watch?v=JHMVR9qFyJo", opens: "2027-02-24T10:00:00+02:00" },
-  { name: "Открытое сердце (Wide Open). Поём вместе", note: "Между нами", href: "https://www.youtube.com/watch?v=GLFRJ6Bp8Bg", opens: "2027-03-03T10:00:00+02:00" }
-];
-SOON_TRACKS.forEach((t) => { if (Date.now() >= Date.parse(t.opens) && !TRACKS.some((x) => x.href === t.href)) TRACKS.unshift(t); });
 const IS_SHABBAT = [5, 6].includes(new Date().getDay());
 const MIXED = IS_SHABBAT ? TRACKS.filter((t) => t.shabbat).map((t) => ({ ...t, note: 'Песня Шаббата · ' + t.note })).concat(TRACKS.filter((t) => !t.shabbat)) : TRACKS;
 const AUDIO = [
