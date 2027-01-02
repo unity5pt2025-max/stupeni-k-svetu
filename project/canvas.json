@@ -315,6 +315,33 @@
       "title": "Стенограмма 01.01.2027",
       "expand": "fill",
       "is_interactive": true
+    },
+    "Lesson-2027-01-02.dc.html": {
+      "x": 47600,
+      "y": 0,
+      "w": 1280,
+      "h": 8000,
+      "title": "Стенограмма 02.01.2027",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Lesson-2027-01-03.dc.html": {
+      "x": 48960,
+      "y": 0,
+      "w": 1280,
+      "h": 8000,
+      "title": "Стенограмма 03.01.2027",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Lesson-2027-01-03-2.dc.html": {
+      "x": 50320,
+      "y": 0,
+      "w": 1280,
+      "h": 8000,
+      "title": "Стенограмма 03.01.2027, часть 2",
+      "expand": "fill",
+      "is_interactive": true
     }
   },
   "createdOnFiles": {
@@ -361,7 +388,10 @@
     "Lesson-2026-12-29.dc.html",
     "Lesson-2026-12-30.dc.html",
     "Lesson-2026-12-31.dc.html",
-    "Lesson-2027-01-01.dc.html"
+    "Lesson-2027-01-01.dc.html",
+    "Lesson-2027-01-02.dc.html",
+    "Lesson-2027-01-03.dc.html",
+    "Lesson-2027-01-03-2.dc.html"
   ],
   "pages": [],
   "title": "Сайт науки Каббала — макет"
